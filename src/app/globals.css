@@ -1921,6 +1921,56 @@ body::before {
   }
 }
 
+/* GLink: 실제 화면이 들어간 커버는 가로 태블릿 틀 */
+.cover[data-tablet] .cover-window {
+  width: 30em;
+  height: 22.2em;
+  border-radius: 1.6em;
+  border-width: 0.55em;
+  border-color: hsl(var(--hue) var(--cv-bezel-shot));
+}
+
+.cover[data-tablet] .cw-shot img {
+  object-fit: contain;
+  object-position: center;
+}
+
+/* 밝은 디자인 시안: 다크 테마에서는 밝기를 살짝 낮춰 화면에서 튀지 않게 합니다 */
+:root[data-theme="dark"] .cover:is([data-cover="notes"], [data-cover="remote"]) .cw-shot img,
+:root[data-theme="dark"] [data-soft-dark] .shot-image:not(.theme-img-dark) {
+  filter: brightness(0.86) saturate(0.95);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .cover:is([data-cover="notes"], [data-cover="remote"]) .cw-shot img,
+  :root:not([data-theme="light"]) [data-soft-dark] .shot-image:not(.theme-img-dark) {
+    filter: brightness(0.86) saturate(0.95);
+  }
+}
+
+/* 라이트·다크 쌍이 있는 화면: 사이트 테마에 맞는 쪽만 보여줍니다 */
+img.theme-img-dark {
+  display: none;
+}
+
+:root[data-theme="dark"] img.theme-img-light {
+  display: none;
+}
+
+:root[data-theme="dark"] img.theme-img-dark {
+  display: block;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) img.theme-img-light {
+    display: none;
+  }
+
+  :root:not([data-theme="light"]) img.theme-img-dark {
+    display: block;
+  }
+}
+
 /* ── 스크린샷 ─────────────────────────────────────────────
    밝은 화면이 두 테마에서 떠 보이지 않도록 카드 색 테두리 안에 둡니다. */
 .zoom-trigger {

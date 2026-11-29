@@ -78,7 +78,17 @@ export function Zoomable({
               alt={media.alt}
               sizes="92vw"
               unoptimized={media.animated}
-              className="lightbox-image"
+              className={`lightbox-image ${media.darkSrc ? "theme-img-light" : ""}`}
+            />
+          )}
+          {open && media.darkSrc && (
+            <Image
+              src={media.darkSrc}
+              width={media.width}
+              height={media.height}
+              alt={media.alt}
+              sizes="92vw"
+              className="lightbox-image theme-img-dark"
             />
           )}
           {media.caption && (
@@ -116,8 +126,18 @@ export function Shot({
         alt={media.alt}
         sizes={sizes}
         unoptimized={media.animated}
-        className="shot-image"
+        className={`shot-image ${media.darkSrc ? "theme-img-light" : ""}`}
       />
+      {media.darkSrc && (
+        <Image
+          src={media.darkSrc}
+          width={media.width}
+          height={media.height}
+          alt={media.alt}
+          sizes={sizes}
+          className="shot-image theme-img-dark"
+        />
+      )}
       <span aria-hidden className="shot-zoom">
         ⤢
       </span>

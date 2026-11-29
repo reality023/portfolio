@@ -137,7 +137,10 @@ export default async function ProjectPage({
       title: "화면으로 보기",
       eyebrow: "Screens",
       body: (
-        <div className="space-y-12">
+        <div
+          className="space-y-12"
+          data-soft-dark={project.softDarkScreens || undefined}
+        >
           {project.screens.map((group) => (
             <div key={group.label}>
               <h3 className="text-lg font-semibold text-fg">{group.label}</h3>

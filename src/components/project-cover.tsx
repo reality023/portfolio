@@ -21,6 +21,8 @@ export function ProjectCover({
   const chip = project.coverChip;
   if (!project.cover) return null;
   const phone = project.cover === "video" || project.cover === "challenge";
+  // GLink는 실제 화면이 들어오면 태블릿 틀로 보여줍니다.
+  const tablet = project.cover === "remote" && !!project.coverImage;
   const shot = project.coverImage;
 
   return (
@@ -34,6 +36,7 @@ export function ProjectCover({
         className={`cover ${className}`}
         data-cover={project.cover}
         data-phone={phone || undefined}
+        data-tablet={tablet || undefined}
         style={{ "--hue": project.hue } as CSSProperties}
       >
         <div className="cover-floor" />
@@ -42,7 +45,7 @@ export function ProjectCover({
           <div className="cover-window" data-shot={shot ? true : undefined}>
             {shot ? (
               <>
-                {!phone && (
+                {!phone && !tablet && (
                   <div className="cw-bar">
                     <i />
                     <i />

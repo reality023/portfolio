@@ -12,6 +12,8 @@ export type Media = {
   caption?: string;
   /** 움직이는 WebP. 최적화 없이 그대로 내보냅니다. */
   animated?: boolean;
+  /** 같은 화면의 다크 테마 시안. 있으면 사이트 테마에 맞는 쪽을 보여줍니다. */
+  darkSrc?: string;
 };
 
 /** 목록 한 줄. 하위 항목이 있으면 sub에 넣습니다. */
@@ -91,6 +93,8 @@ export type Project = {
   };
   /** 사용자 피드백과 그에 맞춘 개선. media는 개선 결과 화면입니다. */
   feedback?: { issue: string; fix: string; media?: Media }[];
+  /** 밝은 디자인 시안이라 다크 테마에서 밝기를 살짝 낮춰 보여줍니다. */
+  softDarkScreens?: boolean;
   /** 화면으로 보기. phone은 세로 앱 화면 가로 갤러리, desktop은 순서가 있는 흐름 */
   screens?: {
     label: string;
@@ -718,7 +722,7 @@ export const projects: Project[] = [
     slug: "glink",
     kind: "side",
     status: "in-progress",
-    detail: false,
+    detail: true,
     title: "GLink",
     summary: "휴대폰·태블릿이나 다른 컴퓨터에서 Mac과 Windows PC에 원격으로 연결하는 앱",
     period: "2026.11 – 진행 중",
@@ -727,7 +731,49 @@ export const projects: Project[] = [
     stack: ["Flutter", "SwiftUI", "WebRTC", "FastAPI", "SQLite"],
     hue: 190,
     cover: "remote",
+    coverImage: {
+      src: "/projects/glink/cover.webp",
+      width: 1100,
+      height: 804,
+      alt: "GLink 태블릿 원격 작업 화면 디자인 시안. 원격 컴퓨터 화면 아래에 내장 키보드와 트랙패드가 고정되어 있다",
+    },
     labels: ["AI 에이전트와 함께 제작"],
+    facts: [
+      { label: "Apps", value: "Mac 호스트 앱(SwiftUI) · 모바일·Windows 앱(Flutter) · 서버(FastAPI)" },
+    ],
+    background: [
+      "휴대폰·태블릿(Android, iOS·iPadOS)이나 다른 컴퓨터에서 Mac과 Windows PC에 원격으로 연결해 화면을 보고 조작하는 앱입니다.",
+      "공유할 PC에서 계정에 로그인해 기기를 등록하고 공유를 시작하면, 같은 계정으로 로그인한 기기에서 목록의 PC를 골라 연결합니다. 연결 요청은 PC에서 승인합니다.",
+    ],
+    softDarkScreens: true,
+    screens: [
+      {
+        label: "제어하는 기기",
+        body: "Figma 디자인 시안입니다. 화면에 보이는 기기 이름, 연결 상태, 설정값은 디자인에 넣은 예시입니다. 원격 화면·입력, 트랙패드, 화질·코덱 설정은 저장소에서 구현을 확인했습니다.",
+        kind: "desktop",
+        shots: [
+          { src: "/projects/glink/01-tablet-workspace.webp", width: 1600, height: 1170, alt: "태블릿 원격 작업 디자인 시안. 원격 Mac의 작업 노트 창이 보이고, 아래에 한글 자판의 내장 키보드와 트랙패드가 있다", caption: "태블릿에서 원격 컴퓨터를 보면서 화면 아래에 고정한 키보드와 트랙패드로 입력합니다." },
+          { src: "/projects/glink/05-video-settings.webp", width: 1600, height: 948, alt: "연결 설정 창의 영상 탭 디자인 시안. 화질 절약·균형·고화질 선택, 영상 대역폭 상한, 영상 코덱 선택", caption: "세션 중 화질, 영상 대역폭 상한과 코덱을 설정합니다." },
+        ],
+      },
+      {
+        label: "휴대폰",
+        body: "Figma 디자인 시안입니다. 계정 연결과 기기 목록은 저장소에서 구현을 확인했습니다.",
+        kind: "phone",
+        shots: [
+          { src: "/projects/glink/03-mobile-computers.webp", width: 540, height: 1135, alt: "휴대폰의 내 Mac 목록 디자인 시안. 연결 가능, 사용 중, 오프라인 상태의 Mac 세 대와 연결 버튼", caption: "등록된 Mac의 상태를 보고 연결할 기기를 고릅니다." },
+        ],
+      },
+      {
+        label: "공유하는 PC",
+        body: "Figma 디자인 시안입니다. Mac 공유 대기 화면은 라이트·다크 시안이 있어 사이트 테마에 맞는 쪽을 보여줍니다. 호스트 승인은 저장소에서 구현을 확인했습니다.",
+        kind: "desktop",
+        shots: [
+          { src: "/projects/glink/02-host-sharing-light.webp", darkSrc: "/projects/glink/02-host-sharing-dark.webp", width: 1600, height: 1083, alt: "GLink Desktop의 내 Mac 공유 화면 디자인 시안. 연결을 기다리는 중이라는 상태 카드와 화면 기록·손쉬운 사용 권한, 자동 허용 기기 항목", caption: "Mac이 연결을 기다리는 동안 공유 상태와 화면 기록·입력 권한을 확인합니다." },
+          { src: "/projects/glink/04-windows-approval.webp", width: 1600, height: 1132, alt: "Windows의 연결 승인 디자인 시안. 요청한 태블릿과 허용할 화면 보기·원격 입력 범위, 이 기기 기억 스위치, 거절과 연결 승인 버튼", caption: "Windows에서 요청 기기와 허용할 제어 범위를 확인하고 처음 연결을 승인합니다." },
+        ],
+      },
+    ],
     coverChip: { value: "WebRTC", label: "Flutter · SwiftUI" },
     work: [
       { body: "같은 계정으로 로그인한 기기에서 공유 중인 PC를 골라 화면을 보고 마우스·키보드로 조작합니다. 연결 요청은 PC에서 승인합니다." },
@@ -741,7 +787,7 @@ export const projects: Project[] = [
     slug: "nots",
     kind: "side",
     status: "in-progress",
-    detail: false,
+    detail: true,
     title: "Nots",
     summary: "오프라인에서도 쓰는 Markdown 노트 데스크톱 앱과 동기화 서버",
     period: "2026.11 – 진행 중",
@@ -750,7 +796,34 @@ export const projects: Project[] = [
     stack: ["Electron", "React", "CodeMirror", "Node.js", "Fastify", "WebSocket"],
     hue: 30,
     cover: "notes",
+    coverImage: {
+      src: "/projects/nots/cover.webp",
+      width: 1100,
+      height: 696,
+      alt: "Nots 노트 편집 화면 디자인 시안. 왼쪽 파일 트리와 Markdown 본문, 체크리스트",
+    },
     labels: ["AI 에이전트와 함께 제작"],
+    facts: [{ label: "Apps", value: "데스크톱 앱(Electron) · 동기화 서버(Fastify)" }],
+    background: [
+      "보관함 폴더의 Markdown 노트를 편집하는 데스크톱 노트 앱과 기기 간 동기화 서버입니다. 핵심 로컬 기능은 네트워크 없이 동작하도록 만들고 있습니다.",
+      "최종 목표는 멀티 플랫폼 노트 앱이며, 터치 전용 조작과 펜슬, 모바일은 후속 구현 범위입니다.",
+    ],
+    softDarkScreens: true,
+    screens: [
+      {
+        label: "데스크톱 앱 화면",
+        body: "Figma 디자인 시안입니다. 로컬 편집, 최근 보관함, 선택 영역 AI 작성·비교·적용, 명령 검색은 저장소에서 구현을 확인했습니다. 편집 환경 설정의 글꼴 항목이 시안과 그대로 구현됐는지는 확인하지 않았습니다.",
+        kind: "desktop",
+        shots: [
+          { src: "/projects/nots/01-note-editor.webp", width: 1600, height: 1012, alt: "노트 편집 디자인 시안. 왼쪽 파일 트리에서 연 노트의 제목, 본문, 인용, 체크리스트", caption: "파일 트리에서 연 노트의 본문과 체크리스트를 편집합니다." },
+          { src: "/projects/nots/02-open-vault.webp", width: 1600, height: 1012, alt: "보관함 열기 디자인 시안. 보관함 폴더 선택 버튼과 최근 보관함 목록, 오른쪽의 노트 표지 그림", caption: "보관함 폴더를 선택하거나 최근 보관함을 다시 엽니다." },
+          { src: "/projects/nots/03-ai-writing.webp", width: 1600, height: 1012, alt: "AI 작성 도우미 디자인 시안. 선택한 문단이 강조되고, 오른쪽 패널에서 연결 모델과 요약·문장 다듬기·직접 요청을 고른다", caption: "선택한 문단에 문장 다듬기 요청을 작성합니다." },
+          { src: "/projects/nots/04-review-changes.webp", width: 1600, height: 1012, alt: "변경 비교 디자인 시안. 현재 노트와 변경 후 미리보기를 나란히 놓고 수정 제안 부분을 강조한다", caption: "원문과 수정 제안을 나란히 검토하고 선택 영역에 적용합니다." },
+          { src: "/projects/nots/05-command-search.webp", width: 1600, height: 1012, alt: "명령 찾기 디자인 시안. 검색창 아래 새 노트, 노트 이름 검색, AI 작성 도우미 열기 등 명령과 단축키 목록", caption: "명령 이름이나 단축키로 노트와 앱 기능을 찾습니다." },
+          { src: "/projects/nots/06-editor-settings.webp", width: 1600, height: 1012, alt: "편집 환경 설정 디자인 시안. 용도별 글꼴 미리보기와 선택, 본문 글자 크기 슬라이더, 코드 테마", caption: "글꼴 용도별 미리보기와 본문 크기, 코드 테마를 조정합니다." },
+        ],
+      },
+    ],
     coverChip: { value: "Markdown", label: "Electron · CodeMirror" },
     work: [
       { body: "Electron 앱에서 보관함 폴더의 Markdown 노트와 이미지를 편집합니다. 핵심 기능은 네트워크 없이 동작합니다." },

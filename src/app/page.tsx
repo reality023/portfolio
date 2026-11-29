@@ -575,6 +575,7 @@ function ProgressCard({ project, index }: { project: Project; index: number }) {
       className={half ? "md:col-span-2" : "md:col-span-2 lg:col-span-4"}
       index={index}
       tilt={half ? 1.5 : 0.6}
+      href={project.detail ? `/projects/${project.slug}` : undefined}
     >
       <div
         className={`grid h-full ${project.illustration ? "md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]" : ""} ${half ? "grid-rows-[auto_1fr]" : ""}`}
@@ -609,6 +610,11 @@ function ProgressCard({ project, index }: { project: Project; index: number }) {
             </p>
             <h3 className="mt-3 text-2xl font-bold tracking-[-0.02em] sm:text-[1.75rem]">
               {project.title}
+              {project.detail && (
+                <span className="ml-2 inline-block text-accent transition-transform duration-300 group-hover:translate-x-1.5">
+                  →
+                </span>
+              )}
             </h3>
             <p className="mt-1.5 text-sm text-muted sm:text-[0.95rem]">
               {project.summary}
