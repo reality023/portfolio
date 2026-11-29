@@ -1,0 +1,18 @@
+name: portfolio-next
+services:
+  web:
+    build:
+      context: ./src
+      dockerfile: ../Dockerfile
+    image: portfolio-next:latest
+    container_name: portfolio-next
+    restart: unless-stopped
+    ports:
+      # 서버 로컬 주소에만 연다. 외부 공개는 nginx 리버스 프록시가 담당(deploy/nginx 참고).
+      - "127.0.0.1:3100:3000"
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000/').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 15s
