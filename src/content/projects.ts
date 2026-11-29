@@ -369,18 +369,18 @@ export const projects: Project[] = [
           { src: "/projects/pome/app-14.webp", width: 540, height: 1140, alt: "체형 분석 결과. 총점과 코멘트 요약, 부위별 분석 결과", caption: "분석 결과" },
         ],
       },
-      // ── 검토 중: 실제 인물이 나오는 운동 영상 화면 (pome-15~19) ──
+      // ── 인물은 블러 처리함: 운동 영상 화면 (pome-15~19, Figma에서 블러한 파일로 교체) ──
       // 공개하지 않기로 하면 이 { label: "맞춤 운동", ... } 항목 하나만 지우면 됩니다.
       {
         label: "맞춤 운동",
-        body: "관리자 페이지에서 배정한 31일치 운동을 날짜별 영상으로 따라 합니다.",
+        body: "관리자 페이지에서 배정한 31일치 운동을 날짜별 영상으로 따라 합니다. 영상 속 인물은 블러 처리했습니다.",
         kind: "phone",
         shots: [
-          { src: "/projects/pome/app-15.webp", width: 540, height: 1140, alt: "1달 맞춤운동 챌린지 화면. 1일차 진행 표시와 이번 주 운동 완료 기록 달력", caption: "1달 맞춤운동 챌린지" },
-          { src: "/projects/pome/app-16.webp", width: 540, height: 1140, alt: "1일차 운동 영상 재생 화면과 허벅지 근육 활성화 운동 설명. 영상에 운동하는 사람이 나온다", caption: "1일차 운동 영상" },
-          { src: "/projects/pome/app-17.webp", width: 540, height: 1140, alt: "이전 운동 다시보기 화면. 부위별 필터와 운동 영상 6개 목록", caption: "이전 운동 다시보기" },
-          { src: "/projects/pome/app-18.webp", width: 540, height: 1140, alt: "오늘의 맞춤 운동 목록. 영상 3개와 맞춤 운동 제공 안내", caption: "오늘의 맞춤 운동" },
-          { src: "/projects/pome/app-19.webp", width: 540, height: 1140, alt: "오늘의 맞춤 운동 목록에서 첫 운동에 운동완료 표시가 붙은 화면", caption: "운동 완료 표시" },
+          { src: "/projects/pome/app-15.webp", width: 540, height: 1140, alt: "1달 맞춤운동 챌린지 화면. 1일차 진행 표시와 이번 주 운동 완료 기록 달력. 아래 영상 썸네일은 블러 처리했다", caption: "1달 맞춤운동 챌린지" },
+          { src: "/projects/pome/app-16.webp", width: 540, height: 1140, alt: "1일차 운동 영상 재생 화면과 허벅지 근육 활성화 운동 설명. 영상 속 인물은 블러 처리했다", caption: "1일차 운동 영상" },
+          { src: "/projects/pome/app-17.webp", width: 540, height: 1140, alt: "이전 운동 다시보기 화면. 부위별 필터와 운동 영상 6개 목록. 썸네일 속 인물은 블러 처리했다", caption: "이전 운동 다시보기" },
+          { src: "/projects/pome/app-18.webp", width: 540, height: 1140, alt: "오늘의 맞춤 운동 목록. 영상 3개와 맞춤 운동 제공 안내. 썸네일 속 인물은 블러 처리했다", caption: "오늘의 맞춤 운동" },
+          { src: "/projects/pome/app-19.webp", width: 540, height: 1140, alt: "오늘의 맞춤 운동 목록에서 첫 운동에 운동완료 표시가 붙은 화면. 썸네일 속 인물은 블러 처리했다", caption: "운동 완료 표시" },
         ],
       },
       {
@@ -404,14 +404,14 @@ export const projects: Project[] = [
           { src: "/projects/pome/admin-27.webp", width: 1400, height: 857, alt: "날짜별 칸마다 운동이 채워진 맞춤 운동 선택 화면과 완료 버튼", caption: "매핑이 끝나면 완료해 운동을 배정합니다." },
         ],
       },
-      // ── 검토 중: 영상 썸네일에 실제 인물이 나오는 화면 (pome-28) ──
+      // ── 인물은 블러 처리함: 영상 썸네일이 있는 화면 (pome-28, Figma에서 블러한 파일로 교체) ──
       // 공개하지 않기로 하면 이 { label: "관리자 페이지 · 동영상 관리", ... } 항목 하나만 지우면 됩니다.
       {
         label: "관리자 페이지 · 동영상 관리",
-        body: "MUX API로 스트리밍 방식의 동영상 업로드와 보기 기능을 구현했습니다.",
+        body: "MUX API로 스트리밍 방식의 동영상 업로드와 보기 기능을 구현했습니다. 썸네일 속 인물은 블러 처리했습니다.",
         kind: "desktop",
         shots: [
-          { src: "/projects/pome/admin-28.webp", width: 1400, height: 857, alt: "관리자 페이지 동영상 관리 화면. 카테고리, 동영상 썸네일, 제목, 키워드가 있는 영상 목록", caption: "운동 영상을 올리고 목록에서 관리합니다." },
+          { src: "/projects/pome/admin-28.webp", width: 1400, height: 857, alt: "관리자 페이지 동영상 관리 화면. 카테고리, 동영상 썸네일, 제목, 키워드가 있는 영상 목록. 썸네일 속 인물은 블러 처리했다", caption: "운동 영상을 올리고 목록에서 관리합니다." },
         ],
       },
       {
