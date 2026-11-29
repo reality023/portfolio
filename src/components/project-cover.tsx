@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { ViewTransition } from "react";
 import type { CSSProperties } from "react";
 import type { Project } from "@/content/projects";
@@ -17,6 +18,7 @@ export function ProjectCover({
   const chip = project.coverChip;
   if (!project.cover) return null;
   const phone = project.cover === "video" || project.cover === "challenge";
+  const shot = project.coverImage;
 
   return (
     <ViewTransition
@@ -34,8 +36,27 @@ export function ProjectCover({
         <div className="cover-floor" />
         <div className="cover-orbit" />
         <div className="cover-scene">
-          <div className="cover-window">
-            {phone ? (
+          <div className="cover-window" data-shot={shot ? true : undefined}>
+            {shot ? (
+              <>
+                {!phone && (
+                  <div className="cw-bar">
+                    <i />
+                    <i />
+                    <i />
+                    <span />
+                  </div>
+                )}
+                <div className="cw-shot">
+                  <Image
+                    src={shot.src}
+                    alt={shot.alt}
+                    fill
+                    sizes={phone ? "(min-width: 768px) 15rem, 40vw" : "(min-width: 768px) 34rem, 80vw"}
+                  />
+                </div>
+              </>
+            ) : phone ? (
               <div className="cw-notch" />
             ) : (
               <div className="cw-bar">
@@ -45,11 +66,11 @@ export function ProjectCover({
                 <span />
               </div>
             )}
-            {project.cover === "commerce" && <Commerce />}
-            {project.cover === "contract" && <Contract />}
-            {project.cover === "video" && <VideoPlayer />}
-            {project.cover === "challenge" && <Challenge />}
-            {project.cover === "memo" && <Memo />}
+            {!shot && project.cover === "commerce" && <Commerce />}
+            {!shot && project.cover === "contract" && <Contract />}
+            {!shot && project.cover === "video" && <VideoPlayer />}
+            {!shot && project.cover === "challenge" && <Challenge />}
+            {!shot && project.cover === "memo" && <Memo />}
           </div>
           {chip && (
             <div className="cover-chip">

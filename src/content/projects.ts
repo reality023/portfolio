@@ -2,6 +2,18 @@
 // 두 문서가 다르면 이력서를 따르고, 어느 쪽이 맞는지 모르는 사실은 양쪽에 맞는 표현을 씁니다.
 // 선택 항목은 값을 채우면 상세 화면에 해당 구역이 나타나고, 비우면 숨겨집니다.
 
+/** 화면 자료. 파일은 public/projects/ 아래에 웹용으로 변환해 두었습니다. */
+export type Media = {
+  src: string;
+  width: number;
+  height: number;
+  /** 한국어 대체 텍스트 */
+  alt: string;
+  caption?: string;
+  /** 움직이는 WebP. 최적화 없이 그대로 내보냅니다. */
+  animated?: boolean;
+};
+
 /** 목록 한 줄. 하위 항목이 있으면 sub에 넣습니다. */
 export type Bullet = string | { text: string; sub: string[] };
 
@@ -35,6 +47,12 @@ export type Project = {
   hue: number;
   /** 커버에 그릴 목업의 종류. 없으면 커버를 그리지 않습니다. */
   cover?: "commerce" | "contract" | "video" | "challenge" | "memo";
+  /** 커버의 창 안에 CSS 그림 대신 넣을 실제 화면 */
+  coverImage?: Media;
+  /** 메인 카드에 붙는 작은 앱 아이콘 */
+  icon?: Media;
+  /** 상세 페이지가 없는 카드에서 눌러서 크게 보는 그림 */
+  figure?: Media;
   /** 커버 왼쪽 아래에 띄우는 사실 정보. 없으면 숨깁니다. */
   coverChip?: { value: string; label: string };
   /** 수치. note에는 수치의 조건(기간, 응답 수 등)을 적습니다. */
@@ -50,6 +68,8 @@ export type Project = {
   approach?: { title: string; body: string }[];
   /** 기술을 고른 이유 */
   decisions?: { title: string; body: string }[];
+  /** 기술 선정 구역 위에 놓는 그림 (아키텍처 등) */
+  decisionsFigure?: Media;
   /** "한 일". 메인의 작은 카드에서는 body만 보여줍니다. */
   work: WorkItem[];
   /** 묶음으로 나눈 작업·기능 목록 (기간별 작업, 앱과 관리자 페이지 등) */
@@ -58,8 +78,15 @@ export type Project = {
     eyebrow: string;
     items: { label: string; note?: string; bullets: Bullet[] }[];
   };
-  /** 사용자 피드백과 그에 맞춘 개선 */
-  feedback?: { issue: string; fix: string }[];
+  /** 사용자 피드백과 그에 맞춘 개선. media는 개선 결과 화면입니다. */
+  feedback?: { issue: string; fix: string; media?: Media }[];
+  /** 화면으로 보기. phone은 세로 앱 화면 가로 갤러리, desktop은 순서가 있는 흐름 */
+  screens?: {
+    label: string;
+    body?: string;
+    kind: "phone" | "desktop";
+    shots: Media[];
+  }[];
   outcome?: string[];
   retrospective?: string;
 };
@@ -174,12 +201,12 @@ export const projects: Project[] = [
     work: [
       {
         title: "레거시 유지보수 및 리팩토링",
-        body: "기존 외주 개발 서비스의 크리티컬 버그를 수정하고, 파일 저장 방식을 로컬 저장에서 클라우드 스토리지로 마이그레이션해 안정성을 확보했습니다.",
+        body: "기존 외주 개발 서비스의 크리티컬 버그를 수정하고, NCP 인스턴스 안에 저장하던 파일을 NCP Object Storage로 마이그레이션해 안정성을 확보했습니다.",
       },
       {
         title: "인프라 및 CI/CD 구축",
         body: "On-Premise 환경의 FE/BE 개발 서버와 NCP 기반 운영 서버를 직접 세팅하고 관리했습니다. Docker와 GitHub Actions로 자동 배포 파이프라인을 구축했습니다.",
-        points: ["개발·운영 서버 분리와 자동 배포 세팅", "클라우드 스토리지 연동"],
+        points: ["개발·운영 서버 분리와 자동 배포 세팅", "NCP Object Storage 연동"],
       },
       {
         title: "계약 관리",
@@ -291,6 +318,63 @@ export const projects: Project[] = [
     stack: ["Flutter", "FastAPI", "MUX", "Supabase", "AWS S3", "React (Vite)"],
     hue: 150,
     cover: "video",
+    coverImage: {
+      src: "/projects/pome/cover.webp",
+      width: 420,
+      height: 887,
+      alt: "POME 앱 맞춤 운동 탭 화면",
+    },
+    screens: [
+      {
+        label: "로그인과 홈",
+        body: "카카오, 구글, 애플 소셜 로그인과 체형 분석·맞춤 운동·마이페이지 3종 탭으로 이루어진 홈 화면입니다.",
+        kind: "phone",
+        shots: [
+          { src: "/projects/pome/app-02.webp", width: 540, height: 1140, alt: "POME 앱 로그인 화면. 카카오, Google, Apple로 시작하기 버튼이 있다", caption: "소셜 로그인" },
+          { src: "/projects/pome/app-04.webp", width: 540, height: 1140, alt: "맞춤 운동 탭. 정밀 체형분석 패키지를 신청하면 맞춤 운동을 할 수 있다는 안내", caption: "맞춤 운동 탭" },
+          { src: "/projects/pome/app-05.webp", width: 540, height: 1140, alt: "마이페이지 탭. 설정과 개인정보 처리방침, 로그아웃 등 메뉴 목록", caption: "마이페이지 탭" },
+        ],
+      },
+      {
+        label: "정밀 체형 분석",
+        body: "체형 사진을 등록하고 알림을 설정해 두면, 분석이 끝난 뒤 결과 화면에서 리포트를 확인합니다.",
+        kind: "phone",
+        shots: [
+          { src: "/projects/pome/app-06.webp", width: 540, height: 1140, alt: "분석을 위해 앞모습, 옆모습, 뒷모습 사진 4장을 첨부하는 화면. 예시 그림은 캐릭터다", caption: "체형 사진 등록" },
+          { src: "/projects/pome/app-07.webp", width: 540, height: 1140, alt: "체형을 분석해 리포트를 보내드리겠다는 안내와 알림 켜기 버튼", caption: "알림 설정" },
+          { src: "/projects/pome/app-08.webp", width: 540, height: 1140, alt: "체형 정밀 분석 리포트가 도착했다는 화면과 리포트 열어보기 버튼", caption: "리포트 도착" },
+          { src: "/projects/pome/app-10.webp", width: 540, height: 1140, alt: "체형 분석 요약. 균형 점수와 부위별 상태를 보여주는 방사형 그래프", caption: "분석 결과" },
+        ],
+      },
+      {
+        label: "간단 체형 분석 (AI)",
+        body: "GPT API로 구현한 AI 체형 분석입니다. 신청 후 바로 결과를 확인할 수 있습니다.",
+        kind: "phone",
+        shots: [
+          { src: "/projects/pome/app-13.webp", width: 540, height: 1140, alt: "체형을 분석 중이라는 안내와 분석 완료 알림 받기 버튼", caption: "분석 중" },
+          { src: "/projects/pome/app-14.webp", width: 540, height: 1140, alt: "체형 분석 결과. 총점과 코멘트 요약, 부위별 분석 결과", caption: "분석 결과" },
+        ],
+      },
+      {
+        label: "관리자 페이지 · 체형 분석에서 운동 배정까지",
+        body: "유저가 체형 사진을 등록하면 관리자 페이지에서 분석 리포트를 작성하고, 31일치 운동을 세팅해 배정합니다.",
+        kind: "desktop",
+        shots: [
+          { src: "/projects/pome/admin-23.webp", width: 1400, height: 857, alt: "관리자 페이지의 체형 분석 리포트 작성 화면. 왼쪽에 결과 이미지와 원본 이미지 칸, 오른쪽에 부위별 분석 항목", caption: "유저가 올린 이미지를 내려받아 분석하고, 분석 결과 이미지를 업로드합니다." },
+          { src: "/projects/pome/admin-24.webp", width: 1400, height: 857, alt: "최종 의견 입력란과 부위별 점수를 설정하는 방사형 그래프 화면", caption: "유저에게 표시될 그래프를 설정합니다." },
+          { src: "/projects/pome/admin-25.webp", width: 1400, height: 857, alt: "1일차부터 31일차까지 칸이 나뉜 맞춤 운동 선택 화면", caption: "31일치 운동을 세팅합니다." },
+          { src: "/projects/pome/admin-26.webp", width: 1400, height: 857, alt: "맞춤 운동 선택 화면 위에 열린 프리셋 가져오기 창. 전체 불러오기와 일부 불러오기 버튼", caption: "기존에 정해둔 운동 프리셋에서 일부 또는 전체를 가져와 씁니다." },
+          { src: "/projects/pome/admin-27.webp", width: 1400, height: 857, alt: "날짜별 칸마다 운동이 채워진 맞춤 운동 선택 화면과 완료 버튼", caption: "매핑이 끝나면 완료해 운동을 배정합니다." },
+        ],
+      },
+      {
+        label: "개발자용 AI 테스트 페이지",
+        kind: "desktop",
+        shots: [
+          { src: "/projects/pome/admin-29.webp", width: 1400, height: 857, alt: "정면, 좌측, 우측, 후면 사진 업로드 칸과 분석 시작 버튼이 있는 AI 테스트 화면", caption: "체형 사진을 올려 GPT API로 구현한 API의 결과 데이터를 확인합니다." },
+        ],
+      },
+    ],
     coverChip: { value: "Flutter", label: "MUX 비디오 스트리밍" },
     background: [
       "프론트엔드 개발자로서 앱 개발 지식을 쌓고 싶어 부트캠프에서 진행한 앱 프로젝트입니다. 창업 캠프라 팀원이 각자 역할을 나눴고, 개발은 전부 혼자 맡았습니다.",
@@ -372,6 +456,19 @@ export const projects: Project[] = [
     ],
     hue: 280,
     cover: "memo",
+    coverImage: {
+      src: "/projects/moum/cover.webp",
+      width: 900,
+      height: 508,
+      alt: "MOUM 나의 모음 페이지. 링크를 입력해 저장하는 검색창과 프로필",
+    },
+    decisionsFigure: {
+      src: "/projects/moum/architecture.webp",
+      width: 1600,
+      height: 790,
+      alt: "MOUM 서비스 아키텍처 그림. 프론트엔드의 React, React Query, Recoil, Axios, styled-components, Tailwind CSS와 백엔드, 배포 구성",
+      caption: "서비스 아키텍처",
+    },
     coverChip: { value: "React Query", label: "Recoil · Tailwind CSS" },
     metrics: [
       { label: "개선 전 만족도", value: 52.3, suffix: "%", note: "3일간 응답 73개" },
@@ -431,12 +528,30 @@ export const projects: Project[] = [
       {
         issue: "사이트 설명이 부족하고 기능을 어디서 쓰는지 모르겠다",
         fix: "모음 페이지 사용법 설명 팝업 제작",
+        media: {
+          src: "/projects/moum/feedback-guide.webp",
+          width: 960,
+          height: 541,
+          alt: "모음 페이지에서 물음표 버튼을 누르면 'moum 사용 가이드' 팝업이 열리는 움직이는 화면",
+          caption: "사용법 설명 팝업",
+          animated: true,
+        },
       },
       {
         issue: "조각 만들기가 모음 만들기보다 접근하기 어렵다",
         fix: "조각 목록에 조각 추가 버튼 제작",
       },
-      { issue: "소셜 로그인이 잘 안 보인다", fix: "소셜 로그인 버튼 색상 수정" },
+      {
+        issue: "소셜 로그인이 잘 안 보인다",
+        fix: "소셜 로그인 버튼 색상 수정",
+        media: {
+          src: "/projects/moum/feedback-social-login.webp",
+          width: 513,
+          height: 644,
+          alt: "구글 계정으로 시작하기 버튼이 위에 있는 MOUM 로그인 화면",
+          caption: "소셜 로그인 버튼",
+        },
+      },
       {
         issue: "랜딩 페이지를 내린 뒤 맨 위로 가고 싶다",
         fix: "맨 위로 바로가기 버튼 추가",
@@ -467,6 +582,20 @@ export const projects: Project[] = [
     role: "프론트엔드 · 백엔드",
     stack: ["TypeScript", "React Query", "Recoil", "React Router", "Flask", "React Native WebView"],
     hue: 45,
+    links: [{ label: "GitHub", href: "https://github.com/TTWord/DanuhWeb" }],
+    icon: {
+      src: "/projects/danuh/icon.webp",
+      width: 160,
+      height: 161,
+      alt: "DANUH 앱 아이콘. 보라색 바탕에 픽셀로 그린 단어장 캐릭터",
+    },
+    figure: {
+      src: "/projects/danuh/architecture.webp",
+      width: 2000,
+      height: 1029,
+      alt: "DANUH 서비스 아키텍처 그림. React, React Query, Recoil, Axios 프론트엔드와 Flask 백엔드, AWS 배포 구성",
+      caption: "서비스 아키텍처",
+    },
     work: [
       { body: "회사를 다니면서 웹뷰 앱을 더 숙련하기 위해 시작했습니다." },
       {

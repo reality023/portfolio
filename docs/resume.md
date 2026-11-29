@@ -71,7 +71,7 @@
 - **역할**: 풀스택 개발
 - **기술**: Naver Cloud Platform, FastAPI, Next.js, Recoil, React Query, Docker
 - **한 일**
-  - 레거시 유지보수 및 리팩토링: 기존 외주 개발 서비스의 크리티컬 버그를 수정하고, 파일 저장 방식을 로컬 저장에서 AWS S3로 마이그레이션해 안정성을 확보했다.
+  - 레거시 유지보수 및 리팩토링: 기존 외주 개발 서비스의 크리티컬 버그를 수정하고, NCP 인스턴스 안에 저장하던 파일을 NCP Object Storage로 마이그레이션해 안정성을 확보했다.
   - 인프라 및 CI/CD 구축: On-Premise 환경의 FE/BE 개발 서버와 NCP 기반 운영 서버를 직접 세팅하고 관리했다. Docker와 GitHub Actions로 자동 배포 파이프라인을 구축했다.
   - 코어 비즈니스 로직 개발: 제약회사와 CSO 간 계약 관리 기능, 전자계약 모듈, 실적 정산 관리 시스템을 개발했다.
 
@@ -173,4 +173,6 @@
 
 - **POME 기간**: 원문 2024.07 – 2025.10 → 2025.05 – 2025.10
 - **MOUM 기술**: 원문 AWS S3, MUX, Flutter, FastAPI → React, Tailwind CSS, React Query, Recoil
+- **ValueLink 파일 저장 이전**: 원문 "로컬 저장에서 AWS S3 마이그레이션" → NCP 인스턴스 안에 저장하던 파일을 NCP Object Storage로 이전
+- **ValueLink 시작 시점**: 2024년 9월이 맞다 (노션의 2024년 6월 말은 틀림)
 - **Hi-Me 소속과 표기**: 프로젝트란의 "그릿지 워커" → 주식회사 소프트스퀘어드, 서비스명은 "Hi-Me"로 통일

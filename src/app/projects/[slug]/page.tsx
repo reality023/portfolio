@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { CountUp, Reveal, ScrollProgress } from "@/components/motion-bits";
 import { ProjectCover } from "@/components/project-cover";
 import { SplitText } from "@/components/split-text";
+import { Shot } from "@/components/zoomable";
 import {
   detailProjects,
   getProject,
@@ -84,7 +85,25 @@ export default async function ProjectPage({
       key: "decisions",
       title: "기술 선정",
       eyebrow: "Tech Decisions",
-      body: <Steps steps={project.decisions} />,
+      body: (
+        <>
+          {project.decisionsFigure && (
+            <figure className="mb-4">
+              <Shot
+                media={project.decisionsFigure}
+                frame="plain"
+                sizes="(min-width: 768px) 44rem, 92vw"
+              />
+              {project.decisionsFigure.caption && (
+                <figcaption className="mt-2 font-mono text-xs text-muted">
+                  {project.decisionsFigure.caption}
+                </figcaption>
+              )}
+            </figure>
+          )}
+          <Steps steps={project.decisions} />
+        </>
+      ),
     },
     project.work.length > 0 && {
       key: "work",
@@ -108,6 +127,65 @@ export default async function ProjectPage({
               )}
               <BulletList bullets={group.bullets} />
             </Reveal>
+          ))}
+        </div>
+      ),
+    },
+    project.screens?.length && {
+      key: "screens",
+      title: "화면으로 보기",
+      eyebrow: "Screens",
+      body: (
+        <div className="space-y-12">
+          {project.screens.map((group) => (
+            <div key={group.label}>
+              <h3 className="text-lg font-semibold text-fg">{group.label}</h3>
+              {group.body && (
+                <p className="mt-1.5 text-base text-pretty">{group.body}</p>
+              )}
+              {group.kind === "phone" ? (
+                <ul className="shot-row mt-5" aria-label={`${group.label} 화면`}>
+                  {group.shots.map((shot) => (
+                    <li key={shot.src} className="shot-row-item">
+                      <Shot media={shot} frame="phone" sizes="13rem" />
+                      {shot.caption && (
+                        <p className="mt-2.5 text-center text-sm text-muted">
+                          {shot.caption}
+                        </p>
+                      )}
+                    </li>
+                  ))}
+                </ul>
+              ) : (
+                <ol
+                  className={`mt-5 grid gap-x-4 gap-y-7 ${group.shots.length > 1 ? "sm:grid-cols-2" : ""}`}
+                >
+                  {group.shots.map((shot, i) => (
+                    <li key={shot.src}>
+                      {shot.caption && (
+                        <p className="mb-3 flex min-h-[3.5rem] gap-3 text-[0.95rem] leading-7 text-fg/90">
+                          {group.shots.length > 1 && (
+                            <span className="font-mono text-sm leading-7 font-semibold text-accent">
+                              {String(i + 1).padStart(2, "0")}
+                            </span>
+                          )}
+                          <span className="text-pretty">{shot.caption}</span>
+                        </p>
+                      )}
+                      <Shot
+                        media={shot}
+                        frame="desktop"
+                        sizes={
+                          group.shots.length > 1
+                            ? "(min-width: 640px) 22rem, 92vw"
+                            : "(min-width: 768px) 44rem, 92vw"
+                        }
+                      />
+                    </li>
+                  ))}
+                </ol>
+              )}
+            </div>
           ))}
         </div>
       ),
@@ -139,6 +217,17 @@ export default async function ProjectPage({
                 </span>
                 {item.fix}
               </p>
+              {item.media && (
+                <figure
+                  className={`sm:col-span-2 sm:col-start-2 ${item.media.width > item.media.height ? "" : "max-w-[15rem]"}`}
+                >
+                  <Shot
+                    media={item.media}
+                    frame={item.media.width > item.media.height ? "desktop" : "plain"}
+                    sizes="(min-width: 768px) 40rem, 88vw"
+                  />
+                </figure>
+              )}
             </Reveal>
           ))}
         </ol>
@@ -378,7 +467,7 @@ function Section({
             {title}
           </h2>
         </div>
-        <div className="text-[1.05rem] leading-[1.8] text-muted sm:text-lg">
+        <div className="min-w-0 text-[1.05rem] leading-[1.8] text-muted sm:text-lg">
           {children}
         </div>
       </section>

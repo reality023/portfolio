@@ -203,7 +203,7 @@ TypeScript와 JavaScript는 이력서의 기술 목록에 없다.
   - Recoil: 서버 상태가 React Query로 빠져 작아진 전역 상태를 쉽게 관리하려고 썼다.
   - React Router: 앱처럼 보이도록 네비게이션 푸시/팝을 구현했다.
   - React Native + WebView: 웹 개발이 주력이라 앱을 새로 만드는 것보다 빠르고, 업데이트 때 심사 시간이 들지 않는다.
-- **링크**: 프론트엔드와 백엔드 GitHub 링크가 걸려 있으나 주소를 가져오지 못했다.
+- **링크**: https://github.com/TTWord/DanuhWeb (본인 확인)
 - **화면 자료**: 대표 이미지, 서비스 아키텍처 그림
 - 기능 목록과 결과는 노션에 없다.
 
@@ -260,12 +260,17 @@ TypeScript와 JavaScript는 이력서의 기술 목록에 없다.
 - 회사 프로젝트 데이터베이스의 "Weather Prediction API" 항목 전체
 - Dear My Home 항목의 숨은 속성 두 개: 은행 API 연동과 D3.js 시각화에 관한 영어 문단
 
+## 본인 확인으로 정해진 것
+
+2026-11-29에 본인이 답한 내용이다.
+
+- **ValueLink 파일 저장 이전**: NCP 인스턴스 안에 저장하던 파일을 NCP Object Storage로 이전했다. 이력서의 "AWS S3"가 틀렸다.
+- **ValueLink 시작 시점**: 2024년 9월이 맞다.
+- **스크린샷 공개**: 노션에 있는 스크린샷과 GIF를 포트폴리오 사이트에 실어도 된다.
+- **DANUH 저장소**: https://github.com/TTWord/DanuhWeb
+
 ## 확인 필요
 
-1. ValueLink의 파일 저장 이전 대상이 AWS S3인지 NCP Object Storage인지.
-2. ValueLink 시작 시점. 노션은 2024년 6월 말, 이력서는 2024년 9월이다.
-3. POME가 앱스토어나 플레이스토어에 출시됐는지. 노션에도 스토어 링크는 없다.
-4. DearMyHome 플레이스토어 링크의 패키지명이 `laud_flutter`다. 노션 본문은 React Native + Expo로 빌드했다고 적혀 있다.
-5. DANUH의 GitHub 주소와 사이트에 올릴지 여부.
-6. 스크린샷과 GIF를 포트폴리오 사이트에 실어도 되는지. POME 스크린샷에는 체형 사진이 포함되어 있을 수 있다.
-7. Hi-Me의 실제 고객사 이름(스토어 표기는 Medi Plus Solution)을 사이트에 적어도 되는지.
+1. POME가 앱스토어나 플레이스토어에 출시됐는지. 노션에도 스토어 링크는 없다.
+2. DearMyHome 플레이스토어 링크의 패키지명이 `laud_flutter`다. 노션 본문은 React Native + Expo로 빌드했다고 적혀 있다.
+3. Hi-Me의 실제 고객사 이름(스토어 표기는 Medi Plus Solution)을 사이트에 적어도 되는지.

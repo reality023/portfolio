@@ -1,9 +1,11 @@
+import Image from "next/image";
 import { BentoCard } from "@/components/bento-card";
 import { HeroStage } from "@/components/hero-stage";
 import { Marquee } from "@/components/marquee";
 import { CountUp, Magnetic } from "@/components/motion-bits";
 import { ProjectCover } from "@/components/project-cover";
 import { SplitText } from "@/components/split-text";
+import { Zoomable } from "@/components/zoomable";
 import {
   certificates,
   education,
@@ -453,7 +455,16 @@ function ProjectNote({
             {project.org} ·{" "}
             <span className="whitespace-nowrap">{project.period}</span>
           </p>
-          <h3 className="mt-2.5 text-xl font-bold tracking-[-0.02em] sm:text-[1.4rem]">
+          <h3 className="mt-2.5 flex items-center gap-3 text-xl font-bold tracking-[-0.02em] sm:text-[1.4rem]">
+            {project.icon && (
+              <Image
+                src={project.icon.src}
+                width={project.icon.width}
+                height={project.icon.height}
+                alt={project.icon.alt}
+                className="size-9 rounded-[22%] shadow-(--shadow)"
+              />
+            )}
             {project.title}
           </h3>
           <p className="mt-1.5 text-sm text-muted">{project.summary}</p>
@@ -461,16 +472,42 @@ function ProjectNote({
             <p className="mt-1 text-sm text-muted">역할 · {project.role}</p>
           )}
         </div>
-        <ul
-          className={`space-y-2.5 text-sm leading-relaxed text-fg/85 ${wide ? "md:col-start-2 md:row-span-2 md:row-start-1" : ""}`}
+        <div
+          className={wide ? "md:col-start-2 md:row-span-2 md:row-start-1" : ""}
         >
-          {project.work.map((item) => (
-            <li key={item.body} className="flex gap-2.5 text-pretty">
-              <span className="mt-[0.6rem] size-1 shrink-0 rounded-full bg-accent" />
-              {item.body}
-            </li>
-          ))}
-        </ul>
+          <ul className="space-y-2.5 text-sm leading-relaxed text-fg/85">
+            {project.work.map((item) => (
+              <li key={item.body} className="flex gap-2.5 text-pretty">
+                <span className="mt-[0.6rem] size-1 shrink-0 rounded-full bg-accent" />
+                {item.body}
+              </li>
+            ))}
+          </ul>
+          {(project.figure || project.links?.length) && (
+            <div className="mt-5 flex flex-wrap gap-2">
+              {project.figure && (
+                <Zoomable
+                  media={project.figure}
+                  label={`${project.title} ${project.figure.caption ?? "그림"} 크게 보기`}
+                  className="btn btn-ghost inline-flex! w-auto! px-4 py-2 text-sm font-medium text-fg"
+                >
+                  {project.figure.caption ?? "그림"} 보기 ⤢
+                </Zoomable>
+              )}
+              {project.links?.map((link) => (
+                <a
+                  key={link.label}
+                  href={link.href}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="btn btn-ghost px-4 py-2 text-sm font-medium text-fg"
+                >
+                  {link.label} ↗
+                </a>
+              ))}
+            </div>
+          )}
+        </div>
         <ul
           className={`flex flex-wrap gap-1.5 ${wide ? "md:col-start-1 md:row-start-2 md:self-end" : "mt-auto"}`}
         >
