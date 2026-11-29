@@ -11,9 +11,12 @@ import type { Project } from "@/content/projects";
 export function ProjectCover({
   project,
   className = "",
+  eager = false,
 }: {
   project: Project;
   className?: string;
+  /** 첫 화면에 크게 보이는 커버(상세 페이지)는 바로 불러옵니다. */
+  eager?: boolean;
 }) {
   const chip = project.coverChip;
   if (!project.cover) return null;
@@ -52,6 +55,7 @@ export function ProjectCover({
                     src={shot.src}
                     alt={shot.alt}
                     fill
+                    loading={eager ? "eager" : "lazy"}
                     sizes={phone ? "(min-width: 768px) 15rem, 40vw" : "(min-width: 768px) 34rem, 80vw"}
                   />
                 </div>

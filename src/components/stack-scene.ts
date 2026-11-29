@@ -91,7 +91,11 @@ function readPalette(): Palette {
   const css = getComputedStyle(document.documentElement);
   const v = (name: string, fallback: string) =>
     css.getPropertyValue(name).trim() || fallback;
-  const dark = matchMedia("(prefers-color-scheme: dark)").matches;
+  // 사용자가 고른 테마가 있으면 그것을, 없으면 기기 설정을 따릅니다.
+  const chosen = document.documentElement.getAttribute("data-theme");
+  const dark =
+    chosen === "dark" ||
+    (chosen !== "light" && matchMedia("(prefers-color-scheme: dark)").matches);
   const accent = new Color(v("--accent", "#8f86ff"));
   const aqua = new Color(v("--accent-2", "#45e0cc"));
   const ember = new Color(v("--accent-3", "#ff8f6b"));
@@ -533,6 +537,12 @@ export function createStackScene({
   applyPalette();
   const schemeQuery = matchMedia("(prefers-color-scheme: dark)");
   schemeQuery.addEventListener("change", applyPalette);
+  // 전환 버튼으로 테마가 바뀌면 장면을 다시 만들지 않고 색만 바꿉니다.
+  const themeObserver = new MutationObserver(applyPalette);
+  themeObserver.observe(document.documentElement, {
+    attributes: true,
+    attributeFilter: ["data-theme"],
+  });
 
   /* ── 입력: 포인터, 스크롤, 크기 ─────────────────────────── */
   const pointer = new Vector2(0, 0); // -1..1, 캔버스 기준
@@ -704,6 +714,7 @@ export function createStackScene({
       document.removeEventListener("visibilitychange", sync);
       window.removeEventListener("pointermove", onPointerMove);
       schemeQuery.removeEventListener("change", applyPalette);
+      themeObserver.disconnect();
       scene.traverse((o) => {
         const m = o as Mesh;
         m.geometry?.dispose();

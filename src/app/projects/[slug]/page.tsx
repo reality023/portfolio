@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { CountUp, Reveal, ScrollProgress } from "@/components/motion-bits";
 import { ProjectCover } from "@/components/project-cover";
 import { SplitText } from "@/components/split-text";
+import { ThemeToggle } from "@/components/theme-toggle";
 import { Shot } from "@/components/zoomable";
 import {
   detailProjects,
@@ -270,14 +271,18 @@ export default async function ProjectPage({
           <Link href="/#projects" className="btn btn-ghost px-4 py-2 text-sm font-medium text-muted hover:text-fg">
             ← 전체 프로젝트
           </Link>
-          <p className="font-mono text-xs text-muted">
-            Case {String(index + 1).padStart(2, "0")} / {String(detailProjects.length).padStart(2, "0")}
-          </p>
+          <div className="flex items-center gap-3">
+            <p className="font-mono text-xs text-muted">
+              Case {String(index + 1).padStart(2, "0")} / {String(detailProjects.length).padStart(2, "0")}
+            </p>
+            <ThemeToggle />
+          </div>
         </nav>
 
         <ProjectCover
           project={project}
           className="cover-detail mt-5 h-64 rounded-[1.75rem] sm:h-[26rem]"
+          eager
         />
 
         <header className="mt-10 sm:mt-14">

@@ -5,6 +5,7 @@ import { Marquee } from "@/components/marquee";
 import { CountUp, Magnetic } from "@/components/motion-bits";
 import { ProjectCover } from "@/components/project-cover";
 import { SplitText } from "@/components/split-text";
+import { ThemeToggle } from "@/components/theme-toggle";
 import { Zoomable } from "@/components/zoomable";
 import {
   certificates,
@@ -59,6 +60,7 @@ export default function Home() {
           >
             연락처
           </a>
+          <ThemeToggle className="ml-1" />
         </nav>
       </header>
 
