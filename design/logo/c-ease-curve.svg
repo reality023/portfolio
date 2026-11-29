@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32" role="img" aria-label="박수봉 로고 시안 C: 이징 곡선">
+  <defs>
+    <linearGradient id="c-grad" x1="0" y1="0" x2="32" y2="32" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#7a6cf5"/>
+      <stop offset="1" stop-color="#f0703f"/>
+    </linearGradient>
+  </defs>
+  <rect width="32" height="32" rx="8" fill="url(#c-grad)"/>
+  <g fill="none" stroke="#fff" stroke-linecap="round">
+    <path d="M7 25H16M25 7H16" stroke-width="1.6" opacity="0.6"/>
+    <path d="M7 25C17 25 15 7 25 7" stroke-width="3.6"/>
+  </g>
+  <g fill="#fff">
+    <circle cx="16" cy="25" r="2.2"/>
+    <circle cx="16" cy="7" r="2.2"/>
+  </g>
+</svg>

@@ -1,0 +1,1036 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>로고 시안 미리보기</title>
+<style>
+:root{--bg:#05060a;--card:#0b0d13;--card-2:#10131b;--line:rgb(255 255 255/.08);--line-strong:rgb(255 255 255/.14);--fg:#f1f2f6;--muted:#9ba1b4;--accent:#958dff;--accent-2:#45e0cc;--accent-3:#ff8f6b;
+  --l-bg:#eceef2;--l-card:#ffffff;--l-card-2:#f6f7fa;--l-fg:#0c0e14;--l-muted:#565c6e;--l-line:rgb(16 20 40/.14)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:14px/1.6 system-ui,-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;padding:32px 16px 64px}
+.wrap{max-width:1500px;margin:0 auto}
+h1{font-size:22px;margin:0 0 4px}
+.lead{color:var(--muted);margin:0 0 24px;max-width:70ch}
+.lead code{color:var(--fg)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line-strong);border-radius:20px;padding:20px}
+.card header{display:flex;align-items:center;gap:10px}
+h2{font-size:18px;margin:0}
+.pill{font-size:11px;padding:2px 8px;border-radius:99px;border:1px solid var(--line-strong);color:var(--muted)}
+.intent{color:var(--muted);margin:8px 0 4px;min-height:4.8em}
+h3{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:18px 0 8px;font-weight:600}
+svg{display:block}
+.dark{color:var(--fg)} .light{color:var(--l-fg)}
+.tabbar{display:flex;gap:6px;padding:6px 6px 0;border-radius:10px 10px 0 0;margin-bottom:6px;align-items:flex-end}
+.tabbar.dark{background:#1b1d24}.tabbar.light{background:#dfe1e6}
+.tab{display:flex;align-items:center;gap:8px;padding:7px 12px;border-radius:8px 8px 0 0;font-size:12px}
+.tabbar.dark .tab{background:#2a2d36}.tabbar.light .tab{background:#fff}
+.tab.ghost{background:transparent!important}
+.pix{display:flex;flex-wrap:wrap;gap:10px}
+.pix figure{margin:0;padding:8px;border-radius:10px;border:1px solid var(--line)}
+.pix figure.dark{background:#2a2d36}.pix figure.light{background:#fff}
+.pix canvas{display:block;width:96px;height:96px;image-rendering:pixelated}
+.pix figcaption{font-size:10px;margin-top:4px;opacity:.75}
+.navwrap{padding:14px;border-radius:14px;margin-bottom:8px}
+.navwrap.dark{background:var(--bg);border:1px solid var(--line)}
+.navwrap.light{background:var(--l-bg)}
+.navwrap small{display:block;font-size:10px;opacity:.6;margin-top:6px}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:8px;border-radius:999px;padding:8px 8px 8px 10px;backdrop-filter:blur(20px)}
+.navwrap.dark .nav{background:rgb(11 13 19/.7);border:1px solid var(--line-strong);color:var(--fg)}
+.navwrap.light .nav{background:rgb(255 255 255/.7);border:1px solid var(--l-line);color:var(--l-fg)}
+.brand{display:flex;align-items:center;gap:10px;font-weight:600;font-size:15px}
+.mark{display:grid;place-items:center;width:32px;height:32px}
+.links{display:flex;gap:4px;font-size:13px;align-items:center}
+.navwrap.dark .links{color:var(--muted)}.navwrap.light .links{color:var(--l-muted)}
+.links span{padding:4px 8px}
+.links .cta{border-radius:99px;padding:4px 12px;font-weight:500}
+.navwrap.dark .cta{background:var(--fg);color:var(--bg)}.navwrap.light .cta{background:var(--l-fg);color:var(--l-bg)}
+.big{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.tile{display:grid;place-items:center;gap:6px;padding:18px 8px 10px;border-radius:14px;border:1px solid var(--line)}
+.tile small{font-size:10px;opacity:.6}
+.tile.checker{grid-column:1/-1;background:linear-gradient(90deg,var(--bg) 50%,var(--l-bg) 50%)}
+.tile.checker small{color:var(--muted)}
+.tile.dark{background:var(--card-2)}.tile.light{background:var(--l-card)}
+.tile.accent{color:var(--accent-2)}
+.notes{margin-top:24px;color:var(--muted);font-size:12px}
+@media (max-width:420px){.big{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>박수봉 로고 시안 4종</h1>
+<p class="lead">상단 메뉴의 이름 왼쪽 마크(32px)와 브라우저 탭 아이콘(16px)에 쓸 시안입니다. 모두 32×32 격자 위에 손으로 그린 SVG이고, 글꼴이나 이미지를 쓰지 않습니다. 단색 버전은 <code>currentColor</code>라서 감싼 요소의 글자색을 따라갑니다. 어두운 배경용 단색은 밝은 선이 번져 보이는 현상을 감안해 획을 조금 가늘게 했습니다.</p>
+<div class="grid">
+
+  <section class="card" id="a">
+    <header><h2>A · 격자 ㅂ</h2><span class="pill">gridy × 박</span></header>
+    <p class="intent">블로그 아이디 gridy의 격자 위에 성 '박'의 초성 ㅂ을 3×4 칸으로 찍었습니다. ㅂ이 비우는 가운데 위 두 칸에는 작은 점을 남겨 격자임을 드러냅니다.</p>
+    <h3>파비콘 · 실제 16px / 32px</h3>
+    
+    <div class="tabbar dark">
+      <div class="tab"><span class="fav"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="16" height="16" role="img" aria-label="박수봉 로고 시안 A: 격자 ㅂ">
+  <defs>
+    <linearGradient id="a-grad" x1="2" y1="2" x2="30" y2="32" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#8a7dff"/>
+      <stop offset="1" stop-color="#1fbfab"/>
+    </linearGradient>
+  </defs>
+  <g fill="url(#a-grad)">
+    <rect x="2" y="2" width="8" height="6" rx="1.75"/>
+    <rect x="22" y="2" width="8" height="6" rx="1.75"/>
+    <rect x="2" y="10" width="8" height="6" rx="1.75"/>
+    <rect x="22" y="10" width="8" height="6" rx="1.75"/>
+    <rect x="2" y="18" width="8" height="6" rx="1.75"/>
+    <rect x="12" y="18" width="8" height="6" rx="1.75"/>
+    <rect x="22" y="18" width="8" height="6" rx="1.75"/>
+    <rect x="2" y="26" width="8" height="6" rx="1.75"/>
+    <rect x="12" y="26" width="8" height="6" rx="1.75"/>
+    <rect x="22" y="26" width="8" height="6" rx="1.75"/>
+    <rect x="14.5" y="3.5" width="3" height="3" rx="0.75" opacity="0.5"/>
+    <rect x="14.5" y="11.5" width="3" height="3" rx="0.75" opacity="0.5"/>
+  </g>
+</svg></span><span class="tt">박수봉 — 포트폴리오</span></div>
+      <div class="tab ghost"><span class="fav"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32" role="img" aria-label="박수봉 로고 시안 A: 격자 ㅂ">
+  <defs>
+    <linearGradient id="a-grad" x1="2" y1="2" x2="30" y2="32" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#8a7dff"/>
+      <stop offset="1" stop-color="#1fbfab"/>
+    </linearGradient>
+  </defs>
+  <g fill="url(#a-grad)">
+    <rect x="2" y="2" width="8" height="6" rx="1.75"/>
+    <rect x="22" y="2" width="8" height="6" rx="1.75"/>
+    <rect x="2" y="10" width="8" height="6" rx="1.75"/>
+    <rect x="22" y="10" width="8" height="6" rx="1.75"/>
+    <rect x="2" y="18" width="8" height="6" rx="1.75"/>
+    <rect x="12" y="18" width="8" height="6" rx="1.75"/>
+    <rect x="22" y="18" width="8" height="6" rx="1.75"/>
+    <rect x="2" y="26" width="8" height="6" rx="1.75"/>
+    <rect x="12" y="26" width="8" height="6" rx="1.75"/>
+    <rect x="22" y="26" width="8" height="6" rx="1.75"/>
+    <rect x="14.5" y="3.5" width="3" height="3" rx="0.75" opacity="0.5"/>
+    <rect x="14.5" y="11.5" width="3" height="3" rx="0.75" opacity="0.5"/>
+  </g>
+</svg></span><span class="tt">32px</span></div>
+    </div>
+    <div class="tabbar light">
+      <div class="tab"><span class="fav"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="16" height="16" role="img" aria-label="박수봉 로고 시안 A: 격자 ㅂ">
+  <defs>
+    <linearGradient id="a-grad" x1="2" y1="2" x2="30" y2="32" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#8a7dff"/>
+      <stop offset="1" stop-color="#1fbfab"/>
+    </linearGradient>
+  </defs>
+  <g fill="url(#a-grad)">
+    <rect x="2" y="2" width="8" height="6" rx="1.75"/>
+    <rect x="22" y="2" width="8" height="6" rx="1.75"/>
+    <rect x="2" y="10" width="8" height="6" rx="1.75"/>
+    <rect x="22" y="10" width="8" height="6" rx="1.75"/>
+    <rect x="2" y="18" width="8" height="6" rx="1.75"/>
+    <rect x="12" y="18" width="8" height="6" rx="1.75"/>
+    <rect x="22" y="18" width="8" height="6" rx="1.75"/>
+    <rect x="2" y="26" width="8" height="6" rx="1.75"/>
+    <rect x="12" y="26" width="8" height="6" rx="1.75"/>
+    <rect x="22" y="26" width="8" height="6" rx="1.75"/>
+    <rect x="14.5" y="3.5" width="3" height="3" rx="0.75" opacity="0.5"/>
+    <rect x="14.5" y="11.5" width="3" height="3" rx="0.75" opacity="0.5"/>
+  </g>
+</svg></span><span class="tt">박수봉 — 포트폴리오</span></div>
+      <div class="tab ghost"><span class="fav"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32" role="img" aria-label="박수봉 로고 시안 A: 격자 ㅂ">
+  <defs>
+    <linearGradient id="a-grad" x1="2" y1="2" x2="30" y2="32" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#8a7dff"/>
+      <stop offset="1" stop-color="#1fbfab"/>
+    </linearGradient>
+  </defs>
+  <g fill="url(#a-grad)">
+    <rect x="2" y="2" width="8" height="6" rx="1.75"/>
+    <rect x="22" y="2" width="8" height="6" rx="1.75"/>
+    <rect x="2" y="10" width="8" height="6" rx="1.75"/>
+    <rect x="22" y="10" width="8" height="6" rx="1.75"/>
+    <rect x="2" y="18" width="8" height="6" rx="1.75"/>
+    <rect x="12" y="18" width="8" height="6" rx="1.75"/>
+    <rect x="22" y="18" width="8" height="6" rx="1.75"/>
+    <rect x="2" y="26" width="8" height="6" rx="1.75"/>
+    <rect x="12" y="26" width="8" height="6" rx="1.75"/>
+    <rect x="22" y="26" width="8" height="6" rx="1.75"/>
+    <rect x="14.5" y="3.5" width="3" height="3" rx="0.75" opacity="0.5"/>
+    <rect x="14.5" y="11.5" width="3" height="3" rx="0.75" opacity="0.5"/>
+  </g>
+</svg></span><span class="tt">32px</span></div>
+    </div>
+    <h3>16px 래스터 확대 (1× · 2× 픽셀)</h3>
+    <div class="pix">
+      <figure class="dark"><canvas data-size="16" data-color="#f1f2f6"></canvas><figcaption>16×16 · 어두운 탭</figcaption><template><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32" role="img" aria-label="박수봉 로고 시안 A: 격자 ㅂ">
+  <defs>
+    <linearGradient id="a-grad" x1="2" y1="2" x2="30" y2="32" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#8a7dff"/>
+      <stop offset="1" stop-color="#1fbfab"/>
+    </linearGradient>
+  </defs>
+  <g fill="url(#a-grad)">
+    <rect x="2" y="2" width="8" height="6" rx="1.75"/>
+    <rect x="22" y="2" width="8" height="6" rx="1.75"/>
+    <rect x="2" y="10" width="8" height="6" rx="1.75"/>
+    <rect x="22" y="10" width="8" height="6" rx="1.75"/>
+    <rect x="2" y="18" width="8" height="6" rx="1.75"/>
+    <rect x="12" y="18" width="8" height="6" rx="1.75"/>
+    <rect x="22" y="18" width="8" height="6" rx="1.75"/>
+    <rect x="2" y="26" width="8" height="6" rx="1.75"/>
+    <rect x="12" y="26" width="8" height="6" rx="1.75"/>
+    <rect x="22" y="26" width="8" height="6" rx="1.75"/>
+    <rect x="14.5" y="3.5" width="3" height="3" rx="0.75" opacity="0.5"/>
+    <rect x="14.5" y="11.5" width="3" height="3" rx="0.75" opacity="0.5"/>
+  </g>
+</svg></template></figure>
+      <figure class="light"><canvas data-size="16" data-color="#0c0e14"></canvas><figcaption>16×16 · 밝은 탭</figcaption><template><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32" role="img" aria-label="박수봉 로고 시안 A: 격자 ㅂ">
+  <defs>
+    <linearGradient id="a-grad" x1="2" y1="2" x2="30" y2="32" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#8a7dff"/>
+      <stop offset="1" stop-color="#1fbfab"/>
+    </linearGradient>
+  </defs>
+  <g fill="url(#a-grad)">
+    <rect x="2" y="2" width="8" height="6" rx="1.75"/>
+    <rect x="22" y="2" width="8" height="6" rx="1.75"/>
+    <rect x="2" y="10" width="8" height="6" rx="1.75"/>
+    <rect x="22" y="10" width="8" height="6" rx="1.75"/>
+    <rect x="2" y="18" width="8" height="6" rx="1.75"/>
+    <rect x="12" y="18" width="8" height="6" rx="1.75"/>
+    <rect x="22" y="18" width="8" height="6" rx="1.75"/>
+    <rect x="2" y="26" width="8" height="6" rx="1.75"/>
+    <rect x="12" y="26" width="8" height="6" rx="1.75"/>
+    <rect x="22" y="26" width="8" height="6" rx="1.75"/>
+    <rect x="14.5" y="3.5" width="3" height="3" rx="0.75" opacity="0.5"/>
+    <rect x="14.5" y="11.5" width="3" height="3" rx="0.75" opacity="0.5"/>
+  </g>
+</svg></template></figure>
+      <figure class="dark"><canvas data-size="16" data-color="#f1f2f6"></canvas><figcaption>16×16 · 단색(어두운)</figcaption><template><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32" role="img" aria-label="박수봉 로고 시안 A: 격자 ㅂ (어두운 배경용 단색)">
+  <g fill="currentColor">
+    <rect x="2.25" y="2.25" width="7.5" height="5.5" rx="1.75"/>
+    <rect x="22.25" y="2.25" width="7.5" height="5.5" rx="1.75"/>
+    <rect x="2.25" y="10.25" width="7.5" height="5.5" rx="1.75"/>
+    <rect x="22.25" y="10.25" width="7.5" height="5.5" rx="1.75"/>
+    <rect x="2.25" y="18.25" width="7.5" height="5.5" rx="1.75"/>
+    <rect x="12.25" y="18.25" width="7.5" height="5.5" rx="1.75"/>
+    <rect x="22.25" y="18.25" width="7.5" height="5.5" rx="1.75"/>
+    <rect x="2.25" y="26.25" width="7.5" height="5.5" rx="1.75"/>
+    <rect x="12.25" y="26.25" width="7.5" height="5.5" rx="1.75"/>
+    <rect x="22.25" y="26.25" width="7.5" height="5.5" rx="1.75"/>
+    <rect x="14.5" y="3.5" width="3" height="3" rx="0.75" opacity="0.35"/>
+    <rect x="14.5" y="11.5" width="3" height="3" rx="0.75" opacity="0.35"/>
+  </g>
+</svg></template></figure>
+      <figure class="light"><canvas data-size="16" data-color="#0c0e14"></canvas><figcaption>16×16 · 단색(밝은)</figcaption><template><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32" role="img" aria-label="박수봉 로고 시안 A: 격자 ㅂ (밝은 배경용 단색)">
+  <g fill="currentColor">
+    <rect x="2" y="2" width="8" height="6" rx="1.75"/>
+    <rect x="22" y="2" width="8" height="6" rx="1.75"/>
+    <rect x="2" y="10" width="8" height="6" rx="1.75"/>
+    <rect x="22" y="10" width="8" height="6" rx="1.75"/>
+    <rect x="2" y="18" width="8" height="6" rx="1.75"/>
+    <rect x="12" y="18" width="8" height="6" rx="1.75"/>
+    <rect x="22" y="18" width="8" height="6" rx="1.75"/>
+    <rect x="2" y="26" width="8" height="6" rx="1.75"/>
+    <rect x="12" y="26" width="8" height="6" rx="1.75"/>
+    <rect x="22" y="26" width="8" height="6" rx="1.75"/>
+    <rect x="14.5" y="3.5" width="3" height="3" rx="0.75" opacity="0.4"/>
+    <rect x="14.5" y="11.5" width="3" height="3" rx="0.75" opacity="0.4"/>
+  </g>
+</svg></template></figure>
+      <figure class="dark"><canvas data-size="32" data-color="#f1f2f6"></canvas><figcaption>32×32 (레티나 16px)</figcaption><template><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32" role="img" aria-label="박수봉 로고 시안 A: 격자 ㅂ">
+  <defs>
+    <linearGradient id="a-grad" x1="2" y1="2" x2="30" y2="32" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#8a7dff"/>
+      <stop offset="1" stop-color="#1fbfab"/>
+    </linearGradient>
+  </defs>
+  <g fill="url(#a-grad)">
+    <rect x="2" y="2" width="8" height="6" rx="1.75"/>
+    <rect x="22" y="2" width="8" height="6" rx="1.75"/>
+    <rect x="2" y="10" width="8" height="6" rx="1.75"/>
+    <rect x="22" y="10" width="8" height="6" rx="1.75"/>
+    <rect x="2" y="18" width="8" height="6" rx="1.75"/>
+    <rect x="12" y="18" width="8" height="6" rx="1.75"/>
+    <rect x="22" y="18" width="8" height="6" rx="1.75"/>
+    <rect x="2" y="26" width="8" height="6" rx="1.75"/>
+    <rect x="12" y="26" width="8" height="6" rx="1.75"/>
+    <rect x="22" y="26" width="8" height="6" rx="1.75"/>
+    <rect x="14.5" y="3.5" width="3" height="3" rx="0.75" opacity="0.5"/>
+    <rect x="14.5" y="11.5" width="3" height="3" rx="0.75" opacity="0.5"/>
+  </g>
+</svg></template></figure>
+    </div>
+    <h3>상단 메뉴 실제 크기</h3>
+    
+    <div class="navwrap dark"><div class="nav"><a class="brand"><span class="mark"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32" role="img" aria-label="박수봉 로고 시안 A: 격자 ㅂ">
+  <defs>
+    <linearGradient id="a-grad" x1="2" y1="2" x2="30" y2="32" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#8a7dff"/>
+      <stop offset="1" stop-color="#1fbfab"/>
+    </linearGradient>
+  </defs>
+  <g fill="url(#a-grad)">
+    <rect x="2" y="2" width="8" height="6" rx="1.75"/>
+    <rect x="22" y="2" width="8" height="6" rx="1.75"/>
+    <rect x="2" y="10" width="8" height="6" rx="1.75"/>
+    <rect x="22" y="10" width="8" height="6" rx="1.75"/>
+    <rect x="2" y="18" width="8" height="6" rx="1.75"/>
+    <rect x="12" y="18" width="8" height="6" rx="1.75"/>
+    <rect x="22" y="18" width="8" height="6" rx="1.75"/>
+    <rect x="2" y="26" width="8" height="6" rx="1.75"/>
+    <rect x="12" y="26" width="8" height="6" rx="1.75"/>
+    <rect x="22" y="26" width="8" height="6" rx="1.75"/>
+    <rect x="14.5" y="3.5" width="3" height="3" rx="0.75" opacity="0.5"/>
+    <rect x="14.5" y="11.5" width="3" height="3" rx="0.75" opacity="0.5"/>
+  </g>
+</svg></span>박수봉</a><span class="links"><span>프로젝트</span><span>경력</span><span class="cta">연락처</span></span></div><small>기본형 · 어두운 배경</small></div>
+    <div class="navwrap light"><div class="nav"><a class="brand"><span class="mark"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32" role="img" aria-label="박수봉 로고 시안 A: 격자 ㅂ">
+  <defs>
+    <linearGradient id="a-grad" x1="2" y1="2" x2="30" y2="32" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#8a7dff"/>
+      <stop offset="1" stop-color="#1fbfab"/>
+    </linearGradient>
+  </defs>
+  <g fill="url(#a-grad)">
+    <rect x="2" y="2" width="8" height="6" rx="1.75"/>
+    <rect x="22" y="2" width="8" height="6" rx="1.75"/>
+    <rect x="2" y="10" width="8" height="6" rx="1.75"/>
+    <rect x="22" y="10" width="8" height="6" rx="1.75"/>
+    <rect x="2" y="18" width="8" height="6" rx="1.75"/>
+    <rect x="12" y="18" width="8" height="6" rx="1.75"/>
+    <rect x="22" y="18" width="8" height="6" rx="1.75"/>
+    <rect x="2" y="26" width="8" height="6" rx="1.75"/>
+    <rect x="12" y="26" width="8" height="6" rx="1.75"/>
+    <rect x="22" y="26" width="8" height="6" rx="1.75"/>
+    <rect x="14.5" y="3.5" width="3" height="3" rx="0.75" opacity="0.5"/>
+    <rect x="14.5" y="11.5" width="3" height="3" rx="0.75" opacity="0.5"/>
+  </g>
+</svg></span>박수봉</a><span class="links"><span>프로젝트</span><span>경력</span><span class="cta">연락처</span></span></div><small>기본형 · 밝은 배경</small></div>
+    
+    <div class="navwrap dark"><div class="nav"><a class="brand"><span class="mark"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32" role="img" aria-label="박수봉 로고 시안 A: 격자 ㅂ (어두운 배경용 단색)">
+  <g fill="currentColor">
+    <rect x="2.25" y="2.25" width="7.5" height="5.5" rx="1.75"/>
+    <rect x="22.25" y="2.25" width="7.5" height="5.5" rx="1.75"/>
+    <rect x="2.25" y="10.25" width="7.5" height="5.5" rx="1.75"/>
+    <rect x="22.25" y="10.25" width="7.5" height="5.5" rx="1.75"/>
+    <rect x="2.25" y="18.25" width="7.5" height="5.5" rx="1.75"/>
+    <rect x="12.25" y="18.25" width="7.5" height="5.5" rx="1.75"/>
+    <rect x="22.25" y="18.25" width="7.5" height="5.5" rx="1.75"/>
+    <rect x="2.25" y="26.25" width="7.5" height="5.5" rx="1.75"/>
+    <rect x="12.25" y="26.25" width="7.5" height="5.5" rx="1.75"/>
+    <rect x="22.25" y="26.25" width="7.5" height="5.5" rx="1.75"/>
+    <rect x="14.5" y="3.5" width="3" height="3" rx="0.75" opacity="0.35"/>
+    <rect x="14.5" y="11.5" width="3" height="3" rx="0.75" opacity="0.35"/>
+  </g>
+</svg></span>박수봉</a><span class="links"><span>프로젝트</span><span>경력</span><span class="cta">연락처</span></span></div><small>단색 · 어두운 배경 (currentColor)</small></div>
+    <div class="navwrap light"><div class="nav"><a class="brand"><span class="mark"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32" role="img" aria-label="박수봉 로고 시안 A: 격자 ㅂ (밝은 배경용 단색)">
+  <g fill="currentColor">
+    <rect x="2" y="2" width="8" height="6" rx="1.75"/>
+    <rect x="22" y="2" width="8" height="6" rx="1.75"/>
+    <rect x="2" y="10" width="8" height="6" rx="1.75"/>
+    <rect x="22" y="10" width="8" height="6" rx="1.75"/>
+    <rect x="2" y="18" width="8" height="6" rx="1.75"/>
+    <rect x="12" y="18" width="8" height="6" rx="1.75"/>
+    <rect x="22" y="18" width="8" height="6" rx="1.75"/>
+    <rect x="2" y="26" width="8" height="6" rx="1.75"/>
+    <rect x="12" y="26" width="8" height="6" rx="1.75"/>
+    <rect x="22" y="26" width="8" height="6" rx="1.75"/>
+    <rect x="14.5" y="3.5" width="3" height="3" rx="0.75" opacity="0.4"/>
+    <rect x="14.5" y="11.5" width="3" height="3" rx="0.75" opacity="0.4"/>
+  </g>
+</svg></span>박수봉</a><span class="links"><span>프로젝트</span><span>경력</span><span class="cta">연락처</span></span></div><small>단색 · 밝은 배경 (currentColor)</small></div>
+    <h3>크게 보기</h3>
+    <div class="big">
+      <div class="tile checker"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="160" height="160" role="img" aria-label="박수봉 로고 시안 A: 격자 ㅂ">
+  <defs>
+    <linearGradient id="a-grad" x1="2" y1="2" x2="30" y2="32" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#8a7dff"/>
+      <stop offset="1" stop-color="#1fbfab"/>
+    </linearGradient>
+  </defs>
+  <g fill="url(#a-grad)">
+    <rect x="2" y="2" width="8" height="6" rx="1.75"/>
+    <rect x="22" y="2" width="8" height="6" rx="1.75"/>
+    <rect x="2" y="10" width="8" height="6" rx="1.75"/>
+    <rect x="22" y="10" width="8" height="6" rx="1.75"/>
+    <rect x="2" y="18" width="8" height="6" rx="1.75"/>
+    <rect x="12" y="18" width="8" height="6" rx="1.75"/>
+    <rect x="22" y="18" width="8" height="6" rx="1.75"/>
+    <rect x="2" y="26" width="8" height="6" rx="1.75"/>
+    <rect x="12" y="26" width="8" height="6" rx="1.75"/>
+    <rect x="22" y="26" width="8" height="6" rx="1.75"/>
+    <rect x="14.5" y="3.5" width="3" height="3" rx="0.75" opacity="0.5"/>
+    <rect x="14.5" y="11.5" width="3" height="3" rx="0.75" opacity="0.5"/>
+  </g>
+</svg><small>a-grid-bieup.svg</small></div>
+      <div class="tile dark"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="96" height="96" role="img" aria-label="박수봉 로고 시안 A: 격자 ㅂ (어두운 배경용 단색)">
+  <g fill="currentColor">
+    <rect x="2.25" y="2.25" width="7.5" height="5.5" rx="1.75"/>
+    <rect x="22.25" y="2.25" width="7.5" height="5.5" rx="1.75"/>
+    <rect x="2.25" y="10.25" width="7.5" height="5.5" rx="1.75"/>
+    <rect x="22.25" y="10.25" width="7.5" height="5.5" rx="1.75"/>
+    <rect x="2.25" y="18.25" width="7.5" height="5.5" rx="1.75"/>
+    <rect x="12.25" y="18.25" width="7.5" height="5.5" rx="1.75"/>
+    <rect x="22.25" y="18.25" width="7.5" height="5.5" rx="1.75"/>
+    <rect x="2.25" y="26.25" width="7.5" height="5.5" rx="1.75"/>
+    <rect x="12.25" y="26.25" width="7.5" height="5.5" rx="1.75"/>
+    <rect x="22.25" y="26.25" width="7.5" height="5.5" rx="1.75"/>
+    <rect x="14.5" y="3.5" width="3" height="3" rx="0.75" opacity="0.35"/>
+    <rect x="14.5" y="11.5" width="3" height="3" rx="0.75" opacity="0.35"/>
+  </g>
+</svg><small>a-grid-bieup-mono-dark.svg</small></div>
+      <div class="tile light"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="96" height="96" role="img" aria-label="박수봉 로고 시안 A: 격자 ㅂ (밝은 배경용 단색)">
+  <g fill="currentColor">
+    <rect x="2" y="2" width="8" height="6" rx="1.75"/>
+    <rect x="22" y="2" width="8" height="6" rx="1.75"/>
+    <rect x="2" y="10" width="8" height="6" rx="1.75"/>
+    <rect x="22" y="10" width="8" height="6" rx="1.75"/>
+    <rect x="2" y="18" width="8" height="6" rx="1.75"/>
+    <rect x="12" y="18" width="8" height="6" rx="1.75"/>
+    <rect x="22" y="18" width="8" height="6" rx="1.75"/>
+    <rect x="2" y="26" width="8" height="6" rx="1.75"/>
+    <rect x="12" y="26" width="8" height="6" rx="1.75"/>
+    <rect x="22" y="26" width="8" height="6" rx="1.75"/>
+    <rect x="14.5" y="3.5" width="3" height="3" rx="0.75" opacity="0.4"/>
+    <rect x="14.5" y="11.5" width="3" height="3" rx="0.75" opacity="0.4"/>
+  </g>
+</svg><small>a-grid-bieup-mono-light.svg</small></div>
+      <div class="tile dark accent"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="96" height="96" role="img" aria-label="박수봉 로고 시안 A: 격자 ㅂ (어두운 배경용 단색)">
+  <g fill="currentColor">
+    <rect x="2.25" y="2.25" width="7.5" height="5.5" rx="1.75"/>
+    <rect x="22.25" y="2.25" width="7.5" height="5.5" rx="1.75"/>
+    <rect x="2.25" y="10.25" width="7.5" height="5.5" rx="1.75"/>
+    <rect x="22.25" y="10.25" width="7.5" height="5.5" rx="1.75"/>
+    <rect x="2.25" y="18.25" width="7.5" height="5.5" rx="1.75"/>
+    <rect x="12.25" y="18.25" width="7.5" height="5.5" rx="1.75"/>
+    <rect x="22.25" y="18.25" width="7.5" height="5.5" rx="1.75"/>
+    <rect x="2.25" y="26.25" width="7.5" height="5.5" rx="1.75"/>
+    <rect x="12.25" y="26.25" width="7.5" height="5.5" rx="1.75"/>
+    <rect x="22.25" y="26.25" width="7.5" height="5.5" rx="1.75"/>
+    <rect x="14.5" y="3.5" width="3" height="3" rx="0.75" opacity="0.35"/>
+    <rect x="14.5" y="11.5" width="3" height="3" rx="0.75" opacity="0.35"/>
+  </g>
+</svg><small>단색 + color: var(--accent-2)</small></div>
+    </div>
+  </section>
+
+  <section class="card" id="b">
+    <header><h2>B · 네 겹 유리판</h2><span class="pill">풀스택 층</span></header>
+    <p class="intent">첫 화면의 UI · State · API · Data 네 층 유리판을 위에서 비스듬히 본 납작한 판 네 장으로 줄였습니다. 사이트 히어로와 바로 이어지는 마크입니다.</p>
+    <h3>파비콘 · 실제 16px / 32px</h3>
+    
+    <div class="tabbar dark">
+      <div class="tab"><span class="fav"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="16" height="16" role="img" aria-label="박수봉 로고 시안 B: 네 겹 유리판">
+  <polygon points="16,1 30,4 16,7 2,4" fill="#8a7dff"/>
+  <polygon points="16,9 30,12 16,15 2,12" fill="#1fbfab"/>
+  <polygon points="16,17 30,20 16,23 2,20" fill="#f0703f"/>
+  <polygon points="16,25 30,28 16,31 2,28" fill="#6b7290"/>
+</svg></span><span class="tt">박수봉 — 포트폴리오</span></div>
+      <div class="tab ghost"><span class="fav"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32" role="img" aria-label="박수봉 로고 시안 B: 네 겹 유리판">
+  <polygon points="16,1 30,4 16,7 2,4" fill="#8a7dff"/>
+  <polygon points="16,9 30,12 16,15 2,12" fill="#1fbfab"/>
+  <polygon points="16,17 30,20 16,23 2,20" fill="#f0703f"/>
+  <polygon points="16,25 30,28 16,31 2,28" fill="#6b7290"/>
+</svg></span><span class="tt">32px</span></div>
+    </div>
+    <div class="tabbar light">
+      <div class="tab"><span class="fav"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="16" height="16" role="img" aria-label="박수봉 로고 시안 B: 네 겹 유리판">
+  <polygon points="16,1 30,4 16,7 2,4" fill="#8a7dff"/>
+  <polygon points="16,9 30,12 16,15 2,12" fill="#1fbfab"/>
+  <polygon points="16,17 30,20 16,23 2,20" fill="#f0703f"/>
+  <polygon points="16,25 30,28 16,31 2,28" fill="#6b7290"/>
+</svg></span><span class="tt">박수봉 — 포트폴리오</span></div>
+      <div class="tab ghost"><span class="fav"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32" role="img" aria-label="박수봉 로고 시안 B: 네 겹 유리판">
+  <polygon points="16,1 30,4 16,7 2,4" fill="#8a7dff"/>
+  <polygon points="16,9 30,12 16,15 2,12" fill="#1fbfab"/>
+  <polygon points="16,17 30,20 16,23 2,20" fill="#f0703f"/>
+  <polygon points="16,25 30,28 16,31 2,28" fill="#6b7290"/>
+</svg></span><span class="tt">32px</span></div>
+    </div>
+    <h3>16px 래스터 확대 (1× · 2× 픽셀)</h3>
+    <div class="pix">
+      <figure class="dark"><canvas data-size="16" data-color="#f1f2f6"></canvas><figcaption>16×16 · 어두운 탭</figcaption><template><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32" role="img" aria-label="박수봉 로고 시안 B: 네 겹 유리판">
+  <polygon points="16,1 30,4 16,7 2,4" fill="#8a7dff"/>
+  <polygon points="16,9 30,12 16,15 2,12" fill="#1fbfab"/>
+  <polygon points="16,17 30,20 16,23 2,20" fill="#f0703f"/>
+  <polygon points="16,25 30,28 16,31 2,28" fill="#6b7290"/>
+</svg></template></figure>
+      <figure class="light"><canvas data-size="16" data-color="#0c0e14"></canvas><figcaption>16×16 · 밝은 탭</figcaption><template><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32" role="img" aria-label="박수봉 로고 시안 B: 네 겹 유리판">
+  <polygon points="16,1 30,4 16,7 2,4" fill="#8a7dff"/>
+  <polygon points="16,9 30,12 16,15 2,12" fill="#1fbfab"/>
+  <polygon points="16,17 30,20 16,23 2,20" fill="#f0703f"/>
+  <polygon points="16,25 30,28 16,31 2,28" fill="#6b7290"/>
+</svg></template></figure>
+      <figure class="dark"><canvas data-size="16" data-color="#f1f2f6"></canvas><figcaption>16×16 · 단색(어두운)</figcaption><template><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32" role="img" aria-label="박수봉 로고 시안 B: 네 겹 유리판 (어두운 배경용 단색)">
+  <g fill="currentColor">
+    <polygon points="16,1.4 29.4,4 16,6.6 2.6,4"/>
+    <polygon points="16,9.4 29.4,12 16,14.6 2.6,12"/>
+    <polygon points="16,17.4 29.4,20 16,22.6 2.6,20"/>
+    <polygon points="16,25.4 29.4,28 16,30.6 2.6,28"/>
+  </g>
+</svg></template></figure>
+      <figure class="light"><canvas data-size="16" data-color="#0c0e14"></canvas><figcaption>16×16 · 단색(밝은)</figcaption><template><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32" role="img" aria-label="박수봉 로고 시안 B: 네 겹 유리판 (밝은 배경용 단색)">
+  <g fill="currentColor">
+    <polygon points="16,1 30,4 16,7 2,4"/>
+    <polygon points="16,9 30,12 16,15 2,12"/>
+    <polygon points="16,17 30,20 16,23 2,20"/>
+    <polygon points="16,25 30,28 16,31 2,28"/>
+  </g>
+</svg></template></figure>
+      <figure class="dark"><canvas data-size="32" data-color="#f1f2f6"></canvas><figcaption>32×32 (레티나 16px)</figcaption><template><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32" role="img" aria-label="박수봉 로고 시안 B: 네 겹 유리판">
+  <polygon points="16,1 30,4 16,7 2,4" fill="#8a7dff"/>
+  <polygon points="16,9 30,12 16,15 2,12" fill="#1fbfab"/>
+  <polygon points="16,17 30,20 16,23 2,20" fill="#f0703f"/>
+  <polygon points="16,25 30,28 16,31 2,28" fill="#6b7290"/>
+</svg></template></figure>
+    </div>
+    <h3>상단 메뉴 실제 크기</h3>
+    
+    <div class="navwrap dark"><div class="nav"><a class="brand"><span class="mark"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32" role="img" aria-label="박수봉 로고 시안 B: 네 겹 유리판">
+  <polygon points="16,1 30,4 16,7 2,4" fill="#8a7dff"/>
+  <polygon points="16,9 30,12 16,15 2,12" fill="#1fbfab"/>
+  <polygon points="16,17 30,20 16,23 2,20" fill="#f0703f"/>
+  <polygon points="16,25 30,28 16,31 2,28" fill="#6b7290"/>
+</svg></span>박수봉</a><span class="links"><span>프로젝트</span><span>경력</span><span class="cta">연락처</span></span></div><small>기본형 · 어두운 배경</small></div>
+    <div class="navwrap light"><div class="nav"><a class="brand"><span class="mark"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32" role="img" aria-label="박수봉 로고 시안 B: 네 겹 유리판">
+  <polygon points="16,1 30,4 16,7 2,4" fill="#8a7dff"/>
+  <polygon points="16,9 30,12 16,15 2,12" fill="#1fbfab"/>
+  <polygon points="16,17 30,20 16,23 2,20" fill="#f0703f"/>
+  <polygon points="16,25 30,28 16,31 2,28" fill="#6b7290"/>
+</svg></span>박수봉</a><span class="links"><span>프로젝트</span><span>경력</span><span class="cta">연락처</span></span></div><small>기본형 · 밝은 배경</small></div>
+    
+    <div class="navwrap dark"><div class="nav"><a class="brand"><span class="mark"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32" role="img" aria-label="박수봉 로고 시안 B: 네 겹 유리판 (어두운 배경용 단색)">
+  <g fill="currentColor">
+    <polygon points="16,1.4 29.4,4 16,6.6 2.6,4"/>
+    <polygon points="16,9.4 29.4,12 16,14.6 2.6,12"/>
+    <polygon points="16,17.4 29.4,20 16,22.6 2.6,20"/>
+    <polygon points="16,25.4 29.4,28 16,30.6 2.6,28"/>
+  </g>
+</svg></span>박수봉</a><span class="links"><span>프로젝트</span><span>경력</span><span class="cta">연락처</span></span></div><small>단색 · 어두운 배경 (currentColor)</small></div>
+    <div class="navwrap light"><div class="nav"><a class="brand"><span class="mark"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32" role="img" aria-label="박수봉 로고 시안 B: 네 겹 유리판 (밝은 배경용 단색)">
+  <g fill="currentColor">
+    <polygon points="16,1 30,4 16,7 2,4"/>
+    <polygon points="16,9 30,12 16,15 2,12"/>
+    <polygon points="16,17 30,20 16,23 2,20"/>
+    <polygon points="16,25 30,28 16,31 2,28"/>
+  </g>
+</svg></span>박수봉</a><span class="links"><span>프로젝트</span><span>경력</span><span class="cta">연락처</span></span></div><small>단색 · 밝은 배경 (currentColor)</small></div>
+    <h3>크게 보기</h3>
+    <div class="big">
+      <div class="tile checker"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="160" height="160" role="img" aria-label="박수봉 로고 시안 B: 네 겹 유리판">
+  <polygon points="16,1 30,4 16,7 2,4" fill="#8a7dff"/>
+  <polygon points="16,9 30,12 16,15 2,12" fill="#1fbfab"/>
+  <polygon points="16,17 30,20 16,23 2,20" fill="#f0703f"/>
+  <polygon points="16,25 30,28 16,31 2,28" fill="#6b7290"/>
+</svg><small>b-four-planes.svg</small></div>
+      <div class="tile dark"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="96" height="96" role="img" aria-label="박수봉 로고 시안 B: 네 겹 유리판 (어두운 배경용 단색)">
+  <g fill="currentColor">
+    <polygon points="16,1.4 29.4,4 16,6.6 2.6,4"/>
+    <polygon points="16,9.4 29.4,12 16,14.6 2.6,12"/>
+    <polygon points="16,17.4 29.4,20 16,22.6 2.6,20"/>
+    <polygon points="16,25.4 29.4,28 16,30.6 2.6,28"/>
+  </g>
+</svg><small>b-four-planes-mono-dark.svg</small></div>
+      <div class="tile light"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="96" height="96" role="img" aria-label="박수봉 로고 시안 B: 네 겹 유리판 (밝은 배경용 단색)">
+  <g fill="currentColor">
+    <polygon points="16,1 30,4 16,7 2,4"/>
+    <polygon points="16,9 30,12 16,15 2,12"/>
+    <polygon points="16,17 30,20 16,23 2,20"/>
+    <polygon points="16,25 30,28 16,31 2,28"/>
+  </g>
+</svg><small>b-four-planes-mono-light.svg</small></div>
+      <div class="tile dark accent"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="96" height="96" role="img" aria-label="박수봉 로고 시안 B: 네 겹 유리판 (어두운 배경용 단색)">
+  <g fill="currentColor">
+    <polygon points="16,1.4 29.4,4 16,6.6 2.6,4"/>
+    <polygon points="16,9.4 29.4,12 16,14.6 2.6,12"/>
+    <polygon points="16,17.4 29.4,20 16,22.6 2.6,20"/>
+    <polygon points="16,25.4 29.4,28 16,30.6 2.6,28"/>
+  </g>
+</svg><small>단색 + color: var(--accent-2)</small></div>
+    </div>
+  </section>
+
+  <section class="card" id="c">
+    <header><h2>C · 이징 곡선</h2><span class="pill">모션 × S</span></header>
+    <p class="intent">웹 애니메이션의 ease-in-out 베지어 곡선과 두 핸들로 이름 Subong의 S를 그렸습니다. 인터랙션에 관심이 많다는 점을 한 획으로 말합니다.</p>
+    <h3>파비콘 · 실제 16px / 32px</h3>
+    
+    <div class="tabbar dark">
+      <div class="tab"><span class="fav"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="16" height="16" role="img" aria-label="박수봉 로고 시안 C: 이징 곡선">
+  <defs>
+    <linearGradient id="c-grad" x1="0" y1="0" x2="32" y2="32" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#7a6cf5"/>
+      <stop offset="1" stop-color="#f0703f"/>
+    </linearGradient>
+  </defs>
+  <rect width="32" height="32" rx="8" fill="url(#c-grad)"/>
+  <g fill="none" stroke="#fff" stroke-linecap="round">
+    <path d="M7 25H16M25 7H16" stroke-width="1.6" opacity="0.6"/>
+    <path d="M7 25C17 25 15 7 25 7" stroke-width="3.6"/>
+  </g>
+  <g fill="#fff">
+    <circle cx="16" cy="25" r="2.2"/>
+    <circle cx="16" cy="7" r="2.2"/>
+  </g>
+</svg></span><span class="tt">박수봉 — 포트폴리오</span></div>
+      <div class="tab ghost"><span class="fav"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32" role="img" aria-label="박수봉 로고 시안 C: 이징 곡선">
+  <defs>
+    <linearGradient id="c-grad" x1="0" y1="0" x2="32" y2="32" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#7a6cf5"/>
+      <stop offset="1" stop-color="#f0703f"/>
+    </linearGradient>
+  </defs>
+  <rect width="32" height="32" rx="8" fill="url(#c-grad)"/>
+  <g fill="none" stroke="#fff" stroke-linecap="round">
+    <path d="M7 25H16M25 7H16" stroke-width="1.6" opacity="0.6"/>
+    <path d="M7 25C17 25 15 7 25 7" stroke-width="3.6"/>
+  </g>
+  <g fill="#fff">
+    <circle cx="16" cy="25" r="2.2"/>
+    <circle cx="16" cy="7" r="2.2"/>
+  </g>
+</svg></span><span class="tt">32px</span></div>
+    </div>
+    <div class="tabbar light">
+      <div class="tab"><span class="fav"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="16" height="16" role="img" aria-label="박수봉 로고 시안 C: 이징 곡선">
+  <defs>
+    <linearGradient id="c-grad" x1="0" y1="0" x2="32" y2="32" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#7a6cf5"/>
+      <stop offset="1" stop-color="#f0703f"/>
+    </linearGradient>
+  </defs>
+  <rect width="32" height="32" rx="8" fill="url(#c-grad)"/>
+  <g fill="none" stroke="#fff" stroke-linecap="round">
+    <path d="M7 25H16M25 7H16" stroke-width="1.6" opacity="0.6"/>
+    <path d="M7 25C17 25 15 7 25 7" stroke-width="3.6"/>
+  </g>
+  <g fill="#fff">
+    <circle cx="16" cy="25" r="2.2"/>
+    <circle cx="16" cy="7" r="2.2"/>
+  </g>
+</svg></span><span class="tt">박수봉 — 포트폴리오</span></div>
+      <div class="tab ghost"><span class="fav"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32" role="img" aria-label="박수봉 로고 시안 C: 이징 곡선">
+  <defs>
+    <linearGradient id="c-grad" x1="0" y1="0" x2="32" y2="32" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#7a6cf5"/>
+      <stop offset="1" stop-color="#f0703f"/>
+    </linearGradient>
+  </defs>
+  <rect width="32" height="32" rx="8" fill="url(#c-grad)"/>
+  <g fill="none" stroke="#fff" stroke-linecap="round">
+    <path d="M7 25H16M25 7H16" stroke-width="1.6" opacity="0.6"/>
+    <path d="M7 25C17 25 15 7 25 7" stroke-width="3.6"/>
+  </g>
+  <g fill="#fff">
+    <circle cx="16" cy="25" r="2.2"/>
+    <circle cx="16" cy="7" r="2.2"/>
+  </g>
+</svg></span><span class="tt">32px</span></div>
+    </div>
+    <h3>16px 래스터 확대 (1× · 2× 픽셀)</h3>
+    <div class="pix">
+      <figure class="dark"><canvas data-size="16" data-color="#f1f2f6"></canvas><figcaption>16×16 · 어두운 탭</figcaption><template><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32" role="img" aria-label="박수봉 로고 시안 C: 이징 곡선">
+  <defs>
+    <linearGradient id="c-grad" x1="0" y1="0" x2="32" y2="32" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#7a6cf5"/>
+      <stop offset="1" stop-color="#f0703f"/>
+    </linearGradient>
+  </defs>
+  <rect width="32" height="32" rx="8" fill="url(#c-grad)"/>
+  <g fill="none" stroke="#fff" stroke-linecap="round">
+    <path d="M7 25H16M25 7H16" stroke-width="1.6" opacity="0.6"/>
+    <path d="M7 25C17 25 15 7 25 7" stroke-width="3.6"/>
+  </g>
+  <g fill="#fff">
+    <circle cx="16" cy="25" r="2.2"/>
+    <circle cx="16" cy="7" r="2.2"/>
+  </g>
+</svg></template></figure>
+      <figure class="light"><canvas data-size="16" data-color="#0c0e14"></canvas><figcaption>16×16 · 밝은 탭</figcaption><template><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32" role="img" aria-label="박수봉 로고 시안 C: 이징 곡선">
+  <defs>
+    <linearGradient id="c-grad" x1="0" y1="0" x2="32" y2="32" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#7a6cf5"/>
+      <stop offset="1" stop-color="#f0703f"/>
+    </linearGradient>
+  </defs>
+  <rect width="32" height="32" rx="8" fill="url(#c-grad)"/>
+  <g fill="none" stroke="#fff" stroke-linecap="round">
+    <path d="M7 25H16M25 7H16" stroke-width="1.6" opacity="0.6"/>
+    <path d="M7 25C17 25 15 7 25 7" stroke-width="3.6"/>
+  </g>
+  <g fill="#fff">
+    <circle cx="16" cy="25" r="2.2"/>
+    <circle cx="16" cy="7" r="2.2"/>
+  </g>
+</svg></template></figure>
+      <figure class="dark"><canvas data-size="16" data-color="#f1f2f6"></canvas><figcaption>16×16 · 단색(어두운)</figcaption><template><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32" role="img" aria-label="박수봉 로고 시안 C: 이징 곡선 (어두운 배경용 단색)">
+  <g fill="none" stroke="currentColor" stroke-linecap="round">
+    <path d="M4 28H16M28 4H16" stroke-width="1.8" opacity="0.45"/>
+    <path d="M4 28C18 28 14 4 28 4" stroke-width="3.6"/>
+  </g>
+  <g fill="currentColor">
+    <circle cx="16" cy="28" r="2.6"/>
+    <circle cx="16" cy="4" r="2.6"/>
+  </g>
+</svg></template></figure>
+      <figure class="light"><canvas data-size="16" data-color="#0c0e14"></canvas><figcaption>16×16 · 단색(밝은)</figcaption><template><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32" role="img" aria-label="박수봉 로고 시안 C: 이징 곡선 (밝은 배경용 단색)">
+  <g fill="none" stroke="currentColor" stroke-linecap="round">
+    <path d="M4 28H16M28 4H16" stroke-width="2" opacity="0.5"/>
+    <path d="M4 28C18 28 14 4 28 4" stroke-width="4"/>
+  </g>
+  <g fill="currentColor">
+    <circle cx="16" cy="28" r="2.8"/>
+    <circle cx="16" cy="4" r="2.8"/>
+  </g>
+</svg></template></figure>
+      <figure class="dark"><canvas data-size="32" data-color="#f1f2f6"></canvas><figcaption>32×32 (레티나 16px)</figcaption><template><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32" role="img" aria-label="박수봉 로고 시안 C: 이징 곡선">
+  <defs>
+    <linearGradient id="c-grad" x1="0" y1="0" x2="32" y2="32" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#7a6cf5"/>
+      <stop offset="1" stop-color="#f0703f"/>
+    </linearGradient>
+  </defs>
+  <rect width="32" height="32" rx="8" fill="url(#c-grad)"/>
+  <g fill="none" stroke="#fff" stroke-linecap="round">
+    <path d="M7 25H16M25 7H16" stroke-width="1.6" opacity="0.6"/>
+    <path d="M7 25C17 25 15 7 25 7" stroke-width="3.6"/>
+  </g>
+  <g fill="#fff">
+    <circle cx="16" cy="25" r="2.2"/>
+    <circle cx="16" cy="7" r="2.2"/>
+  </g>
+</svg></template></figure>
+    </div>
+    <h3>상단 메뉴 실제 크기</h3>
+    
+    <div class="navwrap dark"><div class="nav"><a class="brand"><span class="mark"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32" role="img" aria-label="박수봉 로고 시안 C: 이징 곡선">
+  <defs>
+    <linearGradient id="c-grad" x1="0" y1="0" x2="32" y2="32" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#7a6cf5"/>
+      <stop offset="1" stop-color="#f0703f"/>
+    </linearGradient>
+  </defs>
+  <rect width="32" height="32" rx="8" fill="url(#c-grad)"/>
+  <g fill="none" stroke="#fff" stroke-linecap="round">
+    <path d="M7 25H16M25 7H16" stroke-width="1.6" opacity="0.6"/>
+    <path d="M7 25C17 25 15 7 25 7" stroke-width="3.6"/>
+  </g>
+  <g fill="#fff">
+    <circle cx="16" cy="25" r="2.2"/>
+    <circle cx="16" cy="7" r="2.2"/>
+  </g>
+</svg></span>박수봉</a><span class="links"><span>프로젝트</span><span>경력</span><span class="cta">연락처</span></span></div><small>기본형 · 어두운 배경</small></div>
+    <div class="navwrap light"><div class="nav"><a class="brand"><span class="mark"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32" role="img" aria-label="박수봉 로고 시안 C: 이징 곡선">
+  <defs>
+    <linearGradient id="c-grad" x1="0" y1="0" x2="32" y2="32" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#7a6cf5"/>
+      <stop offset="1" stop-color="#f0703f"/>
+    </linearGradient>
+  </defs>
+  <rect width="32" height="32" rx="8" fill="url(#c-grad)"/>
+  <g fill="none" stroke="#fff" stroke-linecap="round">
+    <path d="M7 25H16M25 7H16" stroke-width="1.6" opacity="0.6"/>
+    <path d="M7 25C17 25 15 7 25 7" stroke-width="3.6"/>
+  </g>
+  <g fill="#fff">
+    <circle cx="16" cy="25" r="2.2"/>
+    <circle cx="16" cy="7" r="2.2"/>
+  </g>
+</svg></span>박수봉</a><span class="links"><span>프로젝트</span><span>경력</span><span class="cta">연락처</span></span></div><small>기본형 · 밝은 배경</small></div>
+    
+    <div class="navwrap dark"><div class="nav"><a class="brand"><span class="mark"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32" role="img" aria-label="박수봉 로고 시안 C: 이징 곡선 (어두운 배경용 단색)">
+  <g fill="none" stroke="currentColor" stroke-linecap="round">
+    <path d="M4 28H16M28 4H16" stroke-width="1.8" opacity="0.45"/>
+    <path d="M4 28C18 28 14 4 28 4" stroke-width="3.6"/>
+  </g>
+  <g fill="currentColor">
+    <circle cx="16" cy="28" r="2.6"/>
+    <circle cx="16" cy="4" r="2.6"/>
+  </g>
+</svg></span>박수봉</a><span class="links"><span>프로젝트</span><span>경력</span><span class="cta">연락처</span></span></div><small>단색 · 어두운 배경 (currentColor)</small></div>
+    <div class="navwrap light"><div class="nav"><a class="brand"><span class="mark"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32" role="img" aria-label="박수봉 로고 시안 C: 이징 곡선 (밝은 배경용 단색)">
+  <g fill="none" stroke="currentColor" stroke-linecap="round">
+    <path d="M4 28H16M28 4H16" stroke-width="2" opacity="0.5"/>
+    <path d="M4 28C18 28 14 4 28 4" stroke-width="4"/>
+  </g>
+  <g fill="currentColor">
+    <circle cx="16" cy="28" r="2.8"/>
+    <circle cx="16" cy="4" r="2.8"/>
+  </g>
+</svg></span>박수봉</a><span class="links"><span>프로젝트</span><span>경력</span><span class="cta">연락처</span></span></div><small>단색 · 밝은 배경 (currentColor)</small></div>
+    <h3>크게 보기</h3>
+    <div class="big">
+      <div class="tile checker"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="160" height="160" role="img" aria-label="박수봉 로고 시안 C: 이징 곡선">
+  <defs>
+    <linearGradient id="c-grad" x1="0" y1="0" x2="32" y2="32" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#7a6cf5"/>
+      <stop offset="1" stop-color="#f0703f"/>
+    </linearGradient>
+  </defs>
+  <rect width="32" height="32" rx="8" fill="url(#c-grad)"/>
+  <g fill="none" stroke="#fff" stroke-linecap="round">
+    <path d="M7 25H16M25 7H16" stroke-width="1.6" opacity="0.6"/>
+    <path d="M7 25C17 25 15 7 25 7" stroke-width="3.6"/>
+  </g>
+  <g fill="#fff">
+    <circle cx="16" cy="25" r="2.2"/>
+    <circle cx="16" cy="7" r="2.2"/>
+  </g>
+</svg><small>c-ease-curve.svg</small></div>
+      <div class="tile dark"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="96" height="96" role="img" aria-label="박수봉 로고 시안 C: 이징 곡선 (어두운 배경용 단색)">
+  <g fill="none" stroke="currentColor" stroke-linecap="round">
+    <path d="M4 28H16M28 4H16" stroke-width="1.8" opacity="0.45"/>
+    <path d="M4 28C18 28 14 4 28 4" stroke-width="3.6"/>
+  </g>
+  <g fill="currentColor">
+    <circle cx="16" cy="28" r="2.6"/>
+    <circle cx="16" cy="4" r="2.6"/>
+  </g>
+</svg><small>c-ease-curve-mono-dark.svg</small></div>
+      <div class="tile light"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="96" height="96" role="img" aria-label="박수봉 로고 시안 C: 이징 곡선 (밝은 배경용 단색)">
+  <g fill="none" stroke="currentColor" stroke-linecap="round">
+    <path d="M4 28H16M28 4H16" stroke-width="2" opacity="0.5"/>
+    <path d="M4 28C18 28 14 4 28 4" stroke-width="4"/>
+  </g>
+  <g fill="currentColor">
+    <circle cx="16" cy="28" r="2.8"/>
+    <circle cx="16" cy="4" r="2.8"/>
+  </g>
+</svg><small>c-ease-curve-mono-light.svg</small></div>
+      <div class="tile dark accent"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="96" height="96" role="img" aria-label="박수봉 로고 시안 C: 이징 곡선 (어두운 배경용 단색)">
+  <g fill="none" stroke="currentColor" stroke-linecap="round">
+    <path d="M4 28H16M28 4H16" stroke-width="1.8" opacity="0.45"/>
+    <path d="M4 28C18 28 14 4 28 4" stroke-width="3.6"/>
+  </g>
+  <g fill="currentColor">
+    <circle cx="16" cy="28" r="2.6"/>
+    <circle cx="16" cy="4" r="2.6"/>
+  </g>
+</svg><small>단색 + color: var(--accent-2)</small></div>
+    </div>
+  </section>
+
+  <section class="card" id="d">
+    <header><h2>D · sb 모노그램</h2><span class="pill">이니셜</span></header>
+    <p class="intent">소문자 s와 b를 같은 굵기의 선으로 이어 쓴 모노그램입니다. s의 높이와 b의 둥근 부분을 맞춰 한 덩어리로 읽히게 했습니다.</p>
+    <h3>파비콘 · 실제 16px / 32px</h3>
+    
+    <div class="tabbar dark">
+      <div class="tab"><span class="fav"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="16" height="16" role="img" aria-label="박수봉 로고 시안 D: sb 모노그램">
+  <defs>
+    <linearGradient id="d-grad" x1="4" y1="6" x2="28" y2="27" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#45e0cc"/>
+      <stop offset="1" stop-color="#958dff"/>
+    </linearGradient>
+  </defs>
+  <rect x="0.5" y="0.5" width="31" height="31" rx="8" fill="#10131b" stroke="#ffffff" stroke-opacity="0.14"/>
+  <g fill="none" stroke="url(#d-grad)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 18.2C11.2 17.1 10 16.5 8.3 16.5C6.2 16.5 4.8 17.6 4.8 19.1C4.8 22.4 12.2 20.7 12.2 24C12.2 25.6 10.7 26.5 8.4 26.5C6.6 26.5 5.2 25.8 4.3 24.6"/>
+    <path d="M17 6V26.5"/>
+    <circle cx="22" cy="21.5" r="5"/>
+  </g>
+</svg></span><span class="tt">박수봉 — 포트폴리오</span></div>
+      <div class="tab ghost"><span class="fav"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32" role="img" aria-label="박수봉 로고 시안 D: sb 모노그램">
+  <defs>
+    <linearGradient id="d-grad" x1="4" y1="6" x2="28" y2="27" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#45e0cc"/>
+      <stop offset="1" stop-color="#958dff"/>
+    </linearGradient>
+  </defs>
+  <rect x="0.5" y="0.5" width="31" height="31" rx="8" fill="#10131b" stroke="#ffffff" stroke-opacity="0.14"/>
+  <g fill="none" stroke="url(#d-grad)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 18.2C11.2 17.1 10 16.5 8.3 16.5C6.2 16.5 4.8 17.6 4.8 19.1C4.8 22.4 12.2 20.7 12.2 24C12.2 25.6 10.7 26.5 8.4 26.5C6.6 26.5 5.2 25.8 4.3 24.6"/>
+    <path d="M17 6V26.5"/>
+    <circle cx="22" cy="21.5" r="5"/>
+  </g>
+</svg></span><span class="tt">32px</span></div>
+    </div>
+    <div class="tabbar light">
+      <div class="tab"><span class="fav"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="16" height="16" role="img" aria-label="박수봉 로고 시안 D: sb 모노그램">
+  <defs>
+    <linearGradient id="d-grad" x1="4" y1="6" x2="28" y2="27" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#45e0cc"/>
+      <stop offset="1" stop-color="#958dff"/>
+    </linearGradient>
+  </defs>
+  <rect x="0.5" y="0.5" width="31" height="31" rx="8" fill="#10131b" stroke="#ffffff" stroke-opacity="0.14"/>
+  <g fill="none" stroke="url(#d-grad)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 18.2C11.2 17.1 10 16.5 8.3 16.5C6.2 16.5 4.8 17.6 4.8 19.1C4.8 22.4 12.2 20.7 12.2 24C12.2 25.6 10.7 26.5 8.4 26.5C6.6 26.5 5.2 25.8 4.3 24.6"/>
+    <path d="M17 6V26.5"/>
+    <circle cx="22" cy="21.5" r="5"/>
+  </g>
+</svg></span><span class="tt">박수봉 — 포트폴리오</span></div>
+      <div class="tab ghost"><span class="fav"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32" role="img" aria-label="박수봉 로고 시안 D: sb 모노그램">
+  <defs>
+    <linearGradient id="d-grad" x1="4" y1="6" x2="28" y2="27" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#45e0cc"/>
+      <stop offset="1" stop-color="#958dff"/>
+    </linearGradient>
+  </defs>
+  <rect x="0.5" y="0.5" width="31" height="31" rx="8" fill="#10131b" stroke="#ffffff" stroke-opacity="0.14"/>
+  <g fill="none" stroke="url(#d-grad)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 18.2C11.2 17.1 10 16.5 8.3 16.5C6.2 16.5 4.8 17.6 4.8 19.1C4.8 22.4 12.2 20.7 12.2 24C12.2 25.6 10.7 26.5 8.4 26.5C6.6 26.5 5.2 25.8 4.3 24.6"/>
+    <path d="M17 6V26.5"/>
+    <circle cx="22" cy="21.5" r="5"/>
+  </g>
+</svg></span><span class="tt">32px</span></div>
+    </div>
+    <h3>16px 래스터 확대 (1× · 2× 픽셀)</h3>
+    <div class="pix">
+      <figure class="dark"><canvas data-size="16" data-color="#f1f2f6"></canvas><figcaption>16×16 · 어두운 탭</figcaption><template><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32" role="img" aria-label="박수봉 로고 시안 D: sb 모노그램">
+  <defs>
+    <linearGradient id="d-grad" x1="4" y1="6" x2="28" y2="27" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#45e0cc"/>
+      <stop offset="1" stop-color="#958dff"/>
+    </linearGradient>
+  </defs>
+  <rect x="0.5" y="0.5" width="31" height="31" rx="8" fill="#10131b" stroke="#ffffff" stroke-opacity="0.14"/>
+  <g fill="none" stroke="url(#d-grad)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 18.2C11.2 17.1 10 16.5 8.3 16.5C6.2 16.5 4.8 17.6 4.8 19.1C4.8 22.4 12.2 20.7 12.2 24C12.2 25.6 10.7 26.5 8.4 26.5C6.6 26.5 5.2 25.8 4.3 24.6"/>
+    <path d="M17 6V26.5"/>
+    <circle cx="22" cy="21.5" r="5"/>
+  </g>
+</svg></template></figure>
+      <figure class="light"><canvas data-size="16" data-color="#0c0e14"></canvas><figcaption>16×16 · 밝은 탭</figcaption><template><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32" role="img" aria-label="박수봉 로고 시안 D: sb 모노그램">
+  <defs>
+    <linearGradient id="d-grad" x1="4" y1="6" x2="28" y2="27" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#45e0cc"/>
+      <stop offset="1" stop-color="#958dff"/>
+    </linearGradient>
+  </defs>
+  <rect x="0.5" y="0.5" width="31" height="31" rx="8" fill="#10131b" stroke="#ffffff" stroke-opacity="0.14"/>
+  <g fill="none" stroke="url(#d-grad)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 18.2C11.2 17.1 10 16.5 8.3 16.5C6.2 16.5 4.8 17.6 4.8 19.1C4.8 22.4 12.2 20.7 12.2 24C12.2 25.6 10.7 26.5 8.4 26.5C6.6 26.5 5.2 25.8 4.3 24.6"/>
+    <path d="M17 6V26.5"/>
+    <circle cx="22" cy="21.5" r="5"/>
+  </g>
+</svg></template></figure>
+      <figure class="dark"><canvas data-size="16" data-color="#f1f2f6"></canvas><figcaption>16×16 · 단색(어두운)</figcaption><template><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32" role="img" aria-label="박수봉 로고 시안 D: sb 모노그램 (어두운 배경용 단색)">
+  <g fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 18.2C11.2 17.1 10 16.5 8.3 16.5C6.2 16.5 4.8 17.6 4.8 19.1C4.8 22.4 12.2 20.7 12.2 24C12.2 25.6 10.7 26.5 8.4 26.5C6.6 26.5 5.2 25.8 4.3 24.6"/>
+    <path d="M17 6V26.5"/>
+    <circle cx="22" cy="21.5" r="5"/>
+  </g>
+</svg></template></figure>
+      <figure class="light"><canvas data-size="16" data-color="#0c0e14"></canvas><figcaption>16×16 · 단색(밝은)</figcaption><template><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32" role="img" aria-label="박수봉 로고 시안 D: sb 모노그램 (밝은 배경용 단색)">
+  <g fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 18.2C11.2 17.1 10 16.5 8.3 16.5C6.2 16.5 4.8 17.6 4.8 19.1C4.8 22.4 12.2 20.7 12.2 24C12.2 25.6 10.7 26.5 8.4 26.5C6.6 26.5 5.2 25.8 4.3 24.6"/>
+    <path d="M17 6V26.5"/>
+    <circle cx="22" cy="21.5" r="5"/>
+  </g>
+</svg></template></figure>
+      <figure class="dark"><canvas data-size="32" data-color="#f1f2f6"></canvas><figcaption>32×32 (레티나 16px)</figcaption><template><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32" role="img" aria-label="박수봉 로고 시안 D: sb 모노그램">
+  <defs>
+    <linearGradient id="d-grad" x1="4" y1="6" x2="28" y2="27" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#45e0cc"/>
+      <stop offset="1" stop-color="#958dff"/>
+    </linearGradient>
+  </defs>
+  <rect x="0.5" y="0.5" width="31" height="31" rx="8" fill="#10131b" stroke="#ffffff" stroke-opacity="0.14"/>
+  <g fill="none" stroke="url(#d-grad)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 18.2C11.2 17.1 10 16.5 8.3 16.5C6.2 16.5 4.8 17.6 4.8 19.1C4.8 22.4 12.2 20.7 12.2 24C12.2 25.6 10.7 26.5 8.4 26.5C6.6 26.5 5.2 25.8 4.3 24.6"/>
+    <path d="M17 6V26.5"/>
+    <circle cx="22" cy="21.5" r="5"/>
+  </g>
+</svg></template></figure>
+    </div>
+    <h3>상단 메뉴 실제 크기</h3>
+    
+    <div class="navwrap dark"><div class="nav"><a class="brand"><span class="mark"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32" role="img" aria-label="박수봉 로고 시안 D: sb 모노그램">
+  <defs>
+    <linearGradient id="d-grad" x1="4" y1="6" x2="28" y2="27" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#45e0cc"/>
+      <stop offset="1" stop-color="#958dff"/>
+    </linearGradient>
+  </defs>
+  <rect x="0.5" y="0.5" width="31" height="31" rx="8" fill="#10131b" stroke="#ffffff" stroke-opacity="0.14"/>
+  <g fill="none" stroke="url(#d-grad)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 18.2C11.2 17.1 10 16.5 8.3 16.5C6.2 16.5 4.8 17.6 4.8 19.1C4.8 22.4 12.2 20.7 12.2 24C12.2 25.6 10.7 26.5 8.4 26.5C6.6 26.5 5.2 25.8 4.3 24.6"/>
+    <path d="M17 6V26.5"/>
+    <circle cx="22" cy="21.5" r="5"/>
+  </g>
+</svg></span>박수봉</a><span class="links"><span>프로젝트</span><span>경력</span><span class="cta">연락처</span></span></div><small>기본형 · 어두운 배경</small></div>
+    <div class="navwrap light"><div class="nav"><a class="brand"><span class="mark"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32" role="img" aria-label="박수봉 로고 시안 D: sb 모노그램">
+  <defs>
+    <linearGradient id="d-grad" x1="4" y1="6" x2="28" y2="27" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#45e0cc"/>
+      <stop offset="1" stop-color="#958dff"/>
+    </linearGradient>
+  </defs>
+  <rect x="0.5" y="0.5" width="31" height="31" rx="8" fill="#10131b" stroke="#ffffff" stroke-opacity="0.14"/>
+  <g fill="none" stroke="url(#d-grad)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 18.2C11.2 17.1 10 16.5 8.3 16.5C6.2 16.5 4.8 17.6 4.8 19.1C4.8 22.4 12.2 20.7 12.2 24C12.2 25.6 10.7 26.5 8.4 26.5C6.6 26.5 5.2 25.8 4.3 24.6"/>
+    <path d="M17 6V26.5"/>
+    <circle cx="22" cy="21.5" r="5"/>
+  </g>
+</svg></span>박수봉</a><span class="links"><span>프로젝트</span><span>경력</span><span class="cta">연락처</span></span></div><small>기본형 · 밝은 배경</small></div>
+    
+    <div class="navwrap dark"><div class="nav"><a class="brand"><span class="mark"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32" role="img" aria-label="박수봉 로고 시안 D: sb 모노그램 (어두운 배경용 단색)">
+  <g fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 18.2C11.2 17.1 10 16.5 8.3 16.5C6.2 16.5 4.8 17.6 4.8 19.1C4.8 22.4 12.2 20.7 12.2 24C12.2 25.6 10.7 26.5 8.4 26.5C6.6 26.5 5.2 25.8 4.3 24.6"/>
+    <path d="M17 6V26.5"/>
+    <circle cx="22" cy="21.5" r="5"/>
+  </g>
+</svg></span>박수봉</a><span class="links"><span>프로젝트</span><span>경력</span><span class="cta">연락처</span></span></div><small>단색 · 어두운 배경 (currentColor)</small></div>
+    <div class="navwrap light"><div class="nav"><a class="brand"><span class="mark"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32" role="img" aria-label="박수봉 로고 시안 D: sb 모노그램 (밝은 배경용 단색)">
+  <g fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 18.2C11.2 17.1 10 16.5 8.3 16.5C6.2 16.5 4.8 17.6 4.8 19.1C4.8 22.4 12.2 20.7 12.2 24C12.2 25.6 10.7 26.5 8.4 26.5C6.6 26.5 5.2 25.8 4.3 24.6"/>
+    <path d="M17 6V26.5"/>
+    <circle cx="22" cy="21.5" r="5"/>
+  </g>
+</svg></span>박수봉</a><span class="links"><span>프로젝트</span><span>경력</span><span class="cta">연락처</span></span></div><small>단색 · 밝은 배경 (currentColor)</small></div>
+    <h3>크게 보기</h3>
+    <div class="big">
+      <div class="tile checker"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="160" height="160" role="img" aria-label="박수봉 로고 시안 D: sb 모노그램">
+  <defs>
+    <linearGradient id="d-grad" x1="4" y1="6" x2="28" y2="27" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#45e0cc"/>
+      <stop offset="1" stop-color="#958dff"/>
+    </linearGradient>
+  </defs>
+  <rect x="0.5" y="0.5" width="31" height="31" rx="8" fill="#10131b" stroke="#ffffff" stroke-opacity="0.14"/>
+  <g fill="none" stroke="url(#d-grad)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 18.2C11.2 17.1 10 16.5 8.3 16.5C6.2 16.5 4.8 17.6 4.8 19.1C4.8 22.4 12.2 20.7 12.2 24C12.2 25.6 10.7 26.5 8.4 26.5C6.6 26.5 5.2 25.8 4.3 24.6"/>
+    <path d="M17 6V26.5"/>
+    <circle cx="22" cy="21.5" r="5"/>
+  </g>
+</svg><small>d-sb-monogram.svg</small></div>
+      <div class="tile dark"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="96" height="96" role="img" aria-label="박수봉 로고 시안 D: sb 모노그램 (어두운 배경용 단색)">
+  <g fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 18.2C11.2 17.1 10 16.5 8.3 16.5C6.2 16.5 4.8 17.6 4.8 19.1C4.8 22.4 12.2 20.7 12.2 24C12.2 25.6 10.7 26.5 8.4 26.5C6.6 26.5 5.2 25.8 4.3 24.6"/>
+    <path d="M17 6V26.5"/>
+    <circle cx="22" cy="21.5" r="5"/>
+  </g>
+</svg><small>d-sb-monogram-mono-dark.svg</small></div>
+      <div class="tile light"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="96" height="96" role="img" aria-label="박수봉 로고 시안 D: sb 모노그램 (밝은 배경용 단색)">
+  <g fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 18.2C11.2 17.1 10 16.5 8.3 16.5C6.2 16.5 4.8 17.6 4.8 19.1C4.8 22.4 12.2 20.7 12.2 24C12.2 25.6 10.7 26.5 8.4 26.5C6.6 26.5 5.2 25.8 4.3 24.6"/>
+    <path d="M17 6V26.5"/>
+    <circle cx="22" cy="21.5" r="5"/>
+  </g>
+</svg><small>d-sb-monogram-mono-light.svg</small></div>
+      <div class="tile dark accent"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="96" height="96" role="img" aria-label="박수봉 로고 시안 D: sb 모노그램 (어두운 배경용 단색)">
+  <g fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 18.2C11.2 17.1 10 16.5 8.3 16.5C6.2 16.5 4.8 17.6 4.8 19.1C4.8 22.4 12.2 20.7 12.2 24C12.2 25.6 10.7 26.5 8.4 26.5C6.6 26.5 5.2 25.8 4.3 24.6"/>
+    <path d="M17 6V26.5"/>
+    <circle cx="22" cy="21.5" r="5"/>
+  </g>
+</svg><small>단색 + color: var(--accent-2)</small></div>
+    </div>
+  </section>
+</div>
+<p class="notes">16px 래스터 확대는 이 페이지가 같은 SVG를 실제 16×16·32×32 캔버스에 그린 뒤 픽셀 그대로 키운 것입니다. 파일: design/logo/*.svg</p>
+</div>
+<script>
+for (const fig of document.querySelectorAll(".pix figure")) {
+  const cv = fig.querySelector("canvas"), n = +cv.dataset.size;
+  const src = fig.querySelector("template").innerHTML.replaceAll("currentColor", cv.dataset.color);
+  cv.width = cv.height = n;
+  const img = new Image();
+  img.onload = () => cv.getContext("2d").drawImage(img, 0, 0, n, n);
+  img.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(src);
+}
+</script>
+</body>
+</html>
