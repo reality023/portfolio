@@ -336,23 +336,26 @@ export const projects: Project[] = [
     screens: [
       {
         label: "로그인과 홈",
-        body: "카카오, 구글, 애플 소셜 로그인과 체형 분석·맞춤 운동·마이페이지 3종 탭으로 이루어진 홈 화면입니다.",
+        body: "카카오, 구글, 애플 소셜 로그인과 체형 분석·맞춤 운동·마이페이지 3종 탭으로 이루어진 홈 화면입니다. 화면 속 개인 정보는 가렸습니다.",
         kind: "phone",
         shots: [
           { src: "/projects/pome/app-02.webp", width: 540, height: 1140, alt: "POME 앱 로그인 화면. 카카오, Google, Apple로 시작하기 버튼이 있다", caption: "소셜 로그인" },
+          { src: "/projects/pome/app-03.webp", width: 540, height: 1140, alt: "체형 분석 탭. 정밀 체형분석 패키지와 AI 간단 체형분석 신청 카드. 패키지 혜택 문장 속 이름은 회색으로 가렸다", caption: "체형 분석 탭" },
           { src: "/projects/pome/app-04.webp", width: 540, height: 1140, alt: "맞춤 운동 탭. 정밀 체형분석 패키지를 신청하면 맞춤 운동을 할 수 있다는 안내", caption: "맞춤 운동 탭" },
           { src: "/projects/pome/app-05.webp", width: 540, height: 1140, alt: "마이페이지 탭. 설정과 개인정보 처리방침, 로그아웃 등 메뉴 목록", caption: "마이페이지 탭" },
         ],
       },
       {
         label: "정밀 체형 분석",
-        body: "체형 사진을 등록하고 알림을 설정해 두면, 분석이 끝난 뒤 결과 화면에서 리포트를 확인합니다.",
+        body: "체형 사진을 등록하고 알림을 설정해 두면, 분석이 끝난 뒤 결과 화면에서 리포트를 확인합니다. 화면 속 이름과 프로필은 가렸습니다.",
         kind: "phone",
         shots: [
           { src: "/projects/pome/app-06.webp", width: 540, height: 1140, alt: "분석을 위해 앞모습, 옆모습, 뒷모습 사진 4장을 첨부하는 화면. 예시 그림은 캐릭터다", caption: "체형 사진 등록" },
           { src: "/projects/pome/app-07.webp", width: 540, height: 1140, alt: "체형을 분석해 리포트를 보내드리겠다는 안내와 알림 켜기 버튼", caption: "알림 설정" },
           { src: "/projects/pome/app-08.webp", width: 540, height: 1140, alt: "체형 정밀 분석 리포트가 도착했다는 화면과 리포트 열어보기 버튼", caption: "리포트 도착" },
+          { src: "/projects/pome/app-09.webp", width: 540, height: 1140, alt: "상체 부위별로 해당하는 유형을 알려주는 화면. 목, 등, 어깨, 몸통별 유형 선택과 코멘트. 코멘트 작성자의 이름과 프로필은 회색으로 가렸다", caption: "부위별 유형" },
           { src: "/projects/pome/app-10.webp", width: 540, height: 1140, alt: "체형 분석 요약. 균형 점수와 부위별 상태를 보여주는 방사형 그래프", caption: "분석 결과" },
+          { src: "/projects/pome/app-11.webp", width: 540, height: 1140, alt: "체형에 대한 종합 의견과 체형 분석 스케치 화면. 사용자 이름과 의견 작성자의 이름, 프로필은 회색으로 가렸다", caption: "종합 의견" },
         ],
       },
       {
@@ -379,10 +382,19 @@ export const projects: Project[] = [
         ],
       },
       {
+        label: "관리자 페이지 · 회원 관리",
+        body: "회원 수와 간단한 회원 정보 수정으로 이루어져 있습니다.",
+        kind: "desktop",
+        shots: [
+          { src: "/projects/pome/admin-21.webp", width: 1400, height: 857, alt: "관리자 페이지 회원관리 표. 역할, 회원가입 여부, 가입일과 수정·삭제 버튼. ID와 닉네임 칸은 회색으로 가렸다", caption: "회원 목록에서 역할과 가입 여부를 보고 정보를 수정합니다. (ID와 닉네임은 가렸습니다)" },
+        ],
+      },
+      {
         label: "관리자 페이지 · 체형 분석에서 운동 배정까지",
         body: "유저가 체형 사진을 등록하면 관리자 페이지에서 분석 리포트를 작성하고, 31일치 운동을 세팅해 배정합니다.",
         kind: "desktop",
         shots: [
+          { src: "/projects/pome/admin-22.webp", width: 1400, height: 857, alt: "관리자 페이지 정밀 체형 분석 목록. 분석 요청과 완료 상태, 생성일. ID와 닉네임 칸은 회색으로 가렸다", caption: "유저가 체형 사진을 등록하면 정밀 체형 분석 목록에 들어오고, 사진을 내려받아 체형이 얼마나 틀어졌는지 등을 직접 분석합니다. (ID와 닉네임은 가렸습니다)" },
           { src: "/projects/pome/admin-23.webp", width: 1400, height: 857, alt: "관리자 페이지의 체형 분석 리포트 작성 화면. 왼쪽에 결과 이미지와 원본 이미지 칸, 오른쪽에 부위별 분석 항목", caption: "유저가 올린 이미지를 내려받아 분석하고, 분석 결과 이미지를 업로드합니다." },
           { src: "/projects/pome/admin-24.webp", width: 1400, height: 857, alt: "최종 의견 입력란과 부위별 점수를 설정하는 방사형 그래프 화면", caption: "유저에게 표시될 그래프를 설정합니다." },
           { src: "/projects/pome/admin-25.webp", width: 1400, height: 857, alt: "1일차부터 31일차까지 칸이 나뉜 맞춤 운동 선택 화면", caption: "31일치 운동을 세팅합니다." },
