@@ -4,10 +4,10 @@ import { notFound } from "next/navigation";
 import { CountUp, Reveal, ScrollProgress } from "@/components/motion-bits";
 import { ProjectCover } from "@/components/project-cover";
 import { SplitText } from "@/components/split-text";
-import { getProject, projects } from "@/content/projects";
+import { detailProjects, getProject } from "@/content/projects";
 
 export function generateStaticParams() {
-  return projects.map((project) => ({ slug: project.slug }));
+  return detailProjects.map((project) => ({ slug: project.slug }));
 }
 
 export async function generateMetadata({
@@ -27,15 +27,15 @@ export default async function ProjectPage({
   const project = getProject(slug);
   if (!project) notFound();
 
-  const index = projects.indexOf(project);
-  const next = projects[(index + 1) % projects.length];
+  const index = detailProjects.indexOf(project);
+  const next = detailProjects[(index + 1) % detailProjects.length];
 
   const metrics = project.metrics ?? [];
   const links = project.links ?? [];
   const overview = [
     { label: "Period", value: project.period },
     { label: "Affiliation", value: project.affiliation },
-    { label: "Role", value: project.role },
+    ...(project.role ? [{ label: "Role", value: project.role }] : []),
     ...(project.team ? [{ label: "Team", value: project.team }] : []),
   ];
 
@@ -106,7 +106,7 @@ export default async function ProjectPage({
             ← 전체 프로젝트
           </Link>
           <p className="font-mono text-xs text-muted">
-            Case {String(index + 1).padStart(2, "0")} / {String(projects.length).padStart(2, "0")}
+            Case {String(index + 1).padStart(2, "0")} / {String(detailProjects.length).padStart(2, "0")}
           </p>
         </nav>
 
@@ -117,7 +117,8 @@ export default async function ProjectPage({
 
         <header className="mt-10 sm:mt-14">
           <p className="eyebrow">
-            {project.role} · {project.period}
+            {project.role ? `${project.role} · ` : ""}
+            {project.period}
           </p>
           <h1 className="mt-4 text-[2.4rem] leading-[1.12] font-bold tracking-[-0.035em] sm:text-6xl">
             <SplitText text={project.title} delay={0.15} />

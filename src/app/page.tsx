@@ -13,10 +13,20 @@ import {
   stack,
   stats,
 } from "@/content/profile";
-import { projects } from "@/content/projects";
+import {
+  getProjectBySlug,
+  sideProjects,
+  workProjects,
+  type Project,
+} from "@/content/projects";
 
 export default function Home() {
-  const [featured, ...rest] = projects;
+  const dearMyHome = getProjectBySlug("dearmyhome");
+  const valueLink = getProjectBySlug("valuelink");
+  const hiMe = getProjectBySlug("hi-me");
+  const cpLink = getProjectBySlug("cplink");
+  const pome = getProjectBySlug("pome");
+  const moum = getProjectBySlug("moum");
 
   return (
     <>
@@ -140,37 +150,49 @@ export default function Home() {
           </dl>
         </BentoCard>
 
-        {/* 대표 프로젝트 */}
-        <BentoCard
+        {/* 회사 프로젝트 */}
+        <GroupLabel
           id="projects"
-          href={`/projects/${featured.slug}`}
+          label="Work"
+          note={`회사 프로젝트 ${String(workProjects.length).padStart(2, "0")}`}
+        />
+
+        <BentoCard
+          href={`/projects/${dearMyHome.slug}`}
           className="md:col-span-2 lg:row-span-2"
         >
           <div className="flex h-full flex-col">
             <ProjectCover
-              project={featured}
+              project={dearMyHome}
               className="m-2 mb-0 min-h-60 flex-1 rounded-[1.35rem] sm:min-h-72"
             />
-            <ProjectText project={featured} featured />
+            <ProjectText project={dearMyHome} featured />
           </div>
         </BentoCard>
 
-        {rest.map((project, i) => (
-          <BentoCard
-            key={project.slug}
-            href={`/projects/${project.slug}`}
-            className="md:col-span-2"
-            index={i + 1}
-          >
-            <div className="grid h-full sm:grid-cols-[5fr_6fr]">
-              <ProjectCover
-                project={project}
-                className="m-2 min-h-48 rounded-[1.35rem] sm:mr-0"
-              />
-              <ProjectText project={project} />
-            </div>
-          </BentoCard>
-        ))}
+        <WideProjectCard project={valueLink} index={1} />
+
+        <BentoCard href={`/projects/${hiMe.slug}`} index={2}>
+          <div className="flex h-full flex-col">
+            <ProjectCover
+              project={hiMe}
+              className="m-2 mb-0 min-h-48 rounded-[1.35rem]"
+            />
+            <ProjectText project={hiMe} compact />
+          </div>
+        </BentoCard>
+
+        <ProjectNote project={cpLink} index={3} />
+
+        {/* 사이드 프로젝트 */}
+        <GroupLabel
+          label="Side Projects"
+          note={`부트캠프 사이드 프로젝트 ${String(sideProjects.length).padStart(2, "0")}`}
+        />
+
+        <WideProjectCard project={pome} className="lg:col-span-3" />
+
+        <ProjectNote project={moum} index={1} className="md:col-span-2 lg:col-span-1" />
 
         {/* 기술 스택 */}
         <BentoCard className="md:col-span-2 lg:col-span-4" tilt={0}>
@@ -349,20 +371,119 @@ export default function Home() {
   );
 }
 
-function ProjectText({
-  project,
-  featured = false,
+/** 묶음 제목. 카드가 아닌 그리드 한 줄이라 벤토 흐름 안에 그대로 놓입니다. */
+function GroupLabel({
+  id,
+  label,
+  note,
 }: {
-  project: (typeof projects)[number];
-  featured?: boolean;
+  id?: string;
+  label: string;
+  note: string;
 }) {
   return (
     <div
-      className={`flex flex-col justify-between gap-5 ${featured ? "p-6 sm:p-7" : "p-6"}`}
+      id={id}
+      className="flex scroll-mt-24 items-baseline justify-between gap-4 px-2 pt-5 md:col-span-2 lg:col-span-4"
+    >
+      <p className="eyebrow">{label}</p>
+      <p className="font-mono text-xs text-muted">{note}</p>
+    </div>
+  );
+}
+
+/** 커버가 왼쪽, 글이 오른쪽인 가로 카드 */
+function WideProjectCard({
+  project,
+  index = 0,
+  className = "",
+}: {
+  project: Project;
+  index?: number;
+  className?: string;
+}) {
+  return (
+    <BentoCard
+      href={`/projects/${project.slug}`}
+      className={`md:col-span-2 ${className}`}
+      index={index}
+    >
+      <div className="grid h-full sm:grid-cols-[5fr_6fr]">
+        <ProjectCover
+          project={project}
+          className="m-2 min-h-48 rounded-[1.35rem] sm:mr-0"
+        />
+        <ProjectText project={project} />
+      </div>
+    </BentoCard>
+  );
+}
+
+/**
+ * 상세 페이지가 없는 작은 프로젝트. 링크가 아니므로 화살표나 커서 변화 없이
+ * "한 일"을 카드 안에서 모두 보여줍니다.
+ */
+function ProjectNote({
+  project,
+  index = 0,
+  className = "",
+}: {
+  project: Project;
+  index?: number;
+  className?: string;
+}) {
+  return (
+    <BentoCard className={className} index={index} tilt={1.5}>
+      <div className="flex h-full flex-col gap-5 p-6">
+        <div>
+          <p className="font-mono text-xs text-muted">
+            {project.org} ·{" "}
+            <span className="whitespace-nowrap">{project.period}</span>
+          </p>
+          <h3 className="mt-2.5 text-xl font-bold tracking-[-0.02em] sm:text-[1.4rem]">
+            {project.title}
+          </h3>
+          <p className="mt-1.5 text-sm text-muted">{project.summary}</p>
+          {project.role && (
+            <p className="mt-1 text-sm text-muted">역할 · {project.role}</p>
+          )}
+        </div>
+        <ul className="space-y-2.5 text-sm leading-relaxed text-fg/85">
+          {project.work.map((item) => (
+            <li key={item.body} className="flex gap-2.5 text-pretty">
+              <span className="mt-[0.6rem] size-1 shrink-0 rounded-full bg-accent" />
+              {item.body}
+            </li>
+          ))}
+        </ul>
+        <ul className="mt-auto flex flex-wrap gap-1.5">
+          {project.stack.map((tech) => (
+            <li key={tech} className="chip">
+              {tech}
+            </li>
+          ))}
+        </ul>
+      </div>
+    </BentoCard>
+  );
+}
+
+function ProjectText({
+  project,
+  featured = false,
+  compact = false,
+}: {
+  project: Project;
+  featured?: boolean;
+  compact?: boolean;
+}) {
+  return (
+    <div
+      className={`flex flex-col justify-between gap-5 ${featured ? "p-6 sm:p-7" : "p-6"} ${compact ? "flex-1" : ""}`}
     >
       <div>
         <p className="font-mono text-xs text-muted">
-          {project.role} ·{" "}
+          {project.org} ·{" "}
           <span className="whitespace-nowrap">{project.period}</span>
         </p>
         <h3
@@ -373,12 +494,12 @@ function ProjectText({
             →
           </span>
         </h3>
-        <p className="mt-2.5 text-sm leading-relaxed text-muted sm:text-[0.95rem]">
+        <p className="mt-2.5 text-sm leading-relaxed text-pretty text-muted sm:text-[0.95rem]">
           {project.summary}
         </p>
       </div>
       <ul className="flex flex-wrap gap-1.5">
-        {project.stack.slice(0, 4).map((tech) => (
+        {project.stack.slice(0, compact ? 3 : 4).map((tech) => (
           <li key={tech} className="chip">
             {tech}
           </li>

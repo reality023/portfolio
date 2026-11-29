@@ -3,17 +3,24 @@
 
 export type Project = {
   slug: string;
+  /** work: 회사 프로젝트, side: 사이드 프로젝트 */
+  kind: "work" | "side";
+  /** 상세 페이지가 있는지. false면 메인의 카드에서 "한 일"까지 모두 보여주고 링크를 걸지 않습니다. */
+  detail: boolean;
   title: string;
   summary: string;
   period: string;
-  /** 소속 (회사 또는 사이드 프로젝트) */
+  /** 메인 카드에 보이는 소속 (회사명 또는 부트캠프 프로젝트) */
+  org: string;
+  /** 상세 화면에 보이는 소속 */
   affiliation: string;
-  role: string;
+  /** 이력서에 역할이 없으면 비워 둡니다. */
+  role?: string;
   stack: string[];
   /** 커버 그라디언트의 기준 색상 (0–360) */
   hue: number;
-  /** 커버에 그릴 목업의 종류 */
-  cover: "commerce" | "contract" | "video";
+  /** 커버에 그릴 목업의 종류. 없으면 커버를 그리지 않습니다. */
+  cover?: "commerce" | "contract" | "video" | "challenge";
   /** 커버 왼쪽 아래에 띄우는 사실 정보. 없으면 숨깁니다. */
   coverChip?: { value: string; label: string };
   /** 이력서의 "한 일". title이 없으면 본문만 보여줍니다. */
@@ -30,10 +37,13 @@ export type Project = {
 export const projects: Project[] = [
   {
     slug: "dearmyhome",
+    kind: "work",
+    detail: true,
     title: "DearMyHome",
     summary:
       "B2B 인테리어 자재 구매 커머스와 시공 일정 관리 플랫폼의 웹/앱 프론트엔드 전체를 개발했습니다.",
     period: "2022.12 – 2024.06",
+    org: "(주) 라우드",
     affiliation: "(주) 라우드 · 회사 프로젝트",
     role: "웹/앱 프론트엔드 전체 개발",
     stack: ["AWS", "React", "Next.js", "Redux Toolkit"],
@@ -61,10 +71,13 @@ export const projects: Project[] = [
   },
   {
     slug: "valuelink",
+    kind: "work",
+    detail: true,
     title: "ValueLink",
     summary:
       "제약사와 CSO 간 계약 및 실적 관리 플랫폼을 풀스택으로 개발하고 유지보수했습니다.",
     period: "2024.09 – 2025.03",
+    org: "(주) 에코트로닉스",
     affiliation: "(주) 에코트로닉스 · 회사 프로젝트",
     role: "풀스택 개발",
     stack: ["Naver Cloud Platform", "FastAPI", "Next.js", "Recoil", "React Query", "Docker"],
@@ -87,11 +100,61 @@ export const projects: Project[] = [
     ],
   },
   {
+    slug: "hi-me",
+    kind: "work",
+    detail: true,
+    title: "Hi-Me",
+    summary:
+      "맞춤 운동 챌린지 및 미션 서비스의 웹뷰 화면을 퍼블리싱하고 API를 연동했습니다.",
+    period: "2025.12 – 2026.04",
+    org: "주식회사 소프트스퀘어드",
+    affiliation: "주식회사 소프트스퀘어드 · 프리랜서 외주 프로젝트",
+    role: "웹뷰 프론트엔드 개발",
+    stack: ["React", "Tailwind CSS", "React Query"],
+    hue: 330,
+    cover: "challenge",
+    coverChip: { value: "WebView", label: "React · React Query" },
+    work: [
+      {
+        title: "미션/챌린지 웹뷰 아키텍처",
+        body: "하이브리드 앱 내부 핵심 콘텐츠인 미션/챌린지 기능의 웹뷰 프론트엔드 아키텍처를 구현했습니다.",
+      },
+      {
+        title: "반응형 퍼블리싱과 API 연동",
+        body: "디자인 가이드에 맞춘 반응형 웹 표준 퍼블리싱과 API 연동을 했습니다.",
+      },
+    ],
+  },
+  {
+    slug: "cplink",
+    kind: "work",
+    detail: false,
+    title: "CPLink",
+    summary: "CSO 지출보고서 플랫폼",
+    period: "2024.12 – 2025.01",
+    org: "(주) 에코트로닉스",
+    affiliation: "(주) 에코트로닉스 · 회사 프로젝트",
+    role: "인프라 세팅 및 앱 배포",
+    stack: ["Ubuntu", "PM2", "Flutter"],
+    hue: 255,
+    work: [
+      {
+        body: "Ubuntu 서버 환경의 인프라를 초기 세팅하고, PM2 프로세스 매니저로 구동 환경을 구성했습니다.",
+      },
+      {
+        body: "Flutter 웹뷰 기반 하이브리드 앱 아키텍처를 빌드하고 App Store와 Play Store에 배포했습니다.",
+      },
+    ],
+  },
+  {
     slug: "pome",
+    kind: "side",
+    detail: true,
     title: "POME",
     summary:
       "사용자별 맞춤 운동 영상 서비스를 기획부터 백엔드, 모바일 앱까지 맡아 만들었습니다.",
     period: "2025.05 – 2025.10",
+    org: "부트캠프 사이드 프로젝트",
     affiliation: "사이드 프로젝트 · 부트캠프",
     role: "기획 · 백엔드 · 모바일 앱",
     stack: ["Flutter", "FastAPI", "MUX", "Supabase", "AWS S3"],
@@ -113,8 +176,35 @@ export const projects: Project[] = [
       },
     ],
   },
+  {
+    slug: "moum",
+    kind: "side",
+    detail: false,
+    title: "MOUM",
+    summary: "간단 메모 및 링크 저장·공유 서비스",
+    period: "2022.07 – 2022.08",
+    org: "부트캠프 사이드 프로젝트",
+    affiliation: "사이드 프로젝트 · 부트캠프",
+    stack: ["React", "Tailwind CSS", "React Query", "Recoil"],
+    hue: 280,
+    work: [
+      { body: "각 프로젝트 업무 분배 및 작업" },
+      { body: "메모 및 링크 추가, 공유 기능 작업" },
+      { body: "로그인 및 회원가입 작업" },
+    ],
+  },
 ];
 
+export const workProjects = projects.filter((p) => p.kind === "work");
+export const sideProjects = projects.filter((p) => p.kind === "side");
+
+/** 상세 페이지가 있는 프로젝트. 상세 화면의 "다음 프로젝트"도 이 안에서만 돕니다. */
+export const detailProjects = projects.filter((p) => p.detail);
+
 export function getProject(slug: string) {
-  return projects.find((project) => project.slug === slug);
+  return detailProjects.find((project) => project.slug === slug);
+}
+
+export function getProjectBySlug(slug: string) {
+  return projects.find((project) => project.slug === slug)!;
 }

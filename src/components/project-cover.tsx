@@ -15,6 +15,8 @@ export function ProjectCover({
   className?: string;
 }) {
   const chip = project.coverChip;
+  if (!project.cover) return null;
+  const phone = project.cover === "video" || project.cover === "challenge";
 
   return (
     <ViewTransition
@@ -26,13 +28,14 @@ export function ProjectCover({
         aria-hidden
         className={`cover ${className}`}
         data-cover={project.cover}
+        data-phone={phone || undefined}
         style={{ "--hue": project.hue } as CSSProperties}
       >
         <div className="cover-floor" />
         <div className="cover-orbit" />
         <div className="cover-scene">
           <div className="cover-window">
-            {project.cover === "video" ? (
+            {phone ? (
               <div className="cw-notch" />
             ) : (
               <div className="cw-bar">
@@ -45,6 +48,7 @@ export function ProjectCover({
             {project.cover === "commerce" && <Commerce />}
             {project.cover === "contract" && <Contract />}
             {project.cover === "video" && <VideoPlayer />}
+            {project.cover === "challenge" && <Challenge />}
           </div>
           {chip && (
             <div className="cover-chip">
@@ -179,6 +183,43 @@ function VideoPlayer() {
               <small />
             </p>
           </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+/** 모바일 웹뷰: 챌린지 진행 링, 이번 주 기록, 미션 체크리스트, 하단 탭 */
+function Challenge() {
+  const week = [true, true, false, true, true, false, false];
+  const missions = [true, true, false];
+  return (
+    <div className="cw-body cw-challenge">
+      <div className="cw-ch-head">
+        <div className="cw-ring" />
+        <p>
+          <span />
+          <small />
+          <small />
+        </p>
+      </div>
+      <div className="cw-week">
+        {week.map((done, i) => (
+          <i key={i} data-done={done} data-today={i === 4} />
+        ))}
+      </div>
+      <div className="cw-missions">
+        {missions.map((done, i) => (
+          <div key={i} data-done={done}>
+            <b />
+            <span style={{ width: `${[64, 52, 70][i]}%` }} />
+            <em />
+          </div>
+        ))}
+      </div>
+      <div className="cw-tabs">
+        {[0, 1, 2, 3].map((i) => (
+          <i key={i} data-on={i === 1} />
         ))}
       </div>
     </div>

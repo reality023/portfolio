@@ -1051,7 +1051,7 @@ body::before {
 }
 
 /* 모바일 영상 플레이어: 브라우저 창 대신 휴대폰 화면 */
-.cover[data-cover="video"] .cover-window {
+.cover[data-phone] .cover-window {
   width: 14em;
   height: 23em;
   border-radius: 2.2em;
@@ -1060,13 +1060,23 @@ body::before {
   transform: translate(-50%, -47%) rotateX(18deg) rotateY(-24deg) rotateZ(5deg);
 }
 
-.cover[data-cover="video"] .cover-chip {
+.cover[data-phone] .cover-chip {
   left: 5%;
 }
 
-.group:hover .cover[data-cover="video"] .cover-window,
-.cover-detail[data-cover="video"] .cover-window {
+.group:hover .cover[data-phone] .cover-window,
+.cover-detail[data-phone] .cover-window {
   transform: translate(-50%, -50%) rotateX(10deg) rotateY(-12deg) rotateZ(2deg);
+}
+
+/* 챌린지 웹뷰는 영상 플레이어와 반대쪽으로 기울여 구별합니다 */
+.cover[data-cover="challenge"] .cover-window {
+  transform: translate(-42%, -47%) rotateX(16deg) rotateY(24deg) rotateZ(-5deg);
+}
+
+.group:hover .cover[data-cover="challenge"] .cover-window,
+.cover-detail[data-cover="challenge"] .cover-window {
+  transform: translate(-44%, -50%) rotateX(9deg) rotateY(12deg) rotateZ(-2deg);
 }
 
 .cw-notch {
@@ -1209,6 +1219,143 @@ body::before {
   height: 0.4em;
   border-radius: 99px;
   background: rgb(255 255 255 / 0.15);
+}
+
+/* 운동 챌린지 · 미션 웹뷰 */
+.cw-challenge {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9em;
+  padding: 0.9em 0.9em 0;
+}
+
+.cw-ch-head {
+  display: flex;
+  align-items: center;
+  gap: 0.8em;
+}
+
+.cw-ring {
+  flex: none;
+  width: 4.2em;
+  height: 4.2em;
+  border-radius: 50%;
+  background: conic-gradient(var(--c1) 0 68%, rgb(255 255 255 / 0.12) 0);
+  mask: radial-gradient(farthest-side, transparent 68%, #000 70%);
+  filter: drop-shadow(0 0 0.6em var(--c1));
+}
+
+.cw-ch-head p {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45em;
+}
+
+.cw-ch-head span {
+  width: 80%;
+  height: 0.6em;
+  border-radius: 99px;
+  background: rgb(255 255 255 / 0.4);
+}
+
+.cw-ch-head small {
+  width: 60%;
+  height: 0.4em;
+  border-radius: 99px;
+  background: rgb(255 255 255 / 0.16);
+}
+
+.cw-week {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 0.3em;
+  padding: 0.6em;
+  border-radius: 0.8em;
+  background: rgb(255 255 255 / 0.05);
+}
+
+.cw-week i {
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: rgb(255 255 255 / 0.1);
+}
+
+.cw-week i[data-done="true"] {
+  background: linear-gradient(135deg, var(--c1), var(--c2));
+}
+
+.cw-week i[data-today="true"] {
+  box-shadow: 0 0 0 0.15em hsl(var(--hue) 35% 9%), 0 0 0 0.3em var(--c1);
+}
+
+.cw-missions {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45em;
+}
+
+.cw-missions div {
+  display: flex;
+  align-items: center;
+  gap: 0.55em;
+  padding: 0.6em;
+  border-radius: 0.7em;
+  background: rgb(255 255 255 / 0.05);
+  border: 1px solid rgb(255 255 255 / 0.06);
+}
+
+.cw-missions b {
+  flex: none;
+  width: 1.1em;
+  height: 1.1em;
+  border-radius: 0.35em;
+  border: 0.12em solid rgb(255 255 255 / 0.35);
+}
+
+.cw-missions div[data-done="true"] b {
+  border: 0;
+  background: var(--c1);
+  box-shadow: 0 0 0.6em var(--c1);
+}
+
+.cw-missions span {
+  height: 0.45em;
+  border-radius: 99px;
+  background: rgb(255 255 255 / 0.28);
+}
+
+.cw-missions div[data-done="true"] span {
+  opacity: 0.5;
+}
+
+.cw-missions em {
+  margin-left: auto;
+  width: 1.8em;
+  height: 0.9em;
+  border-radius: 99px;
+  background: hsl(var(--hue) 90% 65% / 0.25);
+}
+
+.cw-tabs {
+  display: flex;
+  justify-content: space-around;
+  margin: 0 -0.9em;
+  padding: 0.7em 0 0.9em;
+  border-top: 1px solid rgb(255 255 255 / 0.08);
+}
+
+.cw-tabs i {
+  width: 1.1em;
+  height: 1.1em;
+  border-radius: 0.35em;
+  background: rgb(255 255 255 / 0.18);
+}
+
+.cw-tabs i[data-on="true"] {
+  background: var(--c1);
+  box-shadow: 0 0 0.7em var(--c1);
 }
 
 /* ── 페이지 전환: 커버가 상세 화면으로 이어지는 모핑 ─────── */
