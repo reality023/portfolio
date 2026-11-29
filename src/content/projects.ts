@@ -28,6 +28,11 @@ export type Project = {
   slug: string;
   /** work: 회사 프로젝트, side: 사이드 프로젝트 */
   kind: "work" | "side";
+  /**
+   * 진행 상태. "in-progress"면 메인의 "In Progress" 묶음에 놓이고,
+   * 끝나면 이 값을 지우거나 "done"으로 바꾸기만 하면 원래 묶음(Work/Side Projects)으로 옮겨집니다.
+   */
+  status?: "done" | "in-progress";
   /** 상세 페이지가 있는지. false면 메인의 카드에서 "한 일"까지 모두 보여주고 링크를 걸지 않습니다. */
   detail: boolean;
   title: string;
@@ -47,6 +52,8 @@ export type Project = {
   hue: number;
   /** 커버에 그릴 목업의 종류. 없으면 커버를 그리지 않습니다. */
   cover?: "commerce" | "contract" | "video" | "challenge" | "memo";
+  /** 커버 대신 카드에 넣는 그림. hero-stack은 첫 화면의 유리판 4겹을 작게 그린 것 */
+  illustration?: "hero-stack";
   /** 커버의 창 안에 CSS 그림 대신 넣을 실제 화면 */
   coverImage?: Media;
   /** 메인 카드에 붙는 작은 앱 아이콘 */
@@ -605,10 +612,37 @@ export const projects: Project[] = [
       { body: "Flask: 백엔드 비중을 최소화하려고 러닝커브가 가장 낮은 Flask를 골랐습니다." },
     ],
   },
+  {
+    slug: "portfolio-site",
+    kind: "side",
+    status: "in-progress",
+    detail: false,
+    title: "포트폴리오 사이트",
+    summary: "지금 보고 있는 이 포트폴리오 사이트",
+    period: "2026.11 – 진행 중",
+    org: "사이드 프로젝트",
+    affiliation: "사이드 프로젝트",
+    stack: ["Next.js", "React", "TypeScript", "Tailwind CSS", "three.js", "Motion"],
+    hue: 255,
+    illustration: "hero-stack",
+    work: [
+      { body: "Next.js App Router로 만들고, 페이지를 빌드할 때 정적으로 미리 렌더링합니다." },
+      {
+        body: "첫 화면의 3D 장면을 three.js로 그리고, 동작 줄이기 설정이나 모바일·저사양 기기, WebGL2가 없는 환경에서는 CSS로 만든 대체 화면을 보여줍니다.",
+      },
+      { body: "프로젝트 카드의 커버가 상세 페이지의 커버로 이어지는 뷰 트랜지션을 넣었습니다." },
+      { body: "다크/라이트 테마를 직접 고를 수 있고, 고른 테마는 새로고침해도 깜빡임 없이 유지됩니다." },
+      { body: "벤토 그리드로 카드를 배치하고, Motion으로 카드의 기울기와 등장 효과를 줍니다." },
+    ],
+  },
 ];
 
-export const workProjects = projects.filter((p) => p.kind === "work");
-export const sideProjects = projects.filter((p) => p.kind === "side");
+const finished = (p: Project) => p.status !== "in-progress";
+
+export const workProjects = projects.filter((p) => p.kind === "work" && finished(p));
+export const sideProjects = projects.filter((p) => p.kind === "side" && finished(p));
+/** 진행 중인 프로젝트. 메인의 "In Progress" 묶음에 순서대로 놓입니다. */
+export const inProgressProjects = projects.filter((p) => !finished(p));
 
 /** 상세 페이지가 있는 프로젝트. 상세 화면의 "다음 프로젝트"도 이 안에서만 돕니다. */
 export const detailProjects = projects.filter((p) => p.detail);

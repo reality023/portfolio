@@ -1763,6 +1763,26 @@ body::before {
   }
 }
 
+/* 진행 중 카드의 그림: 첫 화면의 유리판 4겹을 작게 */
+.progress-visual {
+  position: relative;
+  min-height: 15rem;
+  margin: 0.5rem 0.5rem 0;
+  overflow: hidden;
+  border-radius: 1.35rem;
+  border: 1px solid var(--line);
+  background:
+    radial-gradient(circle at 1px 1px, var(--dot) 1px, transparent 1.5px) 0 0 / 18px 18px,
+    radial-gradient(80% 90% at 30% 20%, var(--spot), transparent 70%),
+    var(--card-2);
+}
+
+@media (min-width: 768px) {
+  .progress-visual {
+    margin: 0.5rem 0 0.5rem 0.5rem;
+  }
+}
+
 /* ── 로고 ────────────────────────────────────────────────
    기본형은 어두운 타일이라 다크 테마의 메뉴 위에서 가장자리가 묻힙니다.
    다크일 때만 바깥에 얇은 테두리와 은은한 빛을 더합니다(로고 모양은 그대로). */

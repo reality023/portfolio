@@ -1,4 +1,5 @@
 import Image from "next/image";
+import type { CSSProperties } from "react";
 import { BentoCard } from "@/components/bento-card";
 import { HeroStage } from "@/components/hero-stage";
 import { Marquee } from "@/components/marquee";
@@ -19,6 +20,7 @@ import {
 } from "@/content/profile";
 import {
   getProjectBySlug,
+  inProgressProjects,
   sideProjects,
   workProjects,
   type Project,
@@ -210,6 +212,17 @@ export default function Home() {
           wide
           className="md:col-span-2 lg:col-span-4"
         />
+
+        {/* 진행 중인 사이드 프로젝트 */}
+        {inProgressProjects.length > 0 && (
+          <GroupLabel
+            label="In Progress"
+            note={`진행 중 ${String(inProgressProjects.length).padStart(2, "0")}`}
+          />
+        )}
+        {inProgressProjects.map((project, i) => (
+          <ProgressCard key={project.slug} project={project} index={i} />
+        ))}
 
         {/* 기술 스택 */}
         <BentoCard className="md:col-span-2 lg:col-span-4" tilt={0}>
@@ -524,6 +537,78 @@ function ProjectNote({
             </li>
           ))}
         </ul>
+      </div>
+    </BentoCard>
+  );
+}
+
+/** 첫 화면의 유리판 4겹을 작게 다시 그린 그림 (정적 대체 화면과 같은 CSS) */
+function HeroStackIllustration() {
+  const plates = ["DATA", "API", "STATE", "UI"] as const;
+  const pattern = { DATA: "data", API: "api", STATE: "state", UI: "ui" } as const;
+  return (
+    <div aria-hidden className="progress-visual">
+      <div className="stack-fallback">
+        {plates.map((name, i) => (
+          <div
+            key={name}
+            className="stack-plate"
+            data-pattern={pattern[name]}
+            style={{ "--i": i } as CSSProperties}
+          >
+            <span className="font-mono">
+              0{plates.length - i} <b>{name}</b>
+            </span>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+/** 진행 중인 프로젝트. 한 줄을 다 쓰고, 살아 있는 점으로 진행 중임을 보여줍니다. */
+function ProgressCard({ project, index }: { project: Project; index: number }) {
+  return (
+    <BentoCard className="md:col-span-2 lg:col-span-4" index={index} tilt={0.6}>
+      <div
+        className={`grid h-full ${project.illustration ? "md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]" : ""}`}
+      >
+        {project.illustration === "hero-stack" && <HeroStackIllustration />}
+        <div className="flex flex-col gap-5 p-6 sm:p-8">
+          <div>
+            <p className="flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-xs text-muted">
+              <span className="inline-flex items-center gap-2 rounded-full border border-line-strong bg-card-2 px-2.5 py-1 font-sans text-[0.8rem] font-semibold text-fg">
+                <span className="pulse-dot" />
+                진행 중
+              </span>
+              <span>
+                {project.org} ·{" "}
+                <span className="whitespace-nowrap">{project.period}</span>
+              </span>
+            </p>
+            <h3 className="mt-3 text-2xl font-bold tracking-[-0.02em] sm:text-[1.75rem]">
+              {project.title}
+            </h3>
+            <p className="mt-1.5 text-sm text-muted sm:text-[0.95rem]">
+              {project.summary}
+            </p>
+          </div>
+          <ul className="space-y-2.5 text-sm leading-relaxed text-fg/85">
+            {project.work.map((item) => (
+              <li key={item.body} className="flex gap-2.5 text-pretty">
+                <span className="mt-[0.6rem] size-1 shrink-0 rounded-full bg-accent" />
+                {item.body}
+              </li>
+            ))}
+          </ul>
+          <ul className="mt-auto flex flex-wrap gap-1.5">
+            {project.stack.map((tech) => (
+              <li key={tech} className="chip">
+                {tech}
+              </li>
+            ))}
+          </ul>
+        </div>
       </div>
     </BentoCard>
   );
