@@ -3,6 +3,7 @@
 import { useLayoutEffect, useSyncExternalStore } from "react";
 import type { MouseEvent } from "react";
 import {
+  colorSchemeFor,
   THEME_COLORS,
   THEME_META_ID,
   THEME_STORAGE_KEY,
@@ -50,6 +51,7 @@ function syncThemeColor(theme: Theme) {
 
 function applyTheme(theme: Theme) {
   document.documentElement.setAttribute("data-theme", theme);
+  document.documentElement.style.colorScheme = colorSchemeFor(theme);
   syncThemeColor(theme);
   try {
     localStorage.setItem(THEME_STORAGE_KEY, theme);
@@ -72,6 +74,7 @@ export function ThemeToggle({ className = "" }: { className?: string }) {
     const stored = readStored();
     if (stored && document.documentElement.getAttribute("data-theme") !== stored) {
       document.documentElement.setAttribute("data-theme", stored);
+      document.documentElement.style.colorScheme = colorSchemeFor(stored);
     }
   }, []);
 

@@ -30,7 +30,9 @@
 /* 사용자가 고른 테마(<html data-theme>)가 기기 설정보다 우선합니다.
    고르지 않았으면 기기 설정을 따릅니다. 다크 값은 두 곳에 같은 내용으로 둡니다. */
 :root[data-theme="light"] {
-  color-scheme: light;
+  /* "only"를 붙이면 브라우저의 자동 다크(웨일·크롬의 웹 콘텐츠 강제 다크)가
+     기기 다크일 때도 라이트로 고른 페이지를 어둡게 뒤집지 않습니다. */
+  color-scheme: only light;
 }
 
 @media (prefers-color-scheme: dark) {
