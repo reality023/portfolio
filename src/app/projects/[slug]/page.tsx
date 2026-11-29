@@ -318,6 +318,15 @@ export default async function ProjectPage({
                     {metric.note}
                   </p>
                 )}
+                {metric.media && (
+                  <div className="mt-5">
+                    <Shot
+                      media={metric.media}
+                      frame="plain"
+                      sizes="(min-width: 640px) 28rem, 88vw"
+                    />
+                  </div>
+                )}
               </div>
             ))}
           </Reveal>

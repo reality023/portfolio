@@ -69,6 +69,8 @@ export type Project = {
     prefix?: string;
     suffix?: string;
     note?: string;
+    /** 수치의 근거가 되는 그림 (설문 결과 등) */
+    media?: Media;
   }[];
   background?: string[];
   problem?: string[];
@@ -362,6 +364,20 @@ export const projects: Project[] = [
           { src: "/projects/pome/app-14.webp", width: 540, height: 1140, alt: "체형 분석 결과. 총점과 코멘트 요약, 부위별 분석 결과", caption: "분석 결과" },
         ],
       },
+      // ── 검토 중: 실제 인물이 나오는 운동 영상 화면 (pome-15~19) ──
+      // 공개하지 않기로 하면 이 { label: "맞춤 운동", ... } 항목 하나만 지우면 됩니다.
+      {
+        label: "맞춤 운동",
+        body: "관리자 페이지에서 배정한 31일치 운동을 날짜별 영상으로 따라 합니다.",
+        kind: "phone",
+        shots: [
+          { src: "/projects/pome/app-15.webp", width: 540, height: 1140, alt: "1달 맞춤운동 챌린지 화면. 1일차 진행 표시와 이번 주 운동 완료 기록 달력", caption: "1달 맞춤운동 챌린지" },
+          { src: "/projects/pome/app-16.webp", width: 540, height: 1140, alt: "1일차 운동 영상 재생 화면과 허벅지 근육 활성화 운동 설명. 영상에 운동하는 사람이 나온다", caption: "1일차 운동 영상" },
+          { src: "/projects/pome/app-17.webp", width: 540, height: 1140, alt: "이전 운동 다시보기 화면. 부위별 필터와 운동 영상 6개 목록", caption: "이전 운동 다시보기" },
+          { src: "/projects/pome/app-18.webp", width: 540, height: 1140, alt: "오늘의 맞춤 운동 목록. 영상 3개와 맞춤 운동 제공 안내", caption: "오늘의 맞춤 운동" },
+          { src: "/projects/pome/app-19.webp", width: 540, height: 1140, alt: "오늘의 맞춤 운동 목록에서 첫 운동에 운동완료 표시가 붙은 화면", caption: "운동 완료 표시" },
+        ],
+      },
       {
         label: "관리자 페이지 · 체형 분석에서 운동 배정까지",
         body: "유저가 체형 사진을 등록하면 관리자 페이지에서 분석 리포트를 작성하고, 31일치 운동을 세팅해 배정합니다.",
@@ -372,6 +388,16 @@ export const projects: Project[] = [
           { src: "/projects/pome/admin-25.webp", width: 1400, height: 857, alt: "1일차부터 31일차까지 칸이 나뉜 맞춤 운동 선택 화면", caption: "31일치 운동을 세팅합니다." },
           { src: "/projects/pome/admin-26.webp", width: 1400, height: 857, alt: "맞춤 운동 선택 화면 위에 열린 프리셋 가져오기 창. 전체 불러오기와 일부 불러오기 버튼", caption: "기존에 정해둔 운동 프리셋에서 일부 또는 전체를 가져와 씁니다." },
           { src: "/projects/pome/admin-27.webp", width: 1400, height: 857, alt: "날짜별 칸마다 운동이 채워진 맞춤 운동 선택 화면과 완료 버튼", caption: "매핑이 끝나면 완료해 운동을 배정합니다." },
+        ],
+      },
+      // ── 검토 중: 영상 썸네일에 실제 인물이 나오는 화면 (pome-28) ──
+      // 공개하지 않기로 하면 이 { label: "관리자 페이지 · 동영상 관리", ... } 항목 하나만 지우면 됩니다.
+      {
+        label: "관리자 페이지 · 동영상 관리",
+        body: "MUX API로 스트리밍 방식의 동영상 업로드와 보기 기능을 구현했습니다.",
+        kind: "desktop",
+        shots: [
+          { src: "/projects/pome/admin-28.webp", width: 1400, height: 857, alt: "관리자 페이지 동영상 관리 화면. 카테고리, 동영상 썸네일, 제목, 키워드가 있는 영상 목록", caption: "운동 영상을 올리고 목록에서 관리합니다." },
         ],
       },
       {
@@ -478,8 +504,32 @@ export const projects: Project[] = [
     },
     coverChip: { value: "React Query", label: "Recoil · Tailwind CSS" },
     metrics: [
-      { label: "개선 전 만족도", value: 52.3, suffix: "%", note: "3일간 응답 73개" },
-      { label: "개선 후 만족도", value: 90, suffix: "%", note: "1일간 응답 20개" },
+      {
+        label: "개선 전 만족도",
+        value: 52.3,
+        suffix: "%",
+        note: "3일간 응답 67개",
+        media: {
+          src: "/projects/moum/survey-before.webp",
+          width: 784,
+          height: 374,
+          alt: "개선 전 만족도 설문 결과 막대 그래프. 응답 67개, 4점 20개(29.9%), 5점 15개(22.4%)",
+          caption: "개선 전 설문 · 응답 67개",
+        },
+      },
+      {
+        label: "개선 후 만족도",
+        value: 90,
+        suffix: "%",
+        note: "1일간 응답 20개",
+        media: {
+          src: "/projects/moum/survey-after.webp",
+          width: 787,
+          height: 370,
+          alt: "개선 후 만족도 설문 결과 막대 그래프. 응답 20개, 4점 4개(20%), 5점 14개(70%)",
+          caption: "개선 후 설문 · 응답 20개",
+        },
+      },
     ],
     background: [
       "퍼블리셔에서 프론트엔드로 전향하기 위해 들어간 부트캠프(항해99)의 최종 프로젝트입니다.",
@@ -537,9 +587,9 @@ export const projects: Project[] = [
         fix: "모음 페이지 사용법 설명 팝업 제작",
         media: {
           src: "/projects/moum/feedback-guide.webp",
-          width: 960,
-          height: 541,
-          alt: "모음 페이지에서 물음표 버튼을 누르면 'moum 사용 가이드' 팝업이 열리는 움직이는 화면",
+          width: 880,
+          height: 496,
+          alt: "모음 페이지에서 물음표 버튼을 누르면 'moum 사용 가이드' 팝업이 열리고, 안내 장면을 차례로 넘겨 보는 움직이는 화면",
           caption: "사용법 설명 팝업",
           animated: true,
         },
@@ -562,6 +612,14 @@ export const projects: Project[] = [
       {
         issue: "랜딩 페이지를 내린 뒤 맨 위로 가고 싶다",
         fix: "맨 위로 바로가기 버튼 추가",
+        media: {
+          src: "/projects/moum/feedback-scroll-top.webp",
+          width: 760,
+          height: 429,
+          alt: "랜딩 페이지를 아래로 내린 뒤 오른쪽 아래 맨 위로 버튼을 눌러 최상단으로 돌아가는 움직이는 화면",
+          caption: "맨 위로 바로가기 버튼",
+          animated: true,
+        },
       },
       {
         issue: "완료 알림이 확인 팝업이라 매번 눌러야 해서 불편하다",
@@ -573,7 +631,7 @@ export const projects: Project[] = [
       },
     ],
     outcome: [
-      "개선 전 설문에서는 3일간 응답 73개 중 52.3%가 만족했습니다.",
+      "개선 전 설문에서는 3일간 응답 67개 중 52.3%가 만족했습니다.",
       "개선 후 설문에서는 1일간 응답 20개 중 90%가 만족했습니다.",
     ],
   },
