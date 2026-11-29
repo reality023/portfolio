@@ -49,6 +49,7 @@ export function ProjectCover({
             {project.cover === "contract" && <Contract />}
             {project.cover === "video" && <VideoPlayer />}
             {project.cover === "challenge" && <Challenge />}
+            {project.cover === "memo" && <Memo />}
           </div>
           {chip && (
             <div className="cover-chip">
@@ -221,6 +222,47 @@ function Challenge() {
         {[0, 1, 2, 3].map((i) => (
           <i key={i} data-on={i === 1} />
         ))}
+      </div>
+    </div>
+  );
+}
+
+/** 메모·링크 조각 보드: 검색, 조각 카드, 빠른 추가 박스, 토스트 */
+function Memo() {
+  // [종류, 줄 너비들]
+  const pieces: ["memo" | "link", number[]][] = [
+    ["memo", [86, 70, 52]],
+    ["link", [64]],
+    ["memo", [78, 58]],
+    ["link", [72]],
+    ["memo", [90, 66, 80, 40]],
+    ["memo", [60, 74]],
+  ];
+  return (
+    <div className="cw-body cw-memo">
+      <div className="cw-memo-head">
+        <div className="cw-search">
+          <i />
+          <span />
+        </div>
+        <b className="cw-toast">
+          <i />
+          <span />
+        </b>
+      </div>
+      <div className="cw-pieces">
+        {pieces.map(([kind, lines], i) => (
+          <div key={i} data-kind={kind} style={{ "--s": i } as CSSProperties}>
+            {kind === "link" && <i />}
+            {lines.map((w, j) => (
+              <span key={j} style={{ width: `${w}%` }} />
+            ))}
+          </div>
+        ))}
+      </div>
+      <div className="cw-quick">
+        <span />
+        <b />
       </div>
     </div>
   );

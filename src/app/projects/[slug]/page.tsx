@@ -4,7 +4,12 @@ import { notFound } from "next/navigation";
 import { CountUp, Reveal, ScrollProgress } from "@/components/motion-bits";
 import { ProjectCover } from "@/components/project-cover";
 import { SplitText } from "@/components/split-text";
-import { detailProjects, getProject } from "@/content/projects";
+import {
+  detailProjects,
+  getProject,
+  type Bullet,
+  type WorkItem,
+} from "@/content/projects";
 
 export function generateStaticParams() {
   return detailProjects.map((project) => ({ slug: project.slug }));
@@ -37,10 +42,23 @@ export default async function ProjectPage({
     { label: "Affiliation", value: project.affiliation },
     ...(project.role ? [{ label: "Role", value: project.role }] : []),
     ...(project.team ? [{ label: "Team", value: project.team }] : []),
+    ...(project.facts ?? []),
   ];
 
   // 값이 있는 구역만 그립니다. 번호는 보이는 순서대로 매깁니다.
   const sections = [
+    project.background?.length && {
+      key: "background",
+      title: "배경",
+      eyebrow: "Background",
+      body: (
+        <div className="space-y-4 text-pretty">
+          {project.background.map((text) => (
+            <p key={text}>{text}</p>
+          ))}
+        </div>
+      ),
+    },
     project.problem?.length && {
       key: "problem",
       title: "문제",
@@ -62,11 +80,69 @@ export default async function ProjectPage({
       eyebrow: "Approach",
       body: <Steps steps={project.approach} />,
     },
+    project.decisions?.length && {
+      key: "decisions",
+      title: "기술 선정",
+      eyebrow: "Tech Decisions",
+      body: <Steps steps={project.decisions} />,
+    },
     project.work.length > 0 && {
       key: "work",
       title: "한 일",
       eyebrow: "What I Did",
       body: <Steps steps={project.work} />,
+    },
+    project.groups && {
+      key: "groups",
+      title: project.groups.title,
+      eyebrow: project.groups.eyebrow,
+      body: (
+        <div
+          className={`grid gap-3 ${project.groups.items.length > 1 ? "lg:grid-cols-2" : ""}`}
+        >
+          {project.groups.items.map((group, i) => (
+            <Reveal key={group.label} delay={i * 0.08} className="bento p-6">
+              <p className="text-lg font-semibold text-fg">{group.label}</p>
+              {group.note && (
+                <p className="mt-1 font-mono text-xs text-muted">{group.note}</p>
+              )}
+              <BulletList bullets={group.bullets} />
+            </Reveal>
+          ))}
+        </div>
+      ),
+    },
+    project.feedback?.length && {
+      key: "feedback",
+      title: "피드백과 개선",
+      eyebrow: "Feedback → Fix",
+      body: (
+        <ol className="space-y-3">
+          {project.feedback.map((item, i) => (
+            <Reveal
+              key={item.issue}
+              delay={i * 0.05}
+              className="bento grid gap-3 p-5 text-base sm:grid-cols-[2rem_1fr_1fr] sm:gap-5 sm:p-6"
+            >
+              <span className="font-mono text-xl leading-7 font-semibold text-accent opacity-80">
+                {String(i + 1).padStart(2, "0")}
+              </span>
+              <p className="leading-7 text-pretty">
+                <span className="mb-1 block font-mono text-[0.7rem] tracking-[0.12em] text-muted uppercase">
+                  Feedback
+                </span>
+                “{item.issue}”
+              </p>
+              <p className="leading-7 text-pretty text-fg">
+                <span className="mb-1 block font-mono text-[0.7rem] tracking-[0.12em] text-accent-2 uppercase">
+                  Fix
+                </span>
+                {item.fix}
+              </p>
+            </Reveal>
+          ))}
+        </ol>
+      ),
     },
     project.outcome?.length && {
       key: "outcome",
@@ -129,7 +205,9 @@ export default async function ProjectPage({
         </header>
 
         {metrics.length > 0 && (
-          <Reveal className="mt-10 grid gap-3 sm:grid-cols-3">
+          <Reveal
+            className={`mt-10 grid gap-3 ${metrics.length === 2 ? "sm:grid-cols-2" : "sm:grid-cols-3"}`}
+          >
             {metrics.map((metric) => (
               <div key={metric.label} className="bento p-6">
                 <p className="text-[2.6rem] leading-none font-bold tracking-[-0.03em]">
@@ -140,7 +218,12 @@ export default async function ProjectPage({
                     className="gradient-text"
                   />
                 </p>
-                <p className="mt-3 text-sm text-muted">{metric.label}</p>
+                <p className="mt-3 text-sm text-fg">{metric.label}</p>
+                {metric.note && (
+                  <p className="mt-1 font-mono text-xs text-muted">
+                    {metric.note}
+                  </p>
+                )}
               </div>
             ))}
           </Reveal>
@@ -153,7 +236,7 @@ export default async function ProjectPage({
             {overview.map((item) => (
               <div key={item.label}>
                 <dt className="eyebrow">{item.label}</dt>
-                <dd className="mt-2 leading-relaxed">{item.value}</dd>
+                <dd className="mt-2 leading-relaxed whitespace-pre-line text-pretty">{item.value}</dd>
               </div>
             ))}
           </dl>
@@ -166,6 +249,25 @@ export default async function ProjectPage({
                 </li>
               ))}
             </ul>
+            {links.length > 0 && (
+              <>
+                <p className="eyebrow mt-6">Links</p>
+                <ul className="mt-3 flex flex-wrap gap-2">
+                  {links.map((link) => (
+                    <li key={link.label}>
+                      <a
+                        href={link.href}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="btn btn-ghost px-4 py-2 text-sm font-medium text-fg"
+                      >
+                        {link.label} ↗
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </>
+            )}
           </div>
         </Reveal>
 
@@ -178,25 +280,6 @@ export default async function ProjectPage({
             {body}
           </Section>
         ))}
-
-        {links.length > 0 && (
-          <Reveal className="mt-10">
-            <ul className="flex flex-wrap gap-2 text-sm md:pl-[15.5rem]">
-              {links.map((link) => (
-                <li key={link.label}>
-                  <a
-                    href={link.href}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="btn btn-ghost px-4 py-2 text-sm font-medium text-fg"
-                  >
-                    {link.label} ↗
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </Reveal>
-        )}
 
         <Reveal className="mt-20 sm:mt-24">
           <Link
@@ -225,7 +308,7 @@ export default async function ProjectPage({
   );
 }
 
-function Steps({ steps }: { steps: { title?: string; body: string }[] }) {
+function Steps({ steps }: { steps: WorkItem[] }) {
   return (
     <ol className="relative space-y-3">
       {steps.map((step, i) => (
@@ -242,10 +325,38 @@ function Steps({ steps }: { steps: { title?: string; body: string }[] }) {
               <h3 className="text-lg font-semibold text-fg">{step.title}</h3>
             )}
             <p className={`text-pretty ${step.title ? "mt-2" : ""}`}>{step.body}</p>
+            {step.points && <BulletList bullets={step.points} />}
           </div>
         </Reveal>
       ))}
     </ol>
+  );
+}
+
+function BulletList({ bullets }: { bullets: Bullet[] }) {
+  return (
+    <ul className="mt-4 space-y-2 text-base leading-relaxed">
+      {bullets.map((bullet) => {
+        const text = typeof bullet === "string" ? bullet : bullet.text;
+        return (
+          <li key={text} className="flex gap-3 text-pretty">
+            <span className="mt-[0.7rem] size-1.5 shrink-0 rounded-full bg-accent" />
+            <div className="min-w-0">
+              {text}
+              {typeof bullet !== "string" && (
+                <ul className="mt-2 space-y-1.5 border-l border-line-strong pl-4 text-[0.95rem] text-muted">
+                  {bullet.sub.map((item) => (
+                    <li key={item} className="text-pretty">
+                      {item}
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </div>
+          </li>
+        );
+      })}
+    </ul>
   );
 }
 

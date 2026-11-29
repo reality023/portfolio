@@ -1358,6 +1358,141 @@ body::before {
   box-shadow: 0 0 0.7em var(--c1);
 }
 
+/* 메모 · 링크 모음 */
+.cw-memo {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.8em;
+}
+
+.cw-memo-head {
+  display: flex;
+  align-items: center;
+  gap: 0.8em;
+}
+
+.cw-search {
+  display: flex;
+  align-items: center;
+  gap: 0.5em;
+  width: 55%;
+  height: 2em;
+  padding: 0 0.8em;
+  border-radius: 99px;
+  background: rgb(255 255 255 / 0.07);
+  border: 1px solid rgb(255 255 255 / 0.1);
+}
+
+.cw-search i {
+  width: 0.8em;
+  height: 0.8em;
+  border-radius: 50%;
+  border: 0.15em solid rgb(255 255 255 / 0.45);
+}
+
+.cw-search span {
+  width: 45%;
+  height: 0.45em;
+  border-radius: 99px;
+  background: rgb(255 255 255 / 0.22);
+}
+
+.cw-toast {
+  display: flex;
+  align-items: center;
+  gap: 0.5em;
+  margin-left: auto;
+  height: 2em;
+  padding: 0 0.9em;
+  border-radius: 0.6em;
+  background: hsl(var(--hue) 40% 18% / 0.95);
+  border: 1px solid hsl(var(--hue) 90% 75% / 0.45);
+  box-shadow: 0 0.8em 1.6em -0.6em var(--c1);
+}
+
+.cw-toast i {
+  width: 0.8em;
+  height: 0.8em;
+  border-radius: 50%;
+  background: var(--c1);
+}
+
+.cw-toast span {
+  width: 4.5em;
+  height: 0.45em;
+  border-radius: 99px;
+  background: rgb(255 255 255 / 0.45);
+}
+
+.cw-pieces {
+  flex: 1;
+  min-height: 0;
+  columns: 3;
+  column-gap: 0.6em;
+}
+
+.cw-pieces > div {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4em;
+  margin-bottom: 0.6em;
+  padding: 0.7em;
+  break-inside: avoid;
+  border-radius: 0.6em;
+  background: hsl(calc(var(--hue) + var(--s) * 14) 45% 60% / 0.12);
+  border: 1px solid rgb(255 255 255 / 0.08);
+}
+
+.cw-pieces > div > span {
+  height: 0.42em;
+  border-radius: 99px;
+  background: rgb(255 255 255 / 0.28);
+}
+
+.cw-pieces > div[data-kind="link"] > i {
+  height: 2.4em;
+  border-radius: 0.4em;
+  background:
+    linear-gradient(160deg, rgb(255 255 255 / 0.2), transparent 60%),
+    hsl(calc(var(--hue) + var(--s) * 20) 60% 55% / 0.6);
+}
+
+.cw-pieces > div[data-kind="link"] > span {
+  background: var(--c1);
+  opacity: 0.8;
+}
+
+.cw-quick {
+  position: absolute;
+  left: 18%;
+  right: 18%;
+  bottom: 0.8em;
+  display: flex;
+  align-items: center;
+  gap: 0.6em;
+  height: 2.6em;
+  padding: 0 0.6em 0 1em;
+  border-radius: 0.9em;
+  background: hsl(var(--hue) 35% 12% / 0.96);
+  border: 1px solid hsl(var(--hue) 90% 75% / 0.35);
+  box-shadow: 0 -0.6em 2em -0.4em rgb(0 0 0 / 0.6);
+}
+
+.cw-quick span {
+  flex: 1;
+  height: 0.45em;
+  border-radius: 99px;
+  background: rgb(255 255 255 / 0.25);
+}
+
+.cw-quick b {
+  width: 1.7em;
+  height: 1.7em;
+  border-radius: 0.5em;
+  background: linear-gradient(135deg, var(--c1), var(--c2));
+}
+
 /* ── 페이지 전환: 커버가 상세 화면으로 이어지는 모핑 ─────── */
 ::view-transition-group(.morph) {
   animation-duration: 520ms;

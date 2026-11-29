@@ -67,11 +67,12 @@ export function CountUp({
     const el = ref.current;
     if (!el || !inView || reduceMotion) return;
 
+    const decimals = (String(value).split(".")[1] ?? "").length;
     const controls = animate(0, value, {
       duration: 1.4,
       ease: [0.2, 0.8, 0.2, 1],
       onUpdate: (latest) => {
-        el.textContent = String(Math.round(latest));
+        el.textContent = latest.toFixed(decimals);
       },
     });
     return () => controls.stop();

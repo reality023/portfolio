@@ -1,4 +1,4 @@
-// 내용의 출처는 docs/resume.md 입니다. 이력서에 없는 사실이나 수치는 넣지 않습니다.
+// 내용의 출처는 docs/resume.md 와 docs/notion-portfolio.md 입니다. 이력서에 없는 사실이나 수치는 넣지 않습니다.
 
 export const profile = {
   name: "박수봉",
@@ -42,7 +42,7 @@ export const stats: Stat[] = [
 /** 이력서의 다섯 분야. 기술 스택 카드에서 화면 쪽과 서버 쪽 두 줄로 흐릅니다. */
 export const stack = {
   client: [
-    { area: "Frontend", items: ["React", "Next.js", "React Query", "Redux Toolkit", "Recoil", "Tailwind CSS"] },
+    { area: "Frontend", items: ["TypeScript", "React", "Next.js", "React Query", "Redux Toolkit", "Recoil", "Tailwind CSS"] },
     { area: "Mobile (Hybrid)", items: ["Flutter", "React Native (WebView Architecture)"] },
   ],
   server: [
@@ -78,13 +78,13 @@ export const experience = [
     company: "(주) 앤코어스",
     title: "프론트엔드 개발자 (사원)",
     period: "2022.09 – 2022.12",
-    summary: "기업 및 앱 소개 브랜드 랜딩 페이지를 제작했습니다.",
+    summary: "기업 및 앱 소개 브랜드 랜딩 페이지를 제작하고, 앱 로그인·회원가입 기능을 개발했습니다.",
   },
   {
     company: "(주) 아가도스",
     title: "웹 퍼블리셔 (주임)",
     period: "2020.05 – 2021.07",
-    summary: "자체 노코드 플랫폼 AGADOS의 웹 컴포넌트를 제작하고 퍼블리싱했습니다.",
+    summary: "자체 노코드 플랫폼 AGADOS의 웹 컴포넌트와 템플릿을 제작·퍼블리싱하고, 플랫폼 사용법 강의를 제작했습니다.",
   },
 ];
 

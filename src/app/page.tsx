@@ -27,6 +27,7 @@ export default function Home() {
   const cpLink = getProjectBySlug("cplink");
   const pome = getProjectBySlug("pome");
   const moum = getProjectBySlug("moum");
+  const danuh = getProjectBySlug("danuh");
 
   return (
     <>
@@ -187,12 +188,19 @@ export default function Home() {
         {/* 사이드 프로젝트 */}
         <GroupLabel
           label="Side Projects"
-          note={`부트캠프 사이드 프로젝트 ${String(sideProjects.length).padStart(2, "0")}`}
+          note={`사이드 프로젝트 ${String(sideProjects.length).padStart(2, "0")}`}
         />
 
-        <WideProjectCard project={pome} className="lg:col-span-3" />
+        <WideProjectCard project={pome} />
 
-        <ProjectNote project={moum} index={1} className="md:col-span-2 lg:col-span-1" />
+        <WideProjectCard project={moum} index={1} />
+
+        <ProjectNote
+          project={danuh}
+          index={2}
+          wide
+          className="md:col-span-2 lg:col-span-4"
+        />
 
         {/* 기술 스택 */}
         <BentoCard className="md:col-span-2 lg:col-span-4" tilt={0}>
@@ -427,14 +435,19 @@ function ProjectNote({
   project,
   index = 0,
   className = "",
+  wide = false,
 }: {
   project: Project;
   index?: number;
   className?: string;
+  /** 한 줄을 다 쓰는 가로 배치. 왼쪽에 소개와 기술, 오른쪽에 내용 */
+  wide?: boolean;
 }) {
   return (
-    <BentoCard className={className} index={index} tilt={1.5}>
-      <div className="flex h-full flex-col gap-5 p-6">
+    <BentoCard className={className} index={index} tilt={wide ? 0.6 : 1.5}>
+      <div
+        className={`h-full gap-5 p-6 ${wide ? "grid sm:p-7 md:grid-cols-[minmax(0,1fr)_minmax(0,1.5fr)] md:gap-x-10" : "flex flex-col"}`}
+      >
         <div>
           <p className="font-mono text-xs text-muted">
             {project.org} ·{" "}
@@ -448,7 +461,9 @@ function ProjectNote({
             <p className="mt-1 text-sm text-muted">역할 · {project.role}</p>
           )}
         </div>
-        <ul className="space-y-2.5 text-sm leading-relaxed text-fg/85">
+        <ul
+          className={`space-y-2.5 text-sm leading-relaxed text-fg/85 ${wide ? "md:col-start-2 md:row-span-2 md:row-start-1" : ""}`}
+        >
           {project.work.map((item) => (
             <li key={item.body} className="flex gap-2.5 text-pretty">
               <span className="mt-[0.6rem] size-1 shrink-0 rounded-full bg-accent" />
@@ -456,7 +471,9 @@ function ProjectNote({
             </li>
           ))}
         </ul>
-        <ul className="mt-auto flex flex-wrap gap-1.5">
+        <ul
+          className={`flex flex-wrap gap-1.5 ${wide ? "md:col-start-1 md:row-start-2 md:self-end" : "mt-auto"}`}
+        >
           {project.stack.map((tech) => (
             <li key={tech} className="chip">
               {tech}
