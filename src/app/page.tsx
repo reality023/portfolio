@@ -5,6 +5,8 @@ import { CountUp, Magnetic } from "@/components/motion-bits";
 import { ProjectCover } from "@/components/project-cover";
 import { SplitText } from "@/components/split-text";
 import {
+  certificates,
+  education,
   experience,
   principles,
   profile,
@@ -84,11 +86,13 @@ export default function Home() {
                     <span aria-hidden>↓</span>
                   </a>
                 </Magnetic>
-                <Magnetic>
-                  <a href={profile.resumeUrl} className="btn btn-ghost">
-                    이력서 PDF
-                  </a>
-                </Magnetic>
+                {profile.resumeUrl && (
+                  <Magnetic>
+                    <a href={profile.resumeUrl} className="btn btn-ghost">
+                      이력서 PDF
+                    </a>
+                  </Magnetic>
+                )}
               </div>
             </div>
             <HeroStage className="h-52 sm:h-80 lg:h-auto" />
@@ -121,6 +125,11 @@ export default function Home() {
                   {stat.label}
                 </dt>
                 <dd className="text-[1.7rem] leading-none font-bold tracking-tight sm:text-4xl">
+                  {stat.prefix && (
+                    <span className="mr-1 text-base font-semibold text-muted">
+                      {stat.prefix}
+                    </span>
+                  )}
                   <CountUp value={stat.value} />
                   <span className="ml-0.5 text-base font-semibold text-muted">
                     {stat.suffix}
@@ -169,12 +178,13 @@ export default function Home() {
             <div className="flex items-baseline justify-between gap-4 px-6 sm:px-8">
               <p className="eyebrow">Tech Stack</p>
               <p className="hidden font-mono text-xs text-muted sm:block">
-                Frontend ↔ Backend
+                {stack.client.map((g) => g.area).join(" · ")} ↔{" "}
+                {stack.server.map((g) => g.area).join(" · ")}
               </p>
             </div>
-            <Marquee items={stack.frontend} />
+            <Marquee items={stack.client.flatMap((g) => g.items)} />
             <Marquee
-              items={stack.backend}
+              items={stack.server.flatMap((g) => g.items)}
               reverse
               duration={38}
               dotColor="var(--accent-2)"
@@ -183,7 +193,11 @@ export default function Home() {
         </BentoCard>
 
         {/* 경력 */}
-        <BentoCard id="experience" className="md:col-span-2" tilt={2}>
+        <BentoCard
+          id="experience"
+          className="md:col-span-2 lg:row-span-2"
+          tilt={2}
+        >
           <div className="p-6 sm:p-8">
             <p className="eyebrow">Experience</p>
             <ol className="relative mt-7 space-y-7 pl-7 before:absolute before:top-1.5 before:bottom-1.5 before:left-[0.3rem] before:w-px before:bg-linear-to-b before:from-accent before:via-line-strong before:to-transparent">
@@ -195,11 +209,8 @@ export default function Home() {
                   <p className="font-mono text-xs text-muted">{job.period}</p>
                   <p className="mt-1.5 text-[1.05rem] font-semibold">
                     {job.company}
-                    <span className="font-normal text-muted">
-                      {" "}
-                      · {job.title}
-                    </span>
                   </p>
+                  <p className="mt-0.5 text-sm text-muted">{job.title}</p>
                   <p className="mt-1.5 text-sm leading-relaxed text-muted">
                     {job.summary}
                   </p>
@@ -231,6 +242,50 @@ export default function Home() {
                 </li>
               ))}
             </ul>
+          </div>
+        </BentoCard>
+
+        {/* 교육과 자격증 */}
+        <BentoCard className="md:col-span-2" index={2} tilt={2}>
+          <div className="p-6 sm:p-8">
+            <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-2">
+              <p className="eyebrow">Education &amp; Certificates</p>
+              <p className="flex items-center gap-2 text-xs text-muted">
+                <span className="size-1.5 rounded-full bg-accent-3 shadow-[0_0_8px_var(--accent-3)]" />
+                디자인 교육 · 자격증
+              </p>
+            </div>
+            <ul className="mt-7 flex flex-wrap gap-1.5">
+              {certificates.map((cert) => (
+                <li
+                  key={cert.name}
+                  className="chip"
+                  data-accent={cert.design || undefined}
+                >
+                  {cert.name}
+                </li>
+              ))}
+            </ul>
+            <ol className="mt-6 space-y-3.5">
+              {education.map((item) => (
+                <li
+                  key={item.title}
+                  className="grid gap-x-4 gap-y-0.5 text-sm sm:grid-cols-[8.5rem_1fr]"
+                >
+                  <span className="font-mono text-xs leading-6 text-muted">
+                    {item.period}
+                  </span>
+                  <span
+                    className={`leading-6 text-pretty ${item.design ? "text-fg" : "text-muted"}`}
+                  >
+                    {item.design && (
+                      <span className="mr-2 inline-block size-1.5 -translate-y-0.5 rounded-full bg-accent-3 shadow-[0_0_8px_var(--accent-3)]" />
+                    )}
+                    {item.title}
+                  </span>
+                </li>
+              ))}
+            </ol>
           </div>
         </BentoCard>
 
@@ -307,7 +362,8 @@ function ProjectText({
     >
       <div>
         <p className="font-mono text-xs text-muted">
-          {project.role} · {project.period}
+          {project.role} ·{" "}
+          <span className="whitespace-nowrap">{project.period}</span>
         </p>
         <h3
           className={`mt-2.5 font-bold tracking-[-0.02em] ${featured ? "text-2xl sm:text-[2rem]" : "text-xl sm:text-[1.4rem]"}`}

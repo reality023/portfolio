@@ -14,7 +14,7 @@ export function ProjectCover({
   project: Project;
   className?: string;
 }) {
-  const metric = project.metrics[0];
+  const chip = project.coverChip;
 
   return (
     <ViewTransition
@@ -32,64 +32,116 @@ export function ProjectCover({
         <div className="cover-orbit" />
         <div className="cover-scene">
           <div className="cover-window">
-            <div className="cw-bar">
-              <i />
-              <i />
-              <i />
-              <span />
+            {project.cover === "video" ? (
+              <div className="cw-notch" />
+            ) : (
+              <div className="cw-bar">
+                <i />
+                <i />
+                <i />
+                <span />
+              </div>
+            )}
+            {project.cover === "commerce" && <Commerce />}
+            {project.cover === "contract" && <Contract />}
+            {project.cover === "video" && <VideoPlayer />}
+          </div>
+          {chip && (
+            <div className="cover-chip">
+              <b>{chip.value}</b>
+              <span>{chip.label}</span>
             </div>
-            {project.cover === "dashboard" && <Dashboard project={project} />}
-            {project.cover === "components" && <Components />}
-            {project.cover === "editor" && <Editor />}
-          </div>
-          <div className="cover-chip">
-            <b>
-              {metric.prefix}
-              {metric.value}
-              {metric.suffix}
-            </b>
-            <span>{metric.label}</span>
-          </div>
+          )}
         </div>
       </div>
     </ViewTransition>
   );
 }
 
-function Dashboard({ project }: { project: Project }) {
-  const bars = [38, 52, 44, 66, 58, 74, 63, 82, 70, 90, 78, 94];
+/** 자재 상품 목록과 장바구니, 공정별 시공 일정 캘린더 */
+function Commerce() {
+  // [행, 시작 열, 길이, 색 순번]
+  const events = [
+    [1, 2, 3, 0],
+    [2, 4, 4, 1],
+    [3, 1, 2, 2],
+    [3, 5, 3, 0],
+    [4, 3, 4, 1],
+  ];
   return (
-    <div className="cw-body cw-dash">
+    <div className="cw-body cw-shop">
+      <div className="cw-shop-list">
+        <div className="cw-shop-head">
+          <span />
+          <b className="cw-cart">
+            <i />
+          </b>
+        </div>
+        <div className="cw-prods">
+          {[0, 1, 2, 3].map((i) => (
+            <div key={i} className="cw-prod" style={{ "--s": i } as CSSProperties}>
+              <i />
+              <span />
+              <small />
+            </div>
+          ))}
+        </div>
+        <span className="cw-btn" data-variant="solid" />
+      </div>
+      <div className="cw-cal">
+        <div className="cw-cal-head">
+          <span />
+          <i />
+          <i />
+        </div>
+        <div className="cw-cal-grid">
+          {Array.from({ length: 35 }, (_, i) => (
+            <i key={i} data-today={i === 17} />
+          ))}
+          <div className="cw-cal-events">
+            {events.map(([row, col, span, tone], i) => (
+              <em
+                key={i}
+                data-tone={tone}
+                style={{ gridRow: row + 1, gridColumn: `${col} / span ${span}` }}
+              />
+            ))}
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+/** 계약 목록과 상태, 전자 서명, 실적 정산 막대 */
+function Contract() {
+  const rows = ["done", "sign", "done", "wait"];
+  const bars = [46, 62, 54, 78, 70, 88];
+  return (
+    <div className="cw-body cw-deal">
       <div className="cw-side">
         {[70, 50, 62, 44, 56].map((w, i) => (
           <span key={i} style={{ width: `${w}%` }} data-on={i === 1} />
         ))}
       </div>
       <div className="cw-main">
-        <div className="cw-kpis">
-          {project.metrics.map((m) => (
-            <div key={m.label}>
-              <small />
-              <b>
-                {m.prefix}
-                {m.value}
-                {m.suffix}
-              </b>
+        <div className="cw-rows">
+          {rows.map((state, i) => (
+            <div key={i}>
+              <i />
+              <span style={{ width: `${[62, 48, 56, 40][i]}%` }} />
+              <em data-state={state} />
             </div>
           ))}
         </div>
-        <div className="cw-chart">
-          <svg viewBox="0 0 120 40" preserveAspectRatio="none">
-            <path
-              className="cw-area"
-              d="M0 32 C 12 30, 18 22, 30 24 S 50 14, 62 16 S 86 6, 98 9 S 114 4, 120 3 L 120 40 L 0 40 Z"
-            />
-            <path
-              className="cw-line"
-              d="M0 32 C 12 30, 18 22, 30 24 S 50 14, 62 16 S 86 6, 98 9 S 114 4, 120 3"
-            />
-          </svg>
-          <div className="cw-bars">
+        <div className="cw-deal-foot">
+          <div className="cw-sign">
+            <svg viewBox="0 0 120 40" preserveAspectRatio="none">
+              <path d="M6 28 C 14 8, 22 8, 24 24 S 34 36, 40 18 S 52 6, 56 22 S 70 34, 78 16 S 92 14, 96 26 L 114 22" />
+            </svg>
+            <span />
+          </div>
+          <div className="cw-mini-bars">
             {bars.map((h, i) => (
               <span key={i} style={{ height: `${h}%` }} />
             ))}
@@ -100,61 +152,34 @@ function Dashboard({ project }: { project: Project }) {
   );
 }
 
-function Components() {
+/** 모바일 영상 플레이어와 재생 제어, 다음 영상 목록 */
+function VideoPlayer() {
   return (
-    <div className="cw-body cw-comp">
-      <div className="cw-row">
-        <span className="cw-btn" data-variant="solid" />
-        <span className="cw-btn" />
-        <span className="cw-toggle" />
+    <div className="cw-body cw-video">
+      <div className="cw-player">
+        <b className="cw-play" />
+        <div className="cw-progress">
+          <span />
+          <i />
+        </div>
       </div>
-      <div className="cw-input">
-        <span />
+      <div className="cw-controls">
+        <i />
+        <i />
+        <b />
+        <i />
         <i />
       </div>
-      <div className="cw-row">
-        <span className="cw-check" />
-        <span className="cw-line-s" />
-        <span className="cw-avatars">
-          <i />
-          <i />
-          <i />
-        </span>
-      </div>
-      <div className="cw-swatches">
-        {[0, 1, 2, 3, 4, 5].map((i) => (
-          <i key={i} style={{ "--s": i } as CSSProperties} />
+      <div className="cw-playlist">
+        {[0, 1, 2].map((i) => (
+          <div key={i} style={{ "--s": i } as CSSProperties}>
+            <i />
+            <p>
+              <span />
+              <small />
+            </p>
+          </div>
         ))}
-      </div>
-    </div>
-  );
-}
-
-function Editor() {
-  return (
-    <div className="cw-body cw-edit">
-      <div className="cw-tools">
-        {[0, 1, 2, 3, 4].map((i) => (
-          <i key={i} />
-        ))}
-        <span className="cw-presence">
-          <i />
-          <i />
-          <i />
-        </span>
-      </div>
-      <div className="cw-doc">
-        <span className="cw-h" />
-        <span style={{ width: "92%" }} />
-        <span style={{ width: "84%" }}>
-          <em className="cw-sel" />
-          <em className="cw-caret" data-who="a" />
-        </span>
-        <span style={{ width: "70%" }} />
-        <span style={{ width: "88%" }}>
-          <em className="cw-caret" data-who="b" />
-        </span>
-        <span style={{ width: "54%" }} />
       </div>
     </div>
   );

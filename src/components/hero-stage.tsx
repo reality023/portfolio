@@ -6,10 +6,10 @@ import type { StackLayer } from "./stack-scene";
 
 /** 위에서부터 읽히도록 아래(데이터) → 위(화면) 순서로 둡니다. */
 const layers: StackLayer[] = [
-  { name: "DATA", caption: "PostgreSQL · Redis", pattern: "data" },
-  { name: "API", caption: "Node.js · NestJS · WebSocket", pattern: "api" },
-  { name: "STATE", caption: "TanStack Query · Zustand", pattern: "state" },
-  { name: "UI", caption: "React · Next.js · TypeScript", pattern: "ui" },
+  { name: "DATA", caption: "Supabase · AWS S3", pattern: "data" },
+  { name: "API", caption: "FastAPI · Flask", pattern: "api" },
+  { name: "STATE", caption: "React Query · Redux Toolkit", pattern: "state" },
+  { name: "UI", caption: "React · Next.js · Tailwind", pattern: "ui" },
 ];
 
 type Nav = Navigator & {
