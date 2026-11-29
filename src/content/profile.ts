@@ -2,7 +2,6 @@
 
 export const profile = {
   name: "박수봉",
-  initials: "수봉",
   role: "풀스택 개발자",
   headline: {
     lead: "프론트엔드에 강한",

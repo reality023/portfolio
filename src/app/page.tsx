@@ -5,6 +5,7 @@ import { Marquee } from "@/components/marquee";
 import { CountUp, Magnetic } from "@/components/motion-bits";
 import { ProjectCover } from "@/components/project-cover";
 import { SplitText } from "@/components/split-text";
+import { Logo } from "@/components/logo";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { Zoomable } from "@/components/zoomable";
 import {
@@ -35,10 +36,12 @@ export default function Home() {
   return (
     <>
       <header className="sticky top-4 z-40 mx-auto mt-4 flex w-[min(100%-2rem,72rem)] items-center justify-between gap-4 rounded-full border border-line-strong bg-card/70 py-2 pr-2 pl-2.5 shadow-(--shadow) backdrop-blur-xl">
-        <a href="#top" className="flex items-center gap-2.5 font-semibold">
-          <span className="grid size-8 place-items-center rounded-full bg-linear-to-br from-accent to-accent-3 font-mono text-[0.65rem] font-bold text-white">
-            {profile.initials}
-          </span>
+        <a
+          href="#top"
+          className="flex items-center gap-2.5 font-semibold"
+          aria-label={`${profile.name}, 맨 위로`}
+        >
+          <Logo className="logo-mark size-8 shrink-0" />
           {profile.name}
         </a>
         <nav className="flex items-center gap-1 text-sm text-muted">
@@ -117,7 +120,9 @@ export default function Home() {
         {/* 상태 */}
         <BentoCard index={1}>
           <div className="flex h-full items-center justify-between gap-6 p-6 md:flex-col md:items-start">
-            <div className="avatar-tile">{profile.initials}</div>
+            <div className="avatar-tile">
+              <Logo variant="mono" size={34} title={`${profile.name} 로고`} />
+            </div>
             <div className="md:mt-auto">
               <p className="flex items-center gap-2.5 text-[0.95rem] font-semibold">
                 <span className="pulse-dot" />

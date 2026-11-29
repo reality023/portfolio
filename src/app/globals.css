@@ -1763,6 +1763,27 @@ body::before {
   }
 }
 
+/* ── 로고 ────────────────────────────────────────────────
+   기본형은 어두운 타일이라 다크 테마의 메뉴 위에서 가장자리가 묻힙니다.
+   다크일 때만 바깥에 얇은 테두리와 은은한 빛을 더합니다(로고 모양은 그대로). */
+.logo-mark {
+  border-radius: 25%;
+}
+
+:root[data-theme="dark"] .logo-mark {
+  box-shadow:
+    0 0 0 1px rgb(255 255 255 / 0.1),
+    0 6px 16px -8px var(--accent);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .logo-mark {
+    box-shadow:
+      0 0 0 1px rgb(255 255 255 / 0.1),
+      0 6px 16px -8px var(--accent);
+  }
+}
+
 /* ── 테마 전환 버튼 ─────────────────────────────────────── */
 .theme-toggle {
   position: relative;
