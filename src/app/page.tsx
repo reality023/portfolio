@@ -568,12 +568,24 @@ function HeroStackIllustration() {
 
 /** 진행 중인 프로젝트. 한 줄을 다 쓰고, 살아 있는 점으로 진행 중임을 보여줍니다. */
 function ProgressCard({ project, index }: { project: Project; index: number }) {
+  // 그림(illustration)이 있는 카드는 한 줄 전체, 커버가 있는 카드는 반 줄씩 놓습니다.
+  const half = !project.illustration && !!project.cover;
   return (
-    <BentoCard className="md:col-span-2 lg:col-span-4" index={index} tilt={0.6}>
+    <BentoCard
+      className={half ? "md:col-span-2" : "md:col-span-2 lg:col-span-4"}
+      index={index}
+      tilt={half ? 1.5 : 0.6}
+    >
       <div
-        className={`grid h-full ${project.illustration ? "md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]" : ""}`}
+        className={`grid h-full ${project.illustration ? "md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]" : ""} ${half ? "grid-rows-[auto_1fr]" : ""}`}
       >
         {project.illustration === "hero-stack" && <HeroStackIllustration />}
+        {half && (
+          <ProjectCover
+            project={project}
+            className="m-2 mb-0 min-h-64 rounded-[1.35rem] sm:min-h-72"
+          />
+        )}
         <div className="flex flex-col gap-5 p-6 sm:p-8">
           <div>
             <p className="flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-xs text-muted">

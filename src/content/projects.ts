@@ -51,7 +51,7 @@ export type Project = {
   /** 커버 그라디언트의 기준 색상 (0–360) */
   hue: number;
   /** 커버에 그릴 목업의 종류. 없으면 커버를 그리지 않습니다. */
-  cover?: "commerce" | "contract" | "video" | "challenge" | "memo";
+  cover?: "commerce" | "contract" | "video" | "challenge" | "memo" | "remote" | "notes";
   /** 진행 중 카드에서 상태 옆에 붙는 작은 표시 */
   labels?: string[];
   /** 커버 대신 카드에 넣는 그림. hero-stack은 첫 화면의 유리판 4겹을 작게 그린 것 */
@@ -709,6 +709,55 @@ export const projects: Project[] = [
       {
         body: "방향과 요구 사항을 정하고 결과를 검토했습니다. 구현은 AI 코딩 에이전트 Claude와 Codex가 맡았고, Orca에서 관리자 에이전트 하나가 여러 워커 에이전트에게 작업을 나눠 맡기는 방식으로 진행했습니다. 기획과 화면 시안, 스크린샷의 개인 정보 가림 처리는 Figma MCP로 했습니다.",
       },
+    ],
+  },
+  // 진행 중 카드는 최근 커밋 순서(포트폴리오 사이트 → GLink → Nots)로 둡니다.
+  // 근거와 제외한 내용은 docs/side-projects.md에 정리했습니다.
+  // 실제 화면이 생기면 coverImage를 넣으면 CSS 그림 대신 커버 창 안에 표시됩니다(POME·MOUM과 같은 방식).
+  {
+    slug: "glink",
+    kind: "side",
+    status: "in-progress",
+    detail: false,
+    title: "GLink",
+    summary: "휴대폰·태블릿이나 다른 컴퓨터에서 Mac과 Windows PC에 원격으로 연결하는 앱",
+    period: "2026.11 – 진행 중",
+    org: "사이드 프로젝트",
+    affiliation: "사이드 프로젝트",
+    stack: ["Flutter", "SwiftUI", "WebRTC", "FastAPI", "SQLite"],
+    hue: 190,
+    cover: "remote",
+    labels: ["AI 에이전트와 함께 제작"],
+    coverChip: { value: "WebRTC", label: "Flutter · SwiftUI" },
+    work: [
+      { body: "같은 계정으로 로그인한 기기에서 공유 중인 PC를 골라 화면을 보고 마우스·키보드로 조작합니다. 연결 요청은 PC에서 승인합니다." },
+      { body: "Mac 앱은 SwiftUI와 ScreenCaptureKit, 모바일·Windows 앱은 Flutter로 만들었습니다." },
+      { body: "서버(FastAPI)는 로그인과 기기 목록, 연결 준비를 맡고, 화면과 입력은 기기끼리 WebRTC로 직접 주고받습니다." },
+      { body: "화질·대역폭 설정과 물리 키보드의 키 배치 설정을 넣었습니다." },
+      { body: "AI 코딩 에이전트 Claude와 Codex를 함께 써서 개발하고 있습니다." },
+    ],
+  },
+  {
+    slug: "nots",
+    kind: "side",
+    status: "in-progress",
+    detail: false,
+    title: "Nots",
+    summary: "오프라인에서도 쓰는 Markdown 노트 데스크톱 앱과 동기화 서버",
+    period: "2026.11 – 진행 중",
+    org: "사이드 프로젝트",
+    affiliation: "사이드 프로젝트",
+    stack: ["Electron", "React", "CodeMirror", "Node.js", "Fastify", "WebSocket"],
+    hue: 30,
+    cover: "notes",
+    labels: ["AI 에이전트와 함께 제작"],
+    coverChip: { value: "Markdown", label: "Electron · CodeMirror" },
+    work: [
+      { body: "Electron 앱에서 보관함 폴더의 Markdown 노트와 이미지를 편집합니다. 핵심 기능은 네트워크 없이 동작합니다." },
+      { body: "Gemini·GPT·Claude 등 사용자가 연결한 AI로 선택 영역이나 노트를 요약·다듬기·이어 쓰기 하고, 결과를 비교한 뒤 적용합니다." },
+      { body: "Fastify 서버로 기기 간 동기화와 실시간 공동 편집을 하고, 겹친 변경은 비교해서 고릅니다." },
+      { body: "노트·이미지 변경 이력과 복원, 보관함 백업·복원을 넣었습니다. 모바일과 펜슬 지원은 계획 단계입니다." },
+      { body: "AI 코딩 에이전트 Claude와 Codex를 함께 써서 개발하고 있습니다." },
     ],
   },
 ];

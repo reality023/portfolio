@@ -75,6 +75,8 @@ export function ProjectCover({
             {!shot && project.cover === "video" && <VideoPlayer />}
             {!shot && project.cover === "challenge" && <Challenge />}
             {!shot && project.cover === "memo" && <Memo />}
+            {!shot && project.cover === "remote" && <Remote />}
+            {!shot && project.cover === "notes" && <Notes />}
           </div>
           {chip && (
             <div className="cover-chip">
@@ -288,6 +290,81 @@ function Memo() {
       <div className="cw-quick">
         <span />
         <b />
+      </div>
+    </div>
+  );
+}
+
+/** 원격 연결: 연결 상태 막대, 원격 PC의 바탕화면과 창, 커서, 키보드 줄 */
+function Remote() {
+  return (
+    <div className="cw-body cw-remote">
+      <div className="cw-rm-status">
+        <i />
+        <span />
+        <b>
+          <em />
+          <em />
+          <em />
+          <em />
+        </b>
+      </div>
+      <div className="cw-rm-screen">
+        <div className="cw-rm-win" data-n="1">
+          <span />
+          <span />
+          <span />
+        </div>
+        <div className="cw-rm-win" data-n="2">
+          <span />
+          <span />
+        </div>
+        <em className="cw-rm-cursor" />
+        <div className="cw-rm-dock">
+          {[0, 1, 2, 3, 4].map((i) => (
+            <i key={i} />
+          ))}
+        </div>
+      </div>
+      <div className="cw-rm-keys">
+        {Array.from({ length: 12 }, (_, i) => (
+          <i key={i} data-wide={i === 5 || undefined} />
+        ))}
+      </div>
+    </div>
+  );
+}
+
+/** Markdown 노트: 파일 목록, 제목·문단·체크리스트, 선택 영역과 AI 요청 바 */
+function Notes() {
+  return (
+    <div className="cw-body cw-notes">
+      <div className="cw-nt-side">
+        {[62, 80, 54, 70, 46, 66].map((w, i) => (
+          <span key={i} style={{ width: `${w}%` }} data-on={i === 1} />
+        ))}
+      </div>
+      <div className="cw-nt-doc">
+        <span className="cw-nt-h" />
+        <span style={{ width: "92%" }} />
+        <span style={{ width: "78%" }}>
+          <em className="cw-nt-sel" />
+        </span>
+        <div className="cw-nt-ai">
+          <i />
+          <b />
+          <b />
+          <b />
+        </div>
+        <span style={{ width: "86%" }} />
+        <p className="cw-nt-check">
+          <i data-done />
+          <span style={{ width: "58%" }} />
+        </p>
+        <p className="cw-nt-check">
+          <i />
+          <span style={{ width: "44%" }} />
+        </p>
       </div>
     </div>
   );
