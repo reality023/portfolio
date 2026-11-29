@@ -10,6 +10,8 @@ export type Project = {
   stack: string[];
   /** 커버 그라디언트의 기준 색상 (0–360) */
   hue: number;
+  /** 커버에 그릴 목업의 종류 */
+  cover: "dashboard" | "components" | "editor";
   metrics: { label: string; value: number; prefix?: string; suffix?: string }[];
   problem: string[];
   approach: { title: string; body: string }[];
@@ -29,6 +31,7 @@ export const projects: Project[] = [
     team: "프론트엔드 3명 · 백엔드 2명 · 디자이너 1명",
     stack: ["Next.js", "TypeScript", "TanStack Query", "Playwright"],
     hue: 255,
+    cover: "dashboard",
     metrics: [
       { label: "초기 로딩 (LCP)", value: 68, prefix: "-", suffix: "%" },
       { label: "주문 처리 시간", value: 40, prefix: "-", suffix: "%" },
@@ -71,6 +74,7 @@ export const projects: Project[] = [
     team: "프론트엔드 2명 · 디자이너 2명",
     stack: ["React", "TypeScript", "Storybook", "Tailwind CSS"],
     hue: 170,
+    cover: "components",
     metrics: [
       { label: "공용 컴포넌트", value: 62, suffix: "개" },
       { label: "화면 개발 시간", value: 30, prefix: "-", suffix: "%" },
@@ -113,6 +117,7 @@ export const projects: Project[] = [
     team: "개발 4명 · 디자이너 1명",
     stack: ["React", "Node.js", "WebSocket", "PostgreSQL", "Redis"],
     hue: 330,
+    cover: "editor",
     metrics: [
       { label: "동시 편집자", value: 50, suffix: "명" },
       { label: "동기화 지연", value: 120, suffix: "ms" },

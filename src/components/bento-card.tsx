@@ -38,6 +38,8 @@ export function BentoCard({
 
     el.style.setProperty("--mx", `${px * 100}%`);
     el.style.setProperty("--my", `${py * 100}%`);
+    el.style.setProperty("--gx", `${100 - px * 100}%`);
+    el.style.setProperty("--gy", `${100 - py * 100}%`);
 
     if (reduceMotion || event.pointerType !== "mouse" || tilt === 0) return;
     rotateY.set((px - 0.5) * 2 * tilt);
@@ -73,6 +75,8 @@ export function BentoCard({
       onPointerMove={handleMove}
       onPointerLeave={handleLeave}
     >
+      <span aria-hidden className="bento-grain" />
+      <span aria-hidden className="bento-glare" />
       {inner}
     </motion.div>
   );

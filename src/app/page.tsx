@@ -1,4 +1,5 @@
 import { BentoCard } from "@/components/bento-card";
+import { HeroStage } from "@/components/hero-stage";
 import { Marquee } from "@/components/marquee";
 import { CountUp, Magnetic } from "@/components/motion-bits";
 import { ProjectCover } from "@/components/project-cover";
@@ -12,25 +13,35 @@ import {
 } from "@/content/profile";
 import { projects } from "@/content/projects";
 
-const label = "font-mono text-xs tracking-widest text-muted uppercase";
-
 export default function Home() {
   const [featured, ...rest] = projects;
 
   return (
     <>
-      <header className="sticky top-4 z-40 mx-auto mt-4 flex w-[min(100%-2rem,72rem)] items-center justify-between rounded-full border border-line bg-card/70 px-5 py-2.5 backdrop-blur-xl">
-        <a href="#top" className="font-semibold">
+      <header className="sticky top-4 z-40 mx-auto mt-4 flex w-[min(100%-2rem,72rem)] items-center justify-between gap-4 rounded-full border border-line-strong bg-card/70 py-2 pr-2 pl-2.5 shadow-(--shadow) backdrop-blur-xl">
+        <a href="#top" className="flex items-center gap-2.5 font-semibold">
+          <span className="grid size-8 place-items-center rounded-full bg-linear-to-br from-accent to-accent-3 font-mono text-[0.65rem] font-bold text-white">
+            {profile.initials}
+          </span>
           {profile.name}
         </a>
-        <nav className="flex gap-5 text-sm text-muted">
-          <a className="transition-colors hover:text-fg" href="#projects">
+        <nav className="flex items-center gap-1 text-sm text-muted">
+          <a
+            className="rounded-full px-2.5 py-1.5 transition-colors hover:bg-card-2 hover:text-fg sm:px-3"
+            href="#projects"
+          >
             프로젝트
           </a>
-          <a className="transition-colors hover:text-fg" href="#experience">
+          <a
+            className="rounded-full px-2.5 py-1.5 transition-colors hover:bg-card-2 hover:text-fg sm:px-3"
+            href="#experience"
+          >
             경력
           </a>
-          <a className="transition-colors hover:text-fg" href="#contact">
+          <a
+            className="rounded-full bg-fg px-4 py-1.5 font-medium text-bg transition-opacity hover:opacity-85"
+            href="#contact"
+          >
             연락처
           </a>
         </nav>
@@ -38,84 +49,82 @@ export default function Home() {
 
       <main
         id="top"
-        className="mx-auto grid w-[min(100%-2rem,72rem)] scroll-mt-24 grid-cols-1 gap-4 py-6 md:grid-cols-2 lg:grid-cols-4"
+        className="mx-auto grid w-[min(100%-2rem,72rem)] scroll-mt-24 grid-cols-1 gap-3 py-6 sm:gap-4 md:grid-cols-2 lg:grid-cols-4"
       >
         {/* 소개 */}
         <BentoCard
           className="md:col-span-2 lg:col-span-3 lg:row-span-2"
-          tilt={1.5}
+          tilt={1.2}
         >
-          <div className="aurora">
-            <span />
-            <span />
-            <span />
-          </div>
-          <div className="relative flex h-full min-h-[26rem] flex-col justify-between gap-10 p-7 sm:p-10">
-            <p className={label}>Portfolio</p>
-            <div>
-              <h1 className="text-4xl leading-[1.15] font-bold tracking-tight sm:text-6xl">
-                <SplitText text={profile.headline.lead} />
-                <br />
-                <SplitText
-                  text={profile.headline.highlight}
-                  className="gradient-text"
-                  delay={0.3}
-                />
-                <br />
-                <SplitText text={profile.headline.tail} delay={0.55} />
-              </h1>
-              <p className="mt-6 max-w-xl text-base leading-relaxed text-muted sm:text-lg">
-                {profile.intro}
-              </p>
+          <div className="hero-backdrop" />
+          <div className="hero-floor" />
+          <div className="relative grid h-full lg:min-h-[34rem] lg:grid-cols-[minmax(0,1.08fr)_minmax(0,1fr)]">
+            <div className="relative z-10 flex flex-col justify-between gap-9 p-6 pb-2 sm:p-10 lg:pr-2">
+              <p className="eyebrow">Portfolio</p>
+              <div>
+                <h1 className="text-[2.4rem] leading-[1.12] font-bold tracking-[-0.035em] sm:text-6xl lg:text-[3.3rem]">
+                  <SplitText text={profile.headline.lead} />
+                  <br />
+                  <SplitText
+                    text={profile.headline.highlight}
+                    className="gradient-text"
+                    delay={0.3}
+                  />
+                  <br />
+                  <SplitText text={profile.headline.tail} delay={0.55} />
+                </h1>
+                <p className="mt-6 max-w-[26rem] text-[1.02rem] leading-relaxed text-muted sm:text-lg">
+                  {profile.intro}
+                </p>
+              </div>
+              <div className="flex flex-wrap gap-3">
+                <Magnetic>
+                  <a href="#projects" className="btn btn-primary">
+                    프로젝트 보기
+                    <span aria-hidden>↓</span>
+                  </a>
+                </Magnetic>
+                <Magnetic>
+                  <a href={profile.resumeUrl} className="btn btn-ghost">
+                    이력서 PDF
+                  </a>
+                </Magnetic>
+              </div>
             </div>
-            <div className="flex flex-wrap gap-3">
-              <Magnetic>
-                <a
-                  href="#projects"
-                  className="inline-flex rounded-full bg-fg px-6 py-3 text-sm font-semibold text-bg"
-                >
-                  프로젝트 보기 ↓
-                </a>
-              </Magnetic>
-              <Magnetic>
-                <a
-                  href={profile.resumeUrl}
-                  className="inline-flex rounded-full border border-line bg-card/60 px-6 py-3 text-sm font-semibold backdrop-blur"
-                >
-                  이력서 PDF
-                </a>
-              </Magnetic>
-            </div>
+            <HeroStage className="h-52 sm:h-80 lg:h-auto" />
           </div>
         </BentoCard>
 
         {/* 상태 */}
         <BentoCard index={1}>
-          <div className="flex h-full flex-col justify-between gap-6 p-6">
-            <div className="flex size-14 items-center justify-center rounded-2xl bg-linear-to-br from-accent to-accent-3 text-lg font-bold text-white">
-              {profile.initials}
-            </div>
-            <div>
-              <p className="flex items-center gap-2.5 text-sm font-medium">
+          <div className="flex h-full items-center justify-between gap-6 p-6 md:flex-col md:items-start">
+            <div className="avatar-tile">{profile.initials}</div>
+            <div className="md:mt-auto">
+              <p className="flex items-center gap-2.5 text-[0.95rem] font-semibold">
                 <span className="pulse-dot" />
                 {profile.status}
               </p>
-              <p className="mt-2 text-sm text-muted">{profile.location}</p>
+              <p className="mt-1.5 text-sm text-muted">{profile.location}</p>
             </div>
           </div>
         </BentoCard>
 
         {/* 숫자 */}
         <BentoCard index={2}>
-          <dl className="flex h-full flex-col justify-between gap-4 p-6">
+          <dl className="grid h-full grid-cols-3 gap-2 p-5 sm:p-6 md:grid-cols-1 md:content-between md:gap-4">
             {stats.map((stat) => (
               <div
                 key={stat.label}
-                className="flex items-baseline justify-between gap-3"
+                className="flex flex-col-reverse gap-1 md:flex-row md:items-baseline md:justify-between md:gap-3"
               >
-                <dt className="text-sm text-muted">{stat.label}</dt>
-                <dd className="text-3xl font-bold tracking-tight">
-                  <CountUp value={stat.value} suffix={stat.suffix} />
+                <dt className="text-[0.8rem] text-muted sm:text-sm">
+                  {stat.label}
+                </dt>
+                <dd className="text-[1.7rem] leading-none font-bold tracking-tight sm:text-4xl">
+                  <CountUp value={stat.value} />
+                  <span className="ml-0.5 text-base font-semibold text-muted">
+                    {stat.suffix}
+                  </span>
                 </dd>
               </div>
             ))}
@@ -129,7 +138,10 @@ export default function Home() {
           className="md:col-span-2 lg:row-span-2"
         >
           <div className="flex h-full flex-col">
-            <ProjectCover project={featured} className="min-h-56 flex-1" />
+            <ProjectCover
+              project={featured}
+              className="m-2 mb-0 min-h-60 flex-1 rounded-[1.35rem] sm:min-h-72"
+            />
             <ProjectText project={featured} featured />
           </div>
         </BentoCard>
@@ -141,8 +153,11 @@ export default function Home() {
             className="md:col-span-2"
             index={i + 1}
           >
-            <div className="grid h-full sm:grid-cols-[2fr_3fr]">
-              <ProjectCover project={project} className="min-h-40" />
+            <div className="grid h-full sm:grid-cols-[5fr_6fr]">
+              <ProjectCover
+                project={project}
+                className="m-2 min-h-48 rounded-[1.35rem] sm:mr-0"
+              />
               <ProjectText project={project} />
             </div>
           </BentoCard>
@@ -150,30 +165,42 @@ export default function Home() {
 
         {/* 기술 스택 */}
         <BentoCard className="md:col-span-2 lg:col-span-4" tilt={0}>
-          <div className="space-y-3 py-6">
-            <p className={`${label} px-6`}>Tech Stack</p>
+          <div className="space-y-3 py-6 sm:py-7">
+            <div className="flex items-baseline justify-between gap-4 px-6 sm:px-8">
+              <p className="eyebrow">Tech Stack</p>
+              <p className="hidden font-mono text-xs text-muted sm:block">
+                Frontend ↔ Backend
+              </p>
+            </div>
             <Marquee items={stack.frontend} />
-            <Marquee items={stack.backend} reverse duration={38} />
+            <Marquee
+              items={stack.backend}
+              reverse
+              duration={38}
+              dotColor="var(--accent-2)"
+            />
           </div>
         </BentoCard>
 
         {/* 경력 */}
         <BentoCard id="experience" className="md:col-span-2" tilt={2}>
           <div className="p-6 sm:p-8">
-            <p className={label}>Experience</p>
-            <ol className="mt-6 space-y-6 border-l border-line pl-6">
-              {experience.map((job) => (
+            <p className="eyebrow">Experience</p>
+            <ol className="relative mt-7 space-y-7 pl-7 before:absolute before:top-1.5 before:bottom-1.5 before:left-[0.3rem] before:w-px before:bg-linear-to-b before:from-accent before:via-line-strong before:to-transparent">
+              {experience.map((job, i) => (
                 <li key={job.company} className="relative">
-                  <span className="absolute top-1.5 -left-[1.82rem] size-2.5 rounded-full bg-accent ring-4 ring-card" />
+                  <span
+                    className={`absolute top-1.5 -left-7 size-2.5 rounded-full ring-4 ring-card ${i === 0 ? "bg-accent shadow-[0_0_12px_var(--accent)]" : "bg-line-strong"}`}
+                  />
                   <p className="font-mono text-xs text-muted">{job.period}</p>
-                  <p className="mt-1 font-semibold">
+                  <p className="mt-1.5 text-[1.05rem] font-semibold">
                     {job.company}
                     <span className="font-normal text-muted">
                       {" "}
                       · {job.title}
                     </span>
                   </p>
-                  <p className="mt-1 text-sm leading-relaxed text-muted">
+                  <p className="mt-1.5 text-sm leading-relaxed text-muted">
                     {job.summary}
                   </p>
                 </li>
@@ -185,11 +212,14 @@ export default function Home() {
         {/* 일하는 방식 */}
         <BentoCard className="md:col-span-2" index={1} tilt={2}>
           <div className="p-6 sm:p-8">
-            <p className={label}>How I Work</p>
-            <ul className="mt-6 space-y-5">
+            <p className="eyebrow">How I Work</p>
+            <ul className="mt-7 space-y-3">
               {principles.map((item, i) => (
-                <li key={item.title} className="flex gap-4">
-                  <span className="font-mono text-sm text-accent">
+                <li
+                  key={item.title}
+                  className="flex gap-4 rounded-2xl border border-line bg-card-2 p-4"
+                >
+                  <span className="font-mono text-2xl leading-none font-semibold text-accent opacity-80">
                     0{i + 1}
                   </span>
                   <div>
@@ -215,32 +245,34 @@ export default function Home() {
             <span />
             <span />
           </div>
-          <div className="relative flex flex-col items-start gap-8 p-7 sm:p-12 lg:flex-row lg:items-end lg:justify-between">
+          <div className="contact-floor" />
+          <div className="relative flex flex-col items-start gap-10 p-7 sm:p-12 lg:flex-row lg:items-end lg:justify-between lg:py-16">
             <div>
-              <p className={label}>Contact</p>
-              <h2 className="mt-4 text-3xl leading-tight font-bold tracking-tight sm:text-5xl">
+              <p className="eyebrow">Contact</p>
+              <h2 className="mt-5 text-[2rem] leading-[1.15] font-bold tracking-[-0.03em] sm:text-5xl lg:text-[3.4rem]">
                 함께 만들고 싶은 것이 있다면
                 <br />
                 <span className="gradient-text">편하게 연락 주세요.</span>
               </h2>
             </div>
-            <div className="flex flex-col items-start gap-4 lg:items-end">
+            <div className="flex w-full flex-col items-start gap-5 lg:w-auto lg:items-end">
               <Magnetic>
                 <a
                   href={`mailto:${profile.email}`}
-                  className="inline-flex rounded-full bg-fg px-7 py-4 font-semibold text-bg"
+                  className="btn btn-primary px-7 py-4 text-base"
                 >
                   {profile.email}
+                  <span aria-hidden>→</span>
                 </a>
               </Magnetic>
-              <ul className="flex gap-5 text-sm text-muted">
+              <ul className="flex flex-wrap gap-2 text-sm">
                 {profile.links.map((link) => (
                   <li key={link.label}>
                     <a
                       href={link.href}
                       target="_blank"
                       rel="noreferrer"
-                      className="transition-colors hover:text-fg"
+                      className="btn btn-ghost px-4 py-2 text-sm font-medium text-muted hover:text-fg"
                     >
                       {link.label} ↗
                     </a>
@@ -252,8 +284,11 @@ export default function Home() {
         </BentoCard>
       </main>
 
-      <footer className="mx-auto w-[min(100%-2rem,72rem)] pb-10 text-center font-mono text-xs text-muted">
-        © {profile.name}
+      <footer className="mx-auto flex w-[min(100%-2rem,72rem)] justify-between gap-4 pt-4 pb-10 font-mono text-xs text-muted">
+        <span>© {profile.name}</span>
+        <a href="#top" className="transition-colors hover:text-fg">
+          맨 위로 ↑
+        </a>
       </footer>
     </>
   );
@@ -267,29 +302,28 @@ function ProjectText({
   featured?: boolean;
 }) {
   return (
-    <div className="flex flex-col justify-between gap-5 p-6">
+    <div
+      className={`flex flex-col justify-between gap-5 ${featured ? "p-6 sm:p-7" : "p-6"}`}
+    >
       <div>
         <p className="font-mono text-xs text-muted">
           {project.role} · {project.period}
         </p>
         <h3
-          className={`mt-2 font-bold tracking-tight ${featured ? "text-2xl sm:text-3xl" : "text-xl"}`}
+          className={`mt-2.5 font-bold tracking-[-0.02em] ${featured ? "text-2xl sm:text-[2rem]" : "text-xl sm:text-[1.4rem]"}`}
         >
           {project.title}
           <span className="ml-2 inline-block text-accent transition-transform duration-300 group-hover:translate-x-1.5">
             →
           </span>
         </h3>
-        <p className="mt-2 text-sm leading-relaxed text-muted">
+        <p className="mt-2.5 text-sm leading-relaxed text-muted sm:text-[0.95rem]">
           {project.summary}
         </p>
       </div>
       <ul className="flex flex-wrap gap-1.5">
         {project.stack.slice(0, 4).map((tech) => (
-          <li
-            key={tech}
-            className="rounded-full border border-line px-2.5 py-1 font-mono text-[0.7rem] text-muted"
-          >
+          <li key={tech} className="chip">
             {tech}
           </li>
         ))}
