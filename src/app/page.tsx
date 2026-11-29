@@ -581,6 +581,15 @@ function ProgressCard({ project, index }: { project: Project; index: number }) {
                 <span className="pulse-dot" />
                 진행 중
               </span>
+              {project.labels?.map((label) => (
+                <span
+                  key={label}
+                  className="inline-flex items-center gap-1.5 rounded-full border border-accent/40 bg-accent/10 px-2.5 py-1 font-sans text-[0.8rem] font-semibold text-accent"
+                >
+                  <span aria-hidden>✦</span>
+                  {label}
+                </span>
+              ))}
               <span>
                 {project.org} ·{" "}
                 <span className="whitespace-nowrap">{project.period}</span>

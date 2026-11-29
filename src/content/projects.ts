@@ -52,6 +52,8 @@ export type Project = {
   hue: number;
   /** 커버에 그릴 목업의 종류. 없으면 커버를 그리지 않습니다. */
   cover?: "commerce" | "contract" | "video" | "challenge" | "memo";
+  /** 진행 중 카드에서 상태 옆에 붙는 작은 표시 */
+  labels?: string[];
   /** 커버 대신 카드에 넣는 그림. hero-stack은 첫 화면의 유리판 4겹을 작게 그린 것 */
   illustration?: "hero-stack";
   /** 커버의 창 안에 CSS 그림 대신 넣을 실제 화면 */
@@ -695,6 +697,7 @@ export const projects: Project[] = [
     stack: ["Next.js", "React", "TypeScript", "Tailwind CSS", "three.js", "Motion"],
     hue: 255,
     illustration: "hero-stack",
+    labels: ["AI 에이전트와 함께 제작"],
     work: [
       { body: "Next.js App Router로 만들고, 페이지를 빌드할 때 정적으로 미리 렌더링합니다." },
       {
@@ -703,6 +706,9 @@ export const projects: Project[] = [
       { body: "프로젝트 카드의 커버가 상세 페이지의 커버로 이어지는 뷰 트랜지션을 넣었습니다." },
       { body: "다크/라이트 테마를 직접 고를 수 있고, 고른 테마는 새로고침해도 깜빡임 없이 유지됩니다." },
       { body: "벤토 그리드로 카드를 배치하고, Motion으로 카드의 기울기와 등장 효과를 줍니다." },
+      {
+        body: "방향과 요구 사항을 정하고 결과를 검토했습니다. 구현은 AI 코딩 에이전트 Claude와 Codex가 맡았고, Orca에서 관리자 에이전트 하나가 여러 워커 에이전트에게 작업을 나눠 맡기는 방식으로 진행했습니다. 기획과 화면 시안, 스크린샷의 개인 정보 가림 처리는 Figma MCP로 했습니다.",
+      },
     ],
   },
 ];
