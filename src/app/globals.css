@@ -25,6 +25,32 @@
   --grain-opacity: 0.035;
   --aurora-opacity: 0.35;
   --dot: rgb(16 20 40 / 0.07);
+  /* 주요 버튼: 라이트는 강조색, 다크는 지금처럼 밝은 글자색 바탕 */
+  --btn-bg: #5a4be6;
+  --btn-fg: #ffffff;
+  /* 커버 장면: 라이트는 밝은 유리 장면으로 따로 잡았습니다 */
+  --cv-ink: 30 34 72;
+  --cv-glow-1: 95% 70% / 0.6;
+  --cv-glow-2: 92% 72% / 0.5;
+  --cv-base-1: 75% 95%;
+  --cv-base-2: 60% 87%;
+  --cv-ring: rgb(20 24 60 / 0.07);
+  --cv-vignette: rgb(255 255 255 / 0.18);
+  --cv-c1: 82% 54%;
+  --cv-c2: 80% 52%;
+  --cv-grid: 60% 45% / 0.16;
+  --cv-orbit: 60% 50%;
+  --cv-window-edge: 60% 55% / 0.3;
+  --cv-window: 60% 99% / 0.82;
+  --cv-drop: rgb(40 40 90 / 0.25);
+  --cv-chip-bg: rgb(255 255 255 / 0.78);
+  --cv-chip-edge: rgb(20 24 60 / 0.1);
+  --cv-chip-fg: #14162a;
+  --cv-chip-sub: rgb(20 24 60 / 0.72);
+  --cv-bezel: 18% 86% / 1;
+  --cv-bezel-shot: 14% 90% / 1;
+  --cv-pop: 70% 97% / 0.97;
+  --cv-pop-2: 60% 99% / 0.96;
 }
 
 /* 사용자가 고른 테마(<html data-theme>)가 기기 설정보다 우선합니다.
@@ -57,6 +83,31 @@
     --grain-opacity: 0.04;
     --aurora-opacity: 0.5;
     --dot: rgb(255 255 255 / 0.05);
+    --btn-bg: var(--fg);
+    --btn-fg: var(--bg);
+    /* 커버 장면 (프로젝트별 hue와 함께 씁니다) */
+    --cv-ink: 255 255 255;
+    --cv-glow-1: 85% 55% / 0.65;
+    --cv-glow-2: 85% 55% / 0.5;
+    --cv-base-1: 45% 16%;
+    --cv-base-2: 50% 9%;
+    --cv-ring: rgb(255 255 255 / 0.08);
+    --cv-vignette: rgb(0 0 0 / 0.25);
+    --cv-c1: 92% 66%;
+    --cv-c2: 90% 62%;
+    --cv-grid: 90% 80% / 0.14;
+    --cv-orbit: 90% 85%;
+    --cv-window-edge: 90% 90% / 0.22;
+    --cv-window: 35% 9% / 0.88;
+    --cv-drop: rgb(0 0 0 / 0.6);
+    --cv-chip-bg: rgb(10 10 18 / 0.55);
+    --cv-chip-edge: rgb(255 255 255 / 0.2);
+    --cv-chip-fg: #fff;
+    --cv-chip-sub: rgb(255 255 255 / 0.7);
+    --cv-bezel: 30% 22% / 0.95;
+    --cv-bezel-shot: 20% 14% / 0.98;
+    --cv-pop: 40% 18% / 0.95;
+    --cv-pop-2: 35% 12% / 0.96;
   }
 }
 
@@ -81,6 +132,31 @@
   --grain-opacity: 0.04;
   --aurora-opacity: 0.5;
   --dot: rgb(255 255 255 / 0.05);
+  --btn-bg: var(--fg);
+  --btn-fg: var(--bg);
+  /* 커버 장면 (프로젝트별 hue와 함께 씁니다) */
+  --cv-ink: 255 255 255;
+  --cv-glow-1: 85% 55% / 0.65;
+  --cv-glow-2: 85% 55% / 0.5;
+  --cv-base-1: 45% 16%;
+  --cv-base-2: 50% 9%;
+  --cv-ring: rgb(255 255 255 / 0.08);
+  --cv-vignette: rgb(0 0 0 / 0.25);
+  --cv-c1: 92% 66%;
+  --cv-c2: 90% 62%;
+  --cv-grid: 90% 80% / 0.14;
+  --cv-orbit: 90% 85%;
+  --cv-window-edge: 90% 90% / 0.22;
+  --cv-window: 35% 9% / 0.88;
+  --cv-drop: rgb(0 0 0 / 0.6);
+  --cv-chip-bg: rgb(10 10 18 / 0.55);
+  --cv-chip-edge: rgb(255 255 255 / 0.2);
+  --cv-chip-fg: #fff;
+  --cv-chip-sub: rgb(255 255 255 / 0.7);
+  --cv-bezel: 30% 22% / 0.95;
+  --cv-bezel-shot: 20% 14% / 0.98;
+  --cv-pop: 40% 18% / 0.95;
+  --cv-pop-2: 35% 12% / 0.96;
 }
 
 @theme inline {
@@ -202,8 +278,8 @@ body::before {
 }
 
 .btn-primary {
-  background: var(--fg);
-  color: var(--bg);
+  background: var(--btn-bg);
+  color: var(--btn-fg);
   box-shadow:
     0 1px 0 rgb(255 255 255 / 0.25) inset,
     0 10px 30px -10px var(--accent);
@@ -615,16 +691,16 @@ body::before {
    테마와 상관없이 같은 색을 유지해 두 테마에서 같은 사례를 찾기 쉽게 합니다.
    안의 목업은 em 단위라 커버 크기에 맞춰 함께 커집니다. */
 .cover {
-  --c1: hsl(var(--hue) 92% 66%);
-  --c2: hsl(calc(var(--hue) + 60) 90% 62%);
+  --c1: hsl(var(--hue) var(--cv-c1));
+  --c2: hsl(calc(var(--hue) + 60) var(--cv-c2));
   --ink: hsl(var(--hue) 40% 7%);
   position: relative;
   overflow: hidden;
   container-type: size;
   background:
-    radial-gradient(80% 90% at 18% 0%, hsl(var(--hue) 85% 55% / 0.65), transparent 65%),
-    radial-gradient(70% 80% at 100% 100%, hsl(calc(var(--hue) + 60) 85% 55% / 0.5), transparent 65%),
-    linear-gradient(160deg, hsl(var(--hue) 45% 16%), hsl(calc(var(--hue) + 30) 50% 9%));
+    radial-gradient(80% 90% at 18% 0%, hsl(var(--hue) var(--cv-glow-1)), transparent 65%),
+    radial-gradient(70% 80% at 100% 100%, hsl(calc(var(--hue) + 60) var(--cv-glow-2)), transparent 65%),
+    linear-gradient(160deg, hsl(var(--hue) var(--cv-base-1)), hsl(calc(var(--hue) + 30) var(--cv-base-2)));
 }
 
 .cover::after {
@@ -632,17 +708,17 @@ body::before {
   position: absolute;
   inset: 0;
   pointer-events: none;
-  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.08);
+  box-shadow: inset 0 0 0 1px var(--cv-ring);
   border-radius: inherit;
-  background: linear-gradient(180deg, transparent 60%, rgb(0 0 0 / 0.25));
+  background: linear-gradient(180deg, transparent 60%, var(--cv-vignette));
 }
 
 .cover-floor {
   position: absolute;
   inset: 35% -20% -40% -20%;
   background-image:
-    linear-gradient(hsl(var(--hue) 90% 80% / 0.14) 1px, transparent 1px),
-    linear-gradient(90deg, hsl(var(--hue) 90% 80% / 0.14) 1px, transparent 1px);
+    linear-gradient(hsl(var(--hue) var(--cv-grid)) 1px, transparent 1px),
+    linear-gradient(90deg, hsl(var(--hue) var(--cv-grid)) 1px, transparent 1px);
   background-size: 2.4rem 2.4rem;
   transform: perspective(400px) rotateX(60deg);
   transform-origin: 50% 0%;
@@ -656,10 +732,10 @@ body::before {
   left: 55%;
   top: 60%;
   border-radius: 50%;
-  border: 1px solid hsl(var(--hue) 90% 85% / 0.18);
+  border: 1px solid hsl(var(--hue) var(--cv-orbit) / 0.18);
   box-shadow:
-    0 0 0 10cqmax hsl(var(--hue) 90% 85% / 0.03),
-    0 0 0 calc(10cqmax + 1px) hsl(var(--hue) 90% 85% / 0.1);
+    0 0 0 10cqmax hsl(var(--hue) var(--cv-orbit) / 0.03),
+    0 0 0 calc(10cqmax + 1px) hsl(var(--hue) var(--cv-orbit) / 0.1);
   transform: translate(-50%, -50%) rotateX(70deg);
 }
 
@@ -679,13 +755,13 @@ body::before {
   display: flex;
   flex-direction: column;
   border-radius: 1.1em;
-  border: 1px solid hsl(var(--hue) 90% 90% / 0.22);
+  border: 1px solid hsl(var(--hue) var(--cv-window-edge));
   background:
     linear-gradient(180deg, hsl(var(--hue) 50% 100% / 0.1), transparent 30%),
-    hsl(var(--hue) 35% 9% / 0.88);
+    hsl(var(--hue) var(--cv-window));
   box-shadow:
     0 1px 0 hsl(var(--hue) 90% 95% / 0.2) inset,
-    0 3em 5em -1.5em rgb(0 0 0 / 0.6),
+    0 3em 5em -1.5em var(--cv-drop),
     0 0 6em -1em hsl(var(--hue) 90% 60% / 0.35);
   transform: translate(-44%, -38%) rotateX(24deg) rotateY(-20deg) rotateZ(5deg);
   transform-style: preserve-3d;
@@ -707,11 +783,11 @@ body::before {
   gap: 0.15em;
   padding: 0.8em 1.1em;
   border-radius: 0.9em;
-  border: 1px solid rgb(255 255 255 / 0.2);
-  background: rgb(10 10 18 / 0.55);
+  border: 1px solid var(--cv-chip-edge);
+  background: var(--cv-chip-bg);
   backdrop-filter: blur(12px);
-  box-shadow: 0 1.5em 3em -1em rgb(0 0 0 / 0.6);
-  color: #fff;
+  box-shadow: 0 1.5em 3em -1em var(--cv-drop);
+  color: var(--cv-chip-fg);
   transform: translateZ(0);
   transition: transform 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
@@ -720,7 +796,7 @@ body::before {
   font-size: 2em;
   line-height: 1;
   letter-spacing: -0.02em;
-  background: linear-gradient(90deg, #fff, var(--c1));
+  background: linear-gradient(90deg, var(--cv-chip-fg), var(--c1));
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -728,7 +804,7 @@ body::before {
 
 .cover-chip span {
   font-size: 0.85em;
-  color: rgb(255 255 255 / 0.7);
+  color: var(--cv-chip-sub);
 }
 
 .group:hover .cover-chip {
@@ -741,14 +817,14 @@ body::before {
   align-items: center;
   gap: 0.4em;
   padding: 0.8em 1em;
-  border-bottom: 1px solid rgb(255 255 255 / 0.07);
+  border-bottom: 1px solid rgb(var(--cv-ink) / 0.07);
 }
 
 .cw-bar i {
   width: 0.55em;
   height: 0.55em;
   border-radius: 50%;
-  background: rgb(255 255 255 / 0.25);
+  background: rgb(var(--cv-ink) / 0.25);
 }
 
 .cw-bar i:first-child {
@@ -760,7 +836,7 @@ body::before {
   width: 12em;
   height: 1.2em;
   border-radius: 99px;
-  background: rgb(255 255 255 / 0.06);
+  background: rgb(var(--cv-ink) / 0.06);
 }
 
 .cw-body {
@@ -780,7 +856,7 @@ body::before {
 .cw-side span {
   height: 0.55em;
   border-radius: 99px;
-  background: rgb(255 255 255 / 0.12);
+  background: rgb(var(--cv-ink) / 0.12);
 }
 
 .cw-side span[data-on="true"] {
@@ -800,7 +876,7 @@ body::before {
   width: 7em;
   height: 2.2em;
   border-radius: 0.6em;
-  border: 1px solid rgb(255 255 255 / 0.25);
+  border: 1px solid rgb(var(--cv-ink) / 0.25);
 }
 
 .cw-btn[data-variant="solid"] {
@@ -836,7 +912,7 @@ body::before {
   width: 45%;
   height: 0.7em;
   border-radius: 99px;
-  background: rgb(255 255 255 / 0.35);
+  background: rgb(var(--cv-ink) / 0.35);
 }
 
 .cw-cart {
@@ -845,7 +921,7 @@ body::before {
   width: 1.6em;
   height: 1.4em;
   border-radius: 0.3em 0.3em 0.5em 0.5em;
-  border: 0.15em solid rgb(255 255 255 / 0.55);
+  border: 0.15em solid rgb(var(--cv-ink) / 0.55);
 }
 
 .cw-cart i {
@@ -878,7 +954,7 @@ body::before {
   min-height: 2em;
   border-radius: 0.55em;
   background:
-    linear-gradient(160deg, rgb(255 255 255 / 0.22), transparent 55%),
+    linear-gradient(160deg, rgb(var(--cv-ink) / 0.22), transparent 55%),
     hsl(calc(var(--hue) + var(--s) * 18) 55% calc(52% - var(--s) * 6%) / 0.75);
 }
 
@@ -886,7 +962,7 @@ body::before {
   width: 80%;
   height: 0.45em;
   border-radius: 99px;
-  background: rgb(255 255 255 / 0.25);
+  background: rgb(var(--cv-ink) / 0.25);
 }
 
 .cw-prod small {
@@ -913,7 +989,7 @@ body::before {
   width: 1.2em;
   height: 1.2em;
   border-radius: 0.3em;
-  background: rgb(255 255 255 / 0.1);
+  background: rgb(var(--cv-ink) / 0.1);
 }
 
 .cw-cal-head i:first-of-type {
@@ -931,8 +1007,8 @@ body::before {
 
 .cw-cal-grid > i {
   border-radius: 0.35em;
-  background: rgb(255 255 255 / 0.04);
-  border: 1px solid rgb(255 255 255 / 0.06);
+  background: rgb(var(--cv-ink) / 0.04);
+  border: 1px solid rgb(var(--cv-ink) / 0.06);
 }
 
 .cw-cal-grid > i[data-today="true"] {
@@ -965,7 +1041,7 @@ body::before {
 }
 
 .cw-cal-events em[data-tone="2"] {
-  background: rgb(255 255 255 / 0.55);
+  background: rgb(var(--cv-ink) / 0.55);
   box-shadow: none;
 }
 
@@ -988,8 +1064,8 @@ body::before {
   gap: 0.7em;
   padding: 0.55em 0.7em;
   border-radius: 0.6em;
-  background: rgb(255 255 255 / 0.05);
-  border: 1px solid rgb(255 255 255 / 0.06);
+  background: rgb(var(--cv-ink) / 0.05);
+  border: 1px solid rgb(var(--cv-ink) / 0.06);
 }
 
 .cw-rows i {
@@ -997,14 +1073,14 @@ body::before {
   width: 1.1em;
   height: 1.4em;
   border-radius: 0.2em;
-  background: rgb(255 255 255 / 0.2);
+  background: rgb(var(--cv-ink) / 0.2);
   clip-path: polygon(0 0, 65% 0, 100% 30%, 100% 100%, 0 100%);
 }
 
 .cw-rows span {
   height: 0.5em;
   border-radius: 99px;
-  background: rgb(255 255 255 / 0.22);
+  background: rgb(var(--cv-ink) / 0.22);
 }
 
 .cw-rows em {
@@ -1023,8 +1099,8 @@ body::before {
 }
 
 .cw-rows em[data-state="wait"] {
-  background: rgb(255 255 255 / 0.06);
-  border-color: rgb(255 255 255 / 0.18);
+  background: rgb(var(--cv-ink) / 0.06);
+  border-color: rgb(var(--cv-ink) / 0.18);
 }
 
 .cw-deal-foot {
@@ -1039,8 +1115,8 @@ body::before {
 .cw-mini-bars {
   position: relative;
   border-radius: 0.6em;
-  background: rgb(255 255 255 / 0.03);
-  border: 1px solid rgb(255 255 255 / 0.05);
+  background: rgb(var(--cv-ink) / 0.03);
+  border: 1px solid rgb(var(--cv-ink) / 0.05);
   overflow: hidden;
 }
 
@@ -1066,7 +1142,7 @@ body::before {
   right: 8%;
   bottom: 22%;
   height: 1px;
-  background: rgb(255 255 255 / 0.3);
+  background: rgb(var(--cv-ink) / 0.3);
 }
 
 .cw-mini-bars {
@@ -1088,7 +1164,7 @@ body::before {
   height: 23em;
   border-radius: 2.2em;
   border-width: 0.35em;
-  border-color: hsl(var(--hue) 30% 22% / 0.95);
+  border-color: hsl(var(--hue) var(--cv-bezel));
   transform: translate(-50%, -47%) rotateX(18deg) rotateY(-24deg) rotateZ(5deg);
 }
 
@@ -1202,7 +1278,7 @@ body::before {
   width: 1.1em;
   height: 1.1em;
   border-radius: 0.3em;
-  background: rgb(255 255 255 / 0.18);
+  background: rgb(var(--cv-ink) / 0.18);
 }
 
 .cw-controls b {
@@ -1243,14 +1319,14 @@ body::before {
   width: 85%;
   height: 0.45em;
   border-radius: 99px;
-  background: rgb(255 255 255 / 0.3);
+  background: rgb(var(--cv-ink) / 0.3);
 }
 
 .cw-playlist small {
   width: 50%;
   height: 0.4em;
   border-radius: 99px;
-  background: rgb(255 255 255 / 0.15);
+  background: rgb(var(--cv-ink) / 0.15);
 }
 
 /* 운동 챌린지 · 미션 웹뷰 */
@@ -1272,7 +1348,7 @@ body::before {
   width: 4.2em;
   height: 4.2em;
   border-radius: 50%;
-  background: conic-gradient(var(--c1) 0 68%, rgb(255 255 255 / 0.12) 0);
+  background: conic-gradient(var(--c1) 0 68%, rgb(var(--cv-ink) / 0.12) 0);
   mask: radial-gradient(farthest-side, transparent 68%, #000 70%);
   filter: drop-shadow(0 0 0.6em var(--c1));
 }
@@ -1288,14 +1364,14 @@ body::before {
   width: 80%;
   height: 0.6em;
   border-radius: 99px;
-  background: rgb(255 255 255 / 0.4);
+  background: rgb(var(--cv-ink) / 0.4);
 }
 
 .cw-ch-head small {
   width: 60%;
   height: 0.4em;
   border-radius: 99px;
-  background: rgb(255 255 255 / 0.16);
+  background: rgb(var(--cv-ink) / 0.16);
 }
 
 .cw-week {
@@ -1304,13 +1380,13 @@ body::before {
   gap: 0.3em;
   padding: 0.6em;
   border-radius: 0.8em;
-  background: rgb(255 255 255 / 0.05);
+  background: rgb(var(--cv-ink) / 0.05);
 }
 
 .cw-week i {
   aspect-ratio: 1;
   border-radius: 50%;
-  background: rgb(255 255 255 / 0.1);
+  background: rgb(var(--cv-ink) / 0.1);
 }
 
 .cw-week i[data-done="true"] {
@@ -1318,7 +1394,7 @@ body::before {
 }
 
 .cw-week i[data-today="true"] {
-  box-shadow: 0 0 0 0.15em hsl(var(--hue) 35% 9%), 0 0 0 0.3em var(--c1);
+  box-shadow: 0 0 0 0.15em hsl(var(--hue) var(--cv-window)), 0 0 0 0.3em var(--c1);
 }
 
 .cw-missions {
@@ -1334,8 +1410,8 @@ body::before {
   gap: 0.55em;
   padding: 0.6em;
   border-radius: 0.7em;
-  background: rgb(255 255 255 / 0.05);
-  border: 1px solid rgb(255 255 255 / 0.06);
+  background: rgb(var(--cv-ink) / 0.05);
+  border: 1px solid rgb(var(--cv-ink) / 0.06);
 }
 
 .cw-missions b {
@@ -1343,7 +1419,7 @@ body::before {
   width: 1.1em;
   height: 1.1em;
   border-radius: 0.35em;
-  border: 0.12em solid rgb(255 255 255 / 0.35);
+  border: 0.12em solid rgb(var(--cv-ink) / 0.35);
 }
 
 .cw-missions div[data-done="true"] b {
@@ -1355,7 +1431,7 @@ body::before {
 .cw-missions span {
   height: 0.45em;
   border-radius: 99px;
-  background: rgb(255 255 255 / 0.28);
+  background: rgb(var(--cv-ink) / 0.28);
 }
 
 .cw-missions div[data-done="true"] span {
@@ -1375,14 +1451,14 @@ body::before {
   justify-content: space-around;
   margin: 0 -0.9em;
   padding: 0.7em 0 0.9em;
-  border-top: 1px solid rgb(255 255 255 / 0.08);
+  border-top: 1px solid rgb(var(--cv-ink) / 0.08);
 }
 
 .cw-tabs i {
   width: 1.1em;
   height: 1.1em;
   border-radius: 0.35em;
-  background: rgb(255 255 255 / 0.18);
+  background: rgb(var(--cv-ink) / 0.18);
 }
 
 .cw-tabs i[data-on="true"] {
@@ -1412,22 +1488,22 @@ body::before {
   height: 2em;
   padding: 0 0.8em;
   border-radius: 99px;
-  background: rgb(255 255 255 / 0.07);
-  border: 1px solid rgb(255 255 255 / 0.1);
+  background: rgb(var(--cv-ink) / 0.07);
+  border: 1px solid rgb(var(--cv-ink) / 0.1);
 }
 
 .cw-search i {
   width: 0.8em;
   height: 0.8em;
   border-radius: 50%;
-  border: 0.15em solid rgb(255 255 255 / 0.45);
+  border: 0.15em solid rgb(var(--cv-ink) / 0.45);
 }
 
 .cw-search span {
   width: 45%;
   height: 0.45em;
   border-radius: 99px;
-  background: rgb(255 255 255 / 0.22);
+  background: rgb(var(--cv-ink) / 0.22);
 }
 
 .cw-toast {
@@ -1438,7 +1514,7 @@ body::before {
   height: 2em;
   padding: 0 0.9em;
   border-radius: 0.6em;
-  background: hsl(var(--hue) 40% 18% / 0.95);
+  background: hsl(var(--hue) var(--cv-pop));
   border: 1px solid hsl(var(--hue) 90% 75% / 0.45);
   box-shadow: 0 0.8em 1.6em -0.6em var(--c1);
 }
@@ -1454,7 +1530,7 @@ body::before {
   width: 4.5em;
   height: 0.45em;
   border-radius: 99px;
-  background: rgb(255 255 255 / 0.45);
+  background: rgb(var(--cv-ink) / 0.45);
 }
 
 .cw-pieces {
@@ -1473,20 +1549,20 @@ body::before {
   break-inside: avoid;
   border-radius: 0.6em;
   background: hsl(calc(var(--hue) + var(--s) * 14) 45% 60% / 0.12);
-  border: 1px solid rgb(255 255 255 / 0.08);
+  border: 1px solid rgb(var(--cv-ink) / 0.08);
 }
 
 .cw-pieces > div > span {
   height: 0.42em;
   border-radius: 99px;
-  background: rgb(255 255 255 / 0.28);
+  background: rgb(var(--cv-ink) / 0.28);
 }
 
 .cw-pieces > div[data-kind="link"] > i {
   height: 2.4em;
   border-radius: 0.4em;
   background:
-    linear-gradient(160deg, rgb(255 255 255 / 0.2), transparent 60%),
+    linear-gradient(160deg, rgb(var(--cv-ink) / 0.2), transparent 60%),
     hsl(calc(var(--hue) + var(--s) * 20) 60% 55% / 0.6);
 }
 
@@ -1506,7 +1582,7 @@ body::before {
   height: 2.6em;
   padding: 0 0.6em 0 1em;
   border-radius: 0.9em;
-  background: hsl(var(--hue) 35% 12% / 0.96);
+  background: hsl(var(--hue) var(--cv-pop-2));
   border: 1px solid hsl(var(--hue) 90% 75% / 0.35);
   box-shadow: 0 -0.6em 2em -0.4em rgb(0 0 0 / 0.6);
 }
@@ -1515,7 +1591,7 @@ body::before {
   flex: 1;
   height: 0.45em;
   border-radius: 99px;
-  background: rgb(255 255 255 / 0.25);
+  background: rgb(var(--cv-ink) / 0.25);
 }
 
 .cw-quick b {
@@ -1541,7 +1617,7 @@ body::before {
 
 .cover[data-phone] .cover-window[data-shot] {
   border-width: 0.45em;
-  border-color: hsl(var(--hue) 20% 14% / 0.98);
+  border-color: hsl(var(--hue) var(--cv-bezel-shot));
 }
 
 .cover-window[data-shot] .cw-shot::after {
@@ -1550,6 +1626,23 @@ body::before {
   inset: 0;
   pointer-events: none;
   background: linear-gradient(160deg, rgb(255 255 255 / 0.18), transparent 40%);
+}
+
+/* 라이트: 실제 화면이 든 커버는 밝은 바탕에 묻히지 않도록 가는 테두리와 깊은 그림자를 더합니다 */
+:root[data-theme="light"] .cover-window[data-shot] {
+  box-shadow:
+    0 0 0 1px rgb(20 24 60 / 0.14),
+    0 3em 5em -1.5em rgb(40 40 90 / 0.35),
+    0 0 5em -1em hsl(var(--hue) 90% 60% / 0.35);
+}
+
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) .cover-window[data-shot] {
+    box-shadow:
+      0 0 0 1px rgb(20 24 60 / 0.14),
+      0 3em 5em -1.5em rgb(40 40 90 / 0.35),
+      0 0 5em -1em hsl(var(--hue) 90% 60% / 0.35);
+  }
 }
 
 /* ── 스크린샷 ─────────────────────────────────────────────

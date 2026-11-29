@@ -60,7 +60,7 @@ export default function Home() {
             경력
           </a>
           <a
-            className="rounded-full bg-fg px-4 py-1.5 font-medium text-bg transition-opacity hover:opacity-85"
+            className="rounded-full bg-(--btn-bg) px-4 py-1.5 font-medium text-(--btn-fg) transition-opacity hover:opacity-85"
             href="#contact"
           >
             연락처
